@@ -70,7 +70,6 @@ OPKG:= \
   $(XARGS) $(STAGING_DIR_HOST)/bin/opkg \
 	--offline-root $(TARGET_DIR) \
 	--force-depends \
-	--force-overwrite \
 	--force-postinstall \
 	--force-maintainer \
 	--add-dest root:/ \
