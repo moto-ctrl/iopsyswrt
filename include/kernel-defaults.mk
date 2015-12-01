@@ -150,7 +150,7 @@ endef
 
 define Kernel/CompileImage/Default
 	rm -f $(TARGET_DIR)/init
-	+$(MAKE) $(KERNEL_MAKEOPTS) $(subst ",,$(KERNELNAME))
+	+$(MAKE) $(KERNEL_MAKEOPTS) vmlinux $(subst ",,$(KERNELNAME))
 	#")
 	$(call Kernel/CopyImage)
 endef
