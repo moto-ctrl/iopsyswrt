@@ -105,6 +105,7 @@ else
 endif
 
 $(eval $(call shexport,Target/Description))
+$(eval $(call shexport,Target/Config))
 
 ifneq ($(TARGET_BUILD)$(if $(DUMP),,1),)
   include $(INCLUDE_DIR)/kernel-version.mk
@@ -275,6 +276,9 @@ define BuildTargets/DumpCurrent
 	$(if $(SUBTARGET),,$(if $(DEFAULT_SUBTARGET), echo 'Default-Subtarget: $(DEFAULT_SUBTARGET)'; ))
 	 echo 'Target-Description:'; \
 	 $(SH_FUNC) getvar $(call shvar,Target/Description); \
+	 echo '@@'; \
+	 echo 'Target-Config:'; \
+	 $(SH_FUNC) getvar $(call shvar,Target/Config); \
 	 echo '@@'; \
 	 echo 'Default-Packages: $(DEFAULT_PACKAGES) $(call extra_packages,$(DEFAULT_PACKAGES))'; \
 	 $(DUMPINFO)
