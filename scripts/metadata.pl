@@ -362,6 +362,11 @@ EOF
 	}
 	print "\tdefault \"\"\n";
 
+	foreach my $target (@target) {
+		next if @{$target->{subtargets}} > 0;
+		print $target->{config};
+	}
+
 	my %kver;
 	foreach my $target (@target) {
 		my $v = kver($target->{version});
