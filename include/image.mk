@@ -19,7 +19,7 @@ DTS_DIR:=$(LINUX_DIR)/arch/$(ARCH)/boot/dts/
 
 IMG_PREFIX:=openwrt-$(if $(CONFIG_VERSION_FILENAMES),$(VERSION_NUMBER)-)$(BOARD)$(if $(SUBTARGET),-$(SUBTARGET))
 
-MKFS_DEVTABLE_OPT = -D $(INCLUDE_DIR)/device_table.txt
+MKFS_DEVTABLE_OPT ?= -D $(INCLUDE_DIR)/device_table.txt
 
 ifneq ($(CONFIG_BIG_ENDIAN),)
   JFFS2OPTS     =  --big-endian --squash-uids -v
