@@ -85,6 +85,12 @@ prereq: $(target/stamp-prereq) tmp/.prereq_packages
 prepare: .config $(tools/stamp-install) $(toolchain/stamp-install)
 world: prepare $(target/stamp-compile) $(package/stamp-compile) $(package/stamp-install) $(target/stamp-install) FORCE
 	$(_SINGLE)$(SUBMAKE) -r package/index
+ifeq ($(findstring s,$(OPENWRT_VERBOSE)),)
+	@$(SCRIPT_DIR)/git_mirror.sh $(CONFIG_GITMIRROR_REWRITE) >&8
+else
+	@$(SCRIPT_DIR)/git_mirror.sh $(CONFIG_GITMIRROR_REWRITE)
+endif
+
 
 .PHONY: clean dirclean prereq prepare world package/symlinks package/symlinks-install package/symlinks-clean
 
