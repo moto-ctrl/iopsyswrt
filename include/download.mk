@@ -90,9 +90,8 @@ define DownloadMethod/git
 		cd $(TMP_DIR)/dl && \
 		rm -rf $(SUBDIR) && \
 		[ \! -d $(SUBDIR) ] && \
-		git clone $(URL) $(SUBDIR) && \
-		(cd $(SUBDIR) && git checkout $(VERSION) && \
-		git submodule update --init --recursive) && \
+		$(SCRIPT_DIR)/git_clone.sh $(URL) $(SUBDIR)  $(CONFIG_GITMIRROR) $(VERSION) $(CONFIG_GITMIRROR_REWRITE) && \
+		(cd $(SUBDIR) && git checkout $(VERSION) && git submodule update --init --recursive) && \
 		echo "Packing checkout..." && \
 		$(call dl_pack,$(TMP_DIR)/dl/$(FILE),$(SUBDIR)) && \
 		mv $(TMP_DIR)/dl/$(FILE) $(DL_DIR)/ && \
