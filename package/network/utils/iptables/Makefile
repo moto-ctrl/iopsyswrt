@@ -27,7 +27,13 @@ PKG_LICENSE:=GPL-2.0
 include $(INCLUDE_DIR)/package.mk
 ifeq ($(DUMP),)
   -include $(LINUX_DIR)/.config
+
+ifneq ("$(wildcard $(PLATFORM_DIR)/netfilter.mk)","")
+  include $(PLATFORM_DIR)/netfilter.mk
+else
   include $(INCLUDE_DIR)/netfilter.mk
+endif
+
   STAMP_CONFIGURED:=$(strip $(STAMP_CONFIGURED))_$(shell $(SH_FUNC) grep 'NETFILTER' $(LINUX_DIR)/.config | md5s)
 endif
 
