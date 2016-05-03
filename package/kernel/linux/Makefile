@@ -12,7 +12,14 @@ PKG_NAME:=kernel
 PKG_FLAGS:=hold
 
 PKG_BUILD_DIR:=$(KERNEL_BUILD_DIR)/packages
+
+ifneq ("$(wildcard $(PLATFORM_DIR)/netfilter.mk)","")
+SCAN_DEPS=modules/*.mk $(TOPDIR)/target/linux/*/modules.mk $(PLATFORM_DIR)/netfilter.mk
+else
 SCAN_DEPS=modules/*.mk $(TOPDIR)/target/linux/*/modules.mk $(TOPDIR)/include/netfilter.mk
+endif
+
+
 
 PKG_LICENSE:=GPLv2
 PKG_LICENSE_FILES:=

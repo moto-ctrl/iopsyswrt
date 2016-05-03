@@ -8,7 +8,11 @@
 
 NF_MENU:=Netfilter Extensions
 NF_KMOD:=1
-include $(INCLUDE_DIR)/netfilter.mk
+ifneq ("$(wildcard $(PLATFORM_DIR)/netfilter.mk)","")
+  include $(PLATFORM_DIR)/netfilter.mk
+else
+  include $(INCLUDE_DIR)/netfilter.mk
+endif
 
 
 define KernelPackage/nf-ipt
