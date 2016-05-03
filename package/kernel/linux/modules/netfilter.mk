@@ -227,7 +227,7 @@ endef
 
 $(eval $(call KernelPackage,ipt-ipsec))
 
-IPSET_MODULES:= \
+IPSET_MODULES ?= \
 	ipset/ip_set \
 	ipset/ip_set_bitmap_ip \
 	ipset/ip_set_bitmap_ipmac \
