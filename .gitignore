@@ -24,3 +24,8 @@ key-build*
 .emacs.desktop*
 TAGS*~
 git-src
+.genconfig_config_bak
+customerconfigs/
+target/linux/iopsys-brcm63xx-arm
+target/linux/iopsys-brcm63xx-mips
+
