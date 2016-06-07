@@ -191,12 +191,12 @@ check_brcm_tools(){
 	    if [ $install_mips -eq 1 ]; then
 		echo "Installing MIPS toolchain"
 
-		tar jxf crosstools-mips-gcc-4.6-linux-3.4-uclibc-0.9.32-binutils-2.21.Rel1.2.tar.bz2
+		tar -Pjxf crosstools-mips-gcc-4.6-linux-3.4-uclibc-0.9.32-binutils-2.21.Rel1.2.tar.bz2
 	    fi
 
 	    if [ $install_arm -eq 1 ]; then
 		echo "Installing ARM toolchain"
-		tar jxf crosstools-arm-gcc-4.6-linux-3.4-uclibc-0.9.32-binutils-2.21-NPTL.Rel1.2.tar.bz2
+		tar -Pjxf crosstools-arm-gcc-4.6-linux-3.4-uclibc-0.9.32-binutils-2.21-NPTL.Rel1.2.tar.bz2
 	    fi
 
 	    rm -f crosstools-gcc-4.6-linux-3.4-uclibc-0.9.32-binutils-2.21-sources.tar.bz2
