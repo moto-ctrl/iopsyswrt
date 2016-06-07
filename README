@@ -37,9 +37,19 @@ Usage: iop <command> [<args>]
 
 Avaliable commands:
    bootstrap                Initial command to run to install other commands
+   setup_host               Install needed packets to host machine
 
-As can be seen, there is only one command avaliable. Run this to
-install more commands from feeds:
+
+As can be seen, there is only two command avaliable. First you need to
+install everything needed to your host with.
+
+./iop setup_host
+
+This will only work on debian based distroes. ex ubuntu. not on
+fedora.
+
+After the host is setup openwrt build needs to be populated with
+packages to build.  Run this to install more commands from feeds:
 
 ./iop bootstrap
 
