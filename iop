@@ -43,6 +43,10 @@ function bootstrap {
 
 register_command "bootstrap" "Initial command to run to install other commands"
 
+function install_locales()
+{
+    sudo locale-gen en_US.UTF-8
+}
 
 function install_pkgs()
 {
@@ -322,6 +326,7 @@ function setup_host {
     # Prerequisites #
     #===============#
 
+    install_locales
     install_pkgs
     check_bash
     install_npm
