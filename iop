@@ -105,6 +105,9 @@ zlib1g-dev
 	    exit 1
 	fi
     fi
+
+    # nodejs
+    sudo update-alternatives --install /usr/bin/node node /usr/bin/nodejs 10
 }
 
 
