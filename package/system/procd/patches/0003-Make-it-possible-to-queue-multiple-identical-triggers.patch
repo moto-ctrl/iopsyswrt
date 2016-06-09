@@ -1,0 +1,46 @@
+From fdeca823f672d826c29d54d134f86cb1c8dec24f Mon Sep 17 00:00:00 2001
+From: Mats Karrman <mats@southpole.se>
+Date: Thu, 9 Jun 2016 09:57:54 +0200
+Subject: [PATCH] trigger: Make it possible to queue multiple identical
+ triggers
+
+---
+ service/trigger.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/service/trigger.c b/service/trigger.c
+index 97a06bb..266bd75 100644
+--- a/service/trigger.c
++++ b/service/trigger.c
+@@ -104,7 +104,8 @@ static void q_job_complete(struct runqueue *q, struct runqueue_task *p)
+ 	if (j->trigger->remove) {
+ 		trigger_free(j->trigger);
+ 	} else {
+-		j->trigger->pending = 0;
++		if (j->trigger->pending)
++			j->trigger->pending -= 1;
+ 	}
+ 	free(j);
+ }
+@@ -125,7 +126,7 @@ static void add_job(struct trigger *t, struct cmd *cmd, struct blob_attr *exec,
+ 	j->trigger = t;
+ 	j->proc.task.type = &job_type;
+ 	j->proc.task.complete = q_job_complete;
+-	t->pending = 1;
++	t->pending += 1;
+ 
+ 	memcpy(j->exec, exec, blob_pad_len(exec));
+ 	memcpy(j->env, data, blob_pad_len(data));
+@@ -196,9 +197,6 @@ static void rule_handle_command(struct json_script_ctx *ctx, const char *name,
+ 	struct trigger *t = container_of(ctx, struct trigger, jctx);
+ 	int i;
+ 
+-	if (t->pending)
+-		return;
+-
+ 	for (i = 0; i < ARRAY_SIZE(handlers); i++) {
+ 		if (!strcmp(handlers[i].name, name)) {
+ 			add_job(t, &handlers[i], exec, vars);
+-- 
+1.9.1
+
