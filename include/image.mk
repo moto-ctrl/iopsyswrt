@@ -180,7 +180,7 @@ endef
 
 define Image/mkfs/jffs2/sub
 	$(call Image/mkfs/jffs2/sub-raw,$(1),--pad $(2),$(3))
-	$(call add_jffs2_mark,$@)
+#	$(call add_jffs2_mark,$@) // Added by target image Makefile
 endef
 
 define Image/mkfs/jffs2/template
