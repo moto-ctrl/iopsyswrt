@@ -148,7 +148,7 @@ endef
 
 define Image/mkfs/jffs2/sub
 		$(STAGING_DIR_HOST)/bin/mkfs.jffs2 $(3) --pad -e $(patsubst %k,%KiB,$(1)) -o $(KDIR)/root.jffs2-$(2) -d $(TARGET_DIR) -v 2>&1 1>/dev/null | awk '/^.+$$$$/'
-		$(call add_jffs2_mark,$(KDIR)/root.jffs2-$(2))
+		#$(call add_jffs2_mark,$(KDIR)/root.jffs2-$(2)) // Added by target image Makefile
 endef
 
 define Image/mkfs/jffs2/sub-raw
