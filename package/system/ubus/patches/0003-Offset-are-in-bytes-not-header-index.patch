@@ -1,0 +1,22 @@
+From 7cfbfb8da1bca8f248b98e1f8d138cd9636ccdc0 Mon Sep 17 00:00:00 2001
+From: Ronny Nilsson <ronny.nilsson@inteno.se>
+Date: Thu, 16 Jun 2016 14:18:27 +0200
+Subject: [PATCH 3/3] Offset are in bytes, not header index
+
+
+diff --git a/ubusd.c b/ubusd.c
+index 8903105..53b2268 100644
+--- a/ubusd.c
++++ b/ubusd.c
+@@ -241,7 +241,7 @@ retry:
+ 
+ 		fd_buf.fd = -1;
+ 
+-		iov.iov_base = &cl->hdrbuf + offset;
++		iov.iov_base = ((unsigned char*) &cl->hdrbuf) + offset;
+ 		iov.iov_len = sizeof(cl->hdrbuf) - offset;
+ 
+ 		if (cl->pending_msg_fd < 0) {
+-- 
+2.1.4
+
