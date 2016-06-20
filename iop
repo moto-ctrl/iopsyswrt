@@ -158,6 +158,8 @@ uglify-js
 	    sudo npm install -g $pkg
 	done
     fi
+
+    sudo chown -R $USER:$USER /home/$USER/.npm/
 }
 
 check_brcm_tools(){
