@@ -17,7 +17,7 @@ LDFLAGS+= \
 
 define Package/iotx
 	CATEGORY:=Utilities
-	DEPENDS:=+libpthread
+	DEPENDS:=+libpthread +libstdcpp +libcurl
 	TITLE:=IOTX
 endef
 
