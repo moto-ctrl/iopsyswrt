@@ -56,7 +56,7 @@ _proto_qmi_setup() {
 	}
 
 	devname="$(basename "$device")"
-	devpath="$(readlink -f /sys/class/usbmisc/$devname/device/)"
+	devpath="$(readlink -f /sys/class/usb*/$devname/device/)"
 	ifname="$( ls "$devpath"/net )"
 	[ -n "$ifname" ] || {
 		echo "The interface could not be found."
