@@ -69,7 +69,7 @@ proto_ncm_setup() {
 		ifname="$( ls "$devpath"/../../*/net )"
 		;;
 	*)
-		devpath="$(readlink -f /sys/class/usbmisc/$devname/device/)"
+		devpath="$(readlink -f /sys/class/usb*/$devname/device/)"
 		ifname="$( ls "$devpath"/net )"
 		;;
 	esac
