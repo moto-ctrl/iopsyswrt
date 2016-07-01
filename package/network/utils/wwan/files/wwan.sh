@@ -71,7 +71,7 @@ proto_wwan_setup() {
 		driver=$(grep DRIVER /sys/class/net/$net/device/uevent | cut -d= -f2)
 		case "$driver" in
 		qmi_wwan|cdc_mbim)
-			ctl_device=/dev/$(ls /sys/class/net/$net/device/usbmisc)
+			ctl_device=/dev/$(ls /sys/class/net/$net/device/usb*)
 			;;
 		sierra_net|*cdc_ncm)
 			ctl_device=/dev/$(cd /sys/class/net/$net/; find ../../../ -name ttyUSB* |xargs basename | head -n1)
