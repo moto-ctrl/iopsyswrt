@@ -1,0 +1,258 @@
+From 592300158b62600a9ede533de4be5607d0d2a78d Mon Sep 17 00:00:00 2001
+From: Denis Osvald <denis.osvald@sartura.hr>
+Date: Thu, 7 Jul 2016 14:57:29 +0200
+Subject: [PATCH] uci: check _access_r option against username
+
+Signed-off-by: Denis Osvald <denis.osvald@sartura.hr>
+---
+ include/rpcd/session.h |   2 +
+ session.c              |  19 +++++++++
+ uci.c                  | 106 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 3 files changed, 118 insertions(+), 9 deletions(-)
+
+diff --git a/include/rpcd/session.h b/include/rpcd/session.h
+index 03fffd2..afabc30 100644
+--- a/include/rpcd/session.h
++++ b/include/rpcd/session.h
+@@ -81,4 +81,6 @@ void rpc_session_destroy_cb(struct rpc_session_cb *cb);
+ void rpc_session_freeze(void);
+ void rpc_session_thaw(void);
+ 
++const char *rpc_session_get_username(struct blob_attr *sid);
++
+ #endif
+diff --git a/session.c b/session.c
+index 951201b..d3e693c 100644
+--- a/session.c
++++ b/session.c
+@@ -1395,3 +1395,22 @@ void rpc_session_thaw(void)
+ 
+ 	uci_free_context(uci);
+ }
++
++const char *rpc_session_get_username(struct blob_attr *sid)
++{
++	struct rpc_session *ses;
++	struct rpc_session_data *data;
++
++	if (!sid)
++		return NULL;
++
++	ses = rpc_session_get(blobmsg_get_string(sid));
++	if (!ses)
++		return "";
++
++	data = avl_find_element(&ses->data, "username", data, avl);
++	if (!data)
++		return "";
++
++	return blobmsg_get_string(data->attr);
++}
+diff --git a/uci.c b/uci.c
+index 72ae5a6..a7529ac 100644
+--- a/uci.c
++++ b/uci.c
+@@ -26,6 +26,8 @@
+ #include <rpcd/exec.h>
+ #include <rpcd/session.h>
+ 
++#define ACCESS_PREFIX "_access_"
++
+ static struct blob_buf buf;
+ static struct uci_context *cursor;
+ static struct uloop_timeout apply_timer;
+@@ -224,6 +226,58 @@ rpc_uci_set_savedir(struct blob_attr *sid)
+ 	uci_set_savedir(cursor, path);
+ }
+ 
++static bool rpc_uci_option_username_in_list(const char *username, struct uci_option *o)
++{
++	struct uci_element *e;
++
++	switch (o->type) {
++	case UCI_TYPE_STRING:
++		return !strcmp(username, o->v.string);
++		break;
++
++	case UCI_TYPE_LIST:
++		uci_foreach_element(&o->v.list, e)
++			if (!strcmp(username, e->name))
++				return true;
++		return false;
++
++	default:
++		break;
++	}
++
++	return false;
++}
++
++static bool rpc_uci_section_read_access(const char *username, struct uci_section *s)
++{
++	struct uci_element *e;
++	// NULL username = don't do checking
++	if (!username)
++		return true;
++
++	uci_foreach_element(&s->options, e)
++		if (!strcmp(ACCESS_PREFIX "r", e->name))
++			return rpc_uci_option_username_in_list(username, uci_to_option(e));
++
++	// there was no access list, allow access
++	return true;
++}
++
++static bool rpc_uci_option_read_access(const char *username, struct uci_option *o)
++{
++	// NULL username = don't do checking
++	if (!username)
++		return true;
++
++	if (!strncmp(ACCESS_PREFIX, o->e.name, (sizeof ACCESS_PREFIX) - 1)) {
++		// access list can only be seen by those in it
++		return rpc_uci_option_username_in_list(username, o);
++	}
++
++	// other options can be seen if we have read access to that section
++	return rpc_uci_section_read_access(username, o->section);
++}
++
+ /*
+  * Test read access to given config. If the passed "sid" blob attribute pointer
+  * is NULL then the precedure was not invoked through the ubus-rpc so we do not
+@@ -428,7 +482,7 @@ rpc_uci_match_section(struct uci_section *s,
+  *  2) If the uci_option is of type string, put its value directly into the blob
+  *     buffer.
+  */
+-static void
++static int
+ rpc_uci_dump_option(struct uci_option *o, const char *name)
+ {
+ 	void *c;
+@@ -452,6 +506,8 @@ rpc_uci_dump_option(struct uci_option *o, const char *name)
+ 	default:
+ 		break;
+ 	}
++
++	return 1;
+ }
+ 
+ /*
+@@ -462,12 +518,16 @@ rpc_uci_dump_option(struct uci_option *o, const char *name)
+  * Adds three special keys ".anonymous", ".type" and ".name" which specify the
+  * corresponding section properties.
+  */
+-static void
+-rpc_uci_dump_section(struct uci_section *s, const char *name, int index)
++static int
++rpc_uci_dump_section(struct uci_section *s, const char *name, int index, const char *username)
+ {
+ 	void *c;
+ 	struct uci_option *o;
+ 	struct uci_element *e;
++	int count = 0;
++
++	if (!rpc_uci_section_read_access(username, s))
++		return 0;
+ 
+ 	c = blobmsg_open_table(&buf, name);
+ 
+@@ -481,10 +541,11 @@ rpc_uci_dump_section(struct uci_section *s, const char *name, int index)
+ 	uci_foreach_element(&s->options, e)
+ 	{
+ 		o = uci_to_option(e);
+-		rpc_uci_dump_option(o, o->e.name);
++		count += rpc_uci_dump_option(o, o->e.name);
+ 	}
+ 
+ 	blobmsg_close_table(&buf, c);
++	return count;
+ }
+ 
+ /*
+@@ -495,13 +556,14 @@ rpc_uci_dump_section(struct uci_section *s, const char *name, int index)
+  * Only dumps sections matching the given "type" and "matches", see explaination
+  * of rpc_uci_match_section() for details.
+  */
+-static void
++static int
+ rpc_uci_dump_package(struct uci_package *p, const char *name,
+-                     struct blob_attr *type, struct blob_attr *matches)
++                     struct blob_attr *type, struct blob_attr *matches, const char *username)
+ {
+ 	void *c;
+ 	struct uci_element *e;
+ 	int i = -1;
++	int count = 0;
+ 
+ 	c = blobmsg_open_table(&buf, name);
+ 
+@@ -512,10 +574,12 @@ rpc_uci_dump_package(struct uci_package *p, const char *name,
+ 		if (!rpc_uci_match_section(uci_to_section(e), type, matches))
+ 			continue;
+ 
+-		rpc_uci_dump_section(uci_to_section(e), e->name, i);
++		count += rpc_uci_dump_section(uci_to_section(e), e->name, i, username);
+ 	}
+ 
+ 	blobmsg_close_table(&buf, c);
++
++	return count;
+ }
+ 
+ 
+@@ -526,6 +590,8 @@ rpc_uci_getcommon(struct ubus_context *ctx, struct ubus_request_data *req,
+ 	struct blob_attr *tb[__RPC_G_MAX];
+ 	struct uci_package *p = NULL;
+ 	struct uci_ptr ptr = { 0 };
++	const char *username;
++	int count;
+ 
+ 	blobmsg_parse(rpc_uci_get_policy, __RPC_G_MAX, tb,
+ 	              blob_data(msg), blob_len(msg));
+@@ -557,18 +623,40 @@ rpc_uci_getcommon(struct ubus_context *ctx, struct ubus_request_data *req,
+ 
+ 	blob_buf_init(&buf, 0);
+ 
++	username = rpc_session_get_username(tb[RPC_G_SESSION]);
++	fprintf(stderr, "got username for session, %s\n", username);
++
+ 	switch (ptr.last->type)
+ 	{
+ 	case UCI_TYPE_PACKAGE:
+-		rpc_uci_dump_package(ptr.p, "values", tb[RPC_G_TYPE], tb[RPC_G_MATCH]);
++		// pass in username so dump can skip sections which are not allowed
++		count = rpc_uci_dump_package(ptr.p, "values", tb[RPC_G_TYPE], tb[RPC_G_MATCH], username);
++		fprintf(stderr, "have %d sections\n", count);
+ 		break;
+ 
+ 	case UCI_TYPE_SECTION:
+-		rpc_uci_dump_section(ptr.s, "values", -1);
++		count = rpc_uci_dump_section(ptr.s, "values", -1, username);
++
++		if (!count) {
++			// section skipped due to access, behave as if no such section
++			blob_buf_free(&buf);
++			uci_unload(cursor, p);
++			return UBUS_STATUS_OK;
++		}
++
+ 		break;
+ 
+ 	case UCI_TYPE_OPTION:
++		// option skipped due to access, behave as if no such option
++		if (!rpc_uci_option_read_access(username, ptr.o)) {
++			fprintf(stderr, "hiding option\n");
++			blob_buf_free(&buf);
++			uci_unload(cursor, p);
++			return UBUS_STATUS_OK;
++		}
++
+ 		rpc_uci_dump_option(ptr.o, "value");
++
+ 		break;
+ 
+ 	default:
+-- 
+2.9.0
+
