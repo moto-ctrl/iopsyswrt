@@ -1,0 +1,31 @@
+
+# Prevent ubusd from crashing if a client adds a type with zero methods.
+# 
+# Ronny Nilsson <ronny.nilsson@inteno.se>
+
+
+diff --git a/ubusd_proto.c b/ubusd_proto.c
+index 991a70a..5ccebbb 100644
+--- a/ubusd_proto.c
++++ b/ubusd_proto.c
+@@ -161,12 +161,15 @@ static void ubusd_send_obj(struct ubus_client *cl, struct ubus_msg_buf *ub, stru
+ 	if (obj->path.key)
+ 		blob_put_string(&b, UBUS_ATTR_OBJPATH, obj->path.key);
+ 	blob_put_int32(&b, UBUS_ATTR_OBJID, obj->id.id);
+-	blob_put_int32(&b, UBUS_ATTR_OBJTYPE, obj->type->id.id);
+ 
+-	s = blob_nest_start(&b, UBUS_ATTR_SIGNATURE);
+-	list_for_each_entry(m, &obj->type->methods, list)
+-		blobmsg_add_blob(&b, m->data);
+-	blob_nest_end(&b, s);
++	if(obj->type) {
++		blob_put_int32(&b, UBUS_ATTR_OBJTYPE, obj->type->id.id);
++
++		s = blob_nest_start(&b, UBUS_ATTR_SIGNATURE);
++		list_for_each_entry(m, &obj->type->methods, list)
++			blobmsg_add_blob(&b, m->data);
++		blob_nest_end(&b, s);
++	}
+ 
+ 	ubus_send_msg_from_blob(cl, ub, UBUS_MSG_DATA);
+ }
