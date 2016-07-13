@@ -484,6 +484,10 @@ define Package/iptables/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/sbin/iptables{,-restore,-save} $(1)/usr/sbin/
 	$(INSTALL_DIR) $(1)/usr/lib/iptables
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_MASQUERADE.so $(1)/usr/lib/iptables/
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_DNAT.so $(1)/usr/lib/iptables/
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_LOG.so $(1)/usr/lib/iptables/
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_REDIRECT.so $(1)/usr/lib/iptables/
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_SNAT.so $(1)/usr/lib/iptables/
 endef
 
 define Package/ip6tables/install
