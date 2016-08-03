@@ -7,8 +7,6 @@ Subject: [PATCH 2/3] Make libubus thread safe by transforming global RW
  need a recompile due to a modified header file.
 
 
-diff --git a/libubus-internal.h b/libubus-internal.h
-index f62edc3..1bb9635 100644
 --- a/libubus-internal.h
 +++ b/libubus-internal.h
 @@ -17,7 +17,7 @@
@@ -20,11 +18,9 @@ index f62edc3..1bb9635 100644
  void ubus_handle_data(struct uloop_fd *u, unsigned int events);
  int ubus_send_msg(struct ubus_context *ctx, uint32_t seq,
  		  struct blob_attr *msg, int cmd, uint32_t peer, int fd);
-diff --git a/libubus-io.c b/libubus-io.c
-index 465b6f6..1512c2b 100644
 --- a/libubus-io.c
 +++ b/libubus-io.c
-@@ -41,12 +41,10 @@ static const struct blob_attr_info const ubus_policy[UBUS_ATTR_MAX] = {
+@@ -41,12 +41,10 @@ static const struct blob_attr_info const
  	[UBUS_ATTR_SUBSCRIBERS] = { .type = BLOB_ATTR_NESTED },
  };
  
@@ -39,8 +35,8 @@ index 465b6f6..1512c2b 100644
  }
  
  static void wait_data(int fd, bool write)
-@@ -137,8 +135,8 @@ int __hidden ubus_send_msg(struct ubus_context *ctx, uint32_t seq,
- 	hdr.peer = peer;
+@@ -137,8 +135,8 @@ int __hidden ubus_send_msg(struct ubus_c
+ 	hdr.peer = cpu_to_be32(peer);
  
  	if (!msg) {
 -		blob_buf_init(&b, 0);
@@ -50,11 +46,9 @@ index 465b6f6..1512c2b 100644
  	}
  
  	iov[1].iov_base = (char *) msg;
-diff --git a/libubus-obj.c b/libubus-obj.c
-index 8bc83dc..3b9a038 100644
 --- a/libubus-obj.c
 +++ b/libubus-obj.c
-@@ -96,12 +96,12 @@ void __hidden ubus_process_obj_msg(struct ubus_context *ctx, struct ubus_msghdr_
+@@ -100,12 +100,12 @@ void __hidden ubus_process_obj_msg(struc
  	void (*cb)(struct ubus_context *, struct ubus_msghdr *,
  		   struct ubus_object *, struct blob_attr **);
  	struct ubus_msghdr *hdr = &buf->hdr;
@@ -69,7 +63,7 @@ index 8bc83dc..3b9a038 100644
  	if (!attrbuf[UBUS_ATTR_OBJID])
  		return;
  
-@@ -140,7 +140,8 @@ void __hidden ubus_process_obj_msg(struct ubus_context *ctx, struct ubus_msghdr_
+@@ -144,7 +144,8 @@ void __hidden ubus_process_obj_msg(struc
  static void ubus_add_object_cb(struct ubus_request *req, int type, struct blob_attr *msg)
  {
  	struct ubus_object *obj = req->priv;
@@ -79,7 +73,7 @@ index 8bc83dc..3b9a038 100644
  
  	if (!attrbuf[UBUS_ATTR_OBJID])
  		return;
-@@ -154,34 +155,34 @@ static void ubus_add_object_cb(struct ubus_request *req, int type, struct blob_a
+@@ -158,34 +159,34 @@ static void ubus_add_object_cb(struct ub
  	avl_insert(&req->ctx->objects, &obj->avl);
  }
  
@@ -122,7 +116,7 @@ index 8bc83dc..3b9a038 100644
  
  	return true;
  }
-@@ -191,18 +192,18 @@ int ubus_add_object(struct ubus_context *ctx, struct ubus_object *obj)
+@@ -195,18 +196,18 @@ int ubus_add_object(struct ubus_context
  	struct ubus_request req;
  	int ret;
  
@@ -146,7 +140,7 @@ index 8bc83dc..3b9a038 100644
  		return UBUS_STATUS_INVALID_ARGUMENT;
  
  	req.raw_data_cb = ubus_add_object_cb;
-@@ -220,7 +221,8 @@ int ubus_add_object(struct ubus_context *ctx, struct ubus_object *obj)
+@@ -224,7 +225,8 @@ int ubus_add_object(struct ubus_context
  static void ubus_remove_object_cb(struct ubus_request *req, int type, struct blob_attr *msg)
  {
  	struct ubus_object *obj = req->priv;
@@ -156,7 +150,7 @@ index 8bc83dc..3b9a038 100644
  
  	if (!attrbuf[UBUS_ATTR_OBJID])
  		return;
-@@ -238,10 +240,10 @@ int ubus_remove_object(struct ubus_context *ctx, struct ubus_object *obj)
+@@ -242,10 +244,10 @@ int ubus_remove_object(struct ubus_conte
  	struct ubus_request req;
  	int ret;
  
@@ -170,8 +164,6 @@ index 8bc83dc..3b9a038 100644
  		return UBUS_STATUS_INVALID_ARGUMENT;
  
  	req.raw_data_cb = ubus_remove_object_cb;
-diff --git a/libubus-req.c b/libubus-req.c
-index 2197f2a..3950e5f 100644
 --- a/libubus-req.c
 +++ b/libubus-req.c
 @@ -23,7 +23,7 @@ struct ubus_pending_data {
@@ -183,7 +175,7 @@ index 2197f2a..3950e5f 100644
  
  	if (req->raw_data_cb)
  		req->raw_data_cb(req, type, data);
-@@ -31,7 +31,7 @@ static void req_data_cb(struct ubus_request *req, int type, struct blob_attr *da
+@@ -31,7 +31,7 @@ static void req_data_cb(struct ubus_requ
  	if (!req->data_cb)
  		return;
  
@@ -192,7 +184,7 @@ index 2197f2a..3950e5f 100644
  	req->data_cb(req, type, attr[UBUS_ATTR_DATA]);
  }
  
-@@ -184,10 +184,10 @@ int ubus_complete_request(struct ubus_context *ctx, struct ubus_request *req,
+@@ -188,10 +188,10 @@ int ubus_complete_request(struct ubus_co
  
  void ubus_complete_deferred_request(struct ubus_context *ctx, struct ubus_request_data *req, int ret)
  {
@@ -207,7 +199,7 @@ index 2197f2a..3950e5f 100644
  }
  
  int ubus_send_reply(struct ubus_context *ctx, struct ubus_request_data *req,
-@@ -195,10 +195,10 @@ int ubus_send_reply(struct ubus_context *ctx, struct ubus_request_data *req,
+@@ -199,10 +199,10 @@ int ubus_send_reply(struct ubus_context
  {
  	int ret;
  
@@ -222,7 +214,7 @@ index 2197f2a..3950e5f 100644
  	if (ret < 0)
  		return UBUS_STATUS_NO_DATA;
  
-@@ -208,13 +208,13 @@ int ubus_send_reply(struct ubus_context *ctx, struct ubus_request_data *req,
+@@ -212,13 +212,13 @@ int ubus_send_reply(struct ubus_context
  int ubus_invoke_async(struct ubus_context *ctx, uint32_t obj, const char *method,
                         struct blob_attr *msg, struct ubus_request *req)
  {
@@ -241,7 +233,7 @@ index 2197f2a..3950e5f 100644
  		return UBUS_STATUS_INVALID_ARGUMENT;
  
  	return 0;
-@@ -255,17 +255,17 @@ __ubus_notify_async(struct ubus_context *ctx, struct ubus_object *obj,
+@@ -259,17 +259,17 @@ __ubus_notify_async(struct ubus_context
  {
  	memset(req, 0, sizeof(*req));
  
@@ -265,7 +257,7 @@ index 2197f2a..3950e5f 100644
  		return UBUS_STATUS_INVALID_ARGUMENT;
  
  	/* wait for status message from ubusd first */
-@@ -304,7 +304,8 @@ int ubus_notify(struct ubus_context *ctx, struct ubus_object *obj,
+@@ -308,7 +308,8 @@ int ubus_notify(struct ubus_context *ctx
  
  static bool ubus_get_status(struct ubus_msghdr_buf *buf, int *ret)
  {
@@ -275,7 +267,7 @@ index 2197f2a..3950e5f 100644
  
  	if (!attrbuf[UBUS_ATTR_STATUS])
  		return false;
-@@ -400,7 +401,7 @@ ubus_find_request(struct ubus_context *ctx, uint32_t seq, uint32_t peer, int *id
+@@ -404,7 +405,7 @@ ubus_find_request(struct ubus_context *c
  static void ubus_process_notify_status(struct ubus_request *req, int id, struct ubus_msghdr_buf *buf)
  {
  	struct ubus_notify_request *nreq;
@@ -284,7 +276,7 @@ index 2197f2a..3950e5f 100644
  	struct blob_attr *cur;
  	int rem, idx = 1;
  	int ret = 0;
-@@ -410,7 +411,7 @@ static void ubus_process_notify_status(struct ubus_request *req, int id, struct
+@@ -414,7 +415,7 @@ static void ubus_process_notify_status(s
  
  	if (!id) {
  		/* first id: ubusd's status message with a list of ids */
@@ -293,11 +285,18 @@ index 2197f2a..3950e5f 100644
  		if (tb[UBUS_ATTR_SUBSCRIBERS]) {
  			blob_for_each_attr(cur, tb[UBUS_ATTR_SUBSCRIBERS], rem) {
  				if (!blob_check_type(blob_data(cur), blob_len(cur), BLOB_ATTR_INT32))
-diff --git a/libubus-sub.c b/libubus-sub.c
-index 8793133..a4de5eb 100644
+@@ -473,6 +474,6 @@ void __hidden ubus_process_req_msg(struc
+ 
+ int __ubus_monitor(struct ubus_context *ctx, const char *type)
+ {
+-	blob_buf_init(&b, 0);
+-	return ubus_invoke(ctx, UBUS_SYSTEM_OBJECT_MONITOR, type, b.head, NULL, NULL, 1000);
++	blob_buf_init(&ctx->b, 0);
++	return ubus_invoke(ctx, UBUS_SYSTEM_OBJECT_MONITOR, type, ctx->b.head, NULL, NULL, 1000);
+ }
 --- a/libubus-sub.c
 +++ b/libubus-sub.c
-@@ -46,11 +46,11 @@ __ubus_subscribe_request(struct ubus_context *ctx, struct ubus_object *obj, uint
+@@ -46,11 +46,11 @@ __ubus_subscribe_request(struct ubus_con
  {
  	struct ubus_request req;
  
@@ -313,11 +312,9 @@ index 8793133..a4de5eb 100644
  		return UBUS_STATUS_INVALID_ARGUMENT;
  
  	return ubus_complete_request(ctx, &req, 0);
-diff --git a/libubus.c b/libubus.c
-index 17d5837..dee8c62 100644
 --- a/libubus.c
 +++ b/libubus.c
-@@ -36,8 +36,6 @@ static const char* const __ubus_strerror[__UBUS_STATUS_LAST] = {
+@@ -36,8 +36,6 @@ static const char* const __ubus_strerror
  	[UBUS_STATUS_CONNECTION_FAILED] = "Connection failed",
  };
  
@@ -326,7 +323,7 @@ index 17d5837..dee8c62 100644
  struct ubus_pending_msg {
  	struct list_head list;
  	struct ubus_msghdr_buf hdr;
-@@ -130,10 +128,10 @@ static void ubus_lookup_cb(struct ubus_request *ureq, int type, struct blob_attr
+@@ -134,10 +132,10 @@ static void ubus_lookup_cb(struct ubus_r
  {
  	struct ubus_lookup_request *req;
  	struct ubus_object_data obj;
@@ -339,7 +336,7 @@ index 17d5837..dee8c62 100644
  
  	if (!attr[UBUS_ATTR_OBJID] || !attr[UBUS_ATTR_OBJPATH] ||
  	    !attr[UBUS_ATTR_OBJTYPE])
-@@ -152,11 +150,11 @@ int ubus_lookup(struct ubus_context *ctx, const char *path,
+@@ -156,11 +154,11 @@ int ubus_lookup(struct ubus_context *ctx
  {
  	struct ubus_lookup_request lookup;
  
@@ -354,7 +351,7 @@ index 17d5837..dee8c62 100644
  		return UBUS_STATUS_INVALID_ARGUMENT;
  
  	lookup.req.raw_data_cb = ubus_lookup_cb;
-@@ -167,10 +165,10 @@ int ubus_lookup(struct ubus_context *ctx, const char *path,
+@@ -171,10 +169,10 @@ int ubus_lookup(struct ubus_context *ctx
  
  static void ubus_lookup_id_cb(struct ubus_request *req, int type, struct blob_attr *msg)
  {
@@ -367,7 +364,7 @@ index 17d5837..dee8c62 100644
  
  	if (!attr[UBUS_ATTR_OBJID])
  		return;
-@@ -182,11 +180,11 @@ int ubus_lookup_id(struct ubus_context *ctx, const char *path, uint32_t *id)
+@@ -186,11 +184,11 @@ int ubus_lookup_id(struct ubus_context *
  {
  	struct ubus_request req;
  
@@ -382,7 +379,7 @@ index 17d5837..dee8c62 100644
  		return UBUS_STATUS_INVALID_ARGUMENT;
  
  	req.raw_data_cb = ubus_lookup_id_cb;
-@@ -251,15 +249,15 @@ int ubus_send_event(struct ubus_context *ctx, const char *id,
+@@ -255,15 +253,15 @@ int ubus_send_event(struct ubus_context
  	struct ubus_request req;
  	void *s;
  
@@ -406,20 +403,20 @@ index 17d5837..dee8c62 100644
  		return UBUS_STATUS_INVALID_ARGUMENT;
  
  	return ubus_complete_request(ctx, &req, 0);
-@@ -353,7 +351,7 @@ struct ubus_context *ubus_connect(const char *path)
+@@ -358,9 +356,9 @@ struct ubus_context *ubus_connect(const
  
  void ubus_shutdown(struct ubus_context *ctx)
  {
 -	blob_buf_free(&b);
+ 	if (!ctx)
+ 		return;
 +	blob_buf_free(&ctx->b);
  	close(ctx->sock.fd);
  	free(ctx->msgbuf.data);
  }
-diff --git a/libubus.h b/libubus.h
-index 08dac49..608fde6 100644
 --- a/libubus.h
 +++ b/libubus.h
-@@ -150,6 +150,7 @@ struct ubus_context {
+@@ -163,6 +163,7 @@ struct ubus_context {
  	struct ubus_msghdr_buf msgbuf;
  	uint32_t msgbuf_data_len;
  	int msgbuf_reduction_counter;
@@ -427,6 +424,3 @@ index 08dac49..608fde6 100644
  };
  
  struct ubus_object_data {
--- 
-2.1.4
-
