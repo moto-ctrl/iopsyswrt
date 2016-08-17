@@ -32,7 +32,15 @@ endef
 
 define Package/iotx/install
 	$(INSTALL_DIR) $(1)/sbin
+	$(INSTALL_DIR) $(1)/etc
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/iotx $(1)/sbin/
+	$(CP) ./files/etc/* $(1)/etc/
 endef
+
+define Package/iotx/postinst
+	/etc/init.d/iotx enable
+	/etc/init.d/iotx start
+endef
+
 
 $(eval $(call BuildPackage,iotx))
