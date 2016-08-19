@@ -493,10 +493,20 @@ define Package/iptables/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/sbin/xtables-multi $(1)/usr/sbin/
 	$(CP) $(PKG_INSTALL_DIR)/usr/sbin/iptables{,-restore,-save} $(1)/usr/sbin/
 	$(INSTALL_DIR) $(1)/usr/lib/iptables
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_MASQUERADE.so $(1)/usr/lib/iptables/
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_DNAT.so $(1)/usr/lib/iptables/
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_REDIRECT.so $(1)/usr/lib/iptables/
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_SNAT.so $(1)/usr/lib/iptables/
+
+# Fix for brcm kernel
+	if [ -e $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_MASQUERADE.so ]; then \
+		$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_MASQUERADE.so $(1)/usr/lib/iptables/ ; \
+	fi
+	if [ -e $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_DNAT.so ]; then \
+		$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_DNAT.so $(1)/usr/lib/iptables/ ; \
+	fi
+	if [ -e $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_REDIRECT.so ]; then \
+		$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_REDIRECT.so $(1)/usr/lib/iptables/ ; \
+	fi
+	if [ -e $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_SNAT.so ]; then \
+		$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_SNAT.so $(1)/usr/lib/iptables/ ; \
+	fi
 endef
 
 define Package/ip6tables/install
