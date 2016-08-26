@@ -673,6 +673,9 @@ sub update_feed($$$$$)
 	my $perform_update=shift;
 	my $rewrite_urls=shift;
 	my $force_relocate=update_location( $name, "@$src" );
+	my $skip=0;
+
+	my $feed_commit=`git -C feeds/$name rev-parse HEAD`;
 
 	if( $force_relocate ) {
 		warn "Source of feed $name has changed, replacing copy\n";
@@ -684,6 +687,23 @@ sub update_feed($$$$$)
 	$perform_update and do {
 		my $failed = 1;
 		foreach my $feedsrc (@$src) {
+
+		    if (index($feedsrc, "^") != -1) {
+
+			# Feed points to a commit
+			my ($base_commit, $commit) = split(/\^/, $feedsrc, 2);
+			chomp($feed_commit);
+			chomp($commit);
+			
+			if ( $feed_commit eq $commit ) {
+			    # HEAD points to same commit as in feeds.conf
+			    print "Feed $name is up to date with feeds.conf: $commit\n";
+			    $failed = 0;
+			    $skip = 1;
+			    next;
+			}
+		    } 
+
 			warn "Updating feed '$name' from '$feedsrc' ...\n";
 			next unless update_feed_via($type, $name, $feedsrc, $force_relocate, $rewrite_urls) == 0;
 			$failed = 0;
@@ -694,11 +714,13 @@ sub update_feed($$$$$)
 			return 1;
 		};
 	};
-	warn "Create index file './feeds/$name.index' \n";
-	update_index($name) == 0 or do {
+	if ( $skip == 0 ) {
+	    warn "Create index file './feeds/$name.index' \n";
+	    update_index($name) == 0 or do {
 		warn "failed.\n";
 		return 1;
-	};
+	    };
+	}
 	return 0;
 }
 
