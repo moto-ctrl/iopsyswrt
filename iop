@@ -21,7 +21,7 @@ function register_command {
 
 function dump_commands {
     
-    printf "Avaliable commands:\n"
+    printf "Available commands:\n"
     for i in $(seq 0 $arr_index); do
         printf "   %-25s%s\n" "${command_array[$i]}" "${help_array[$i]}"
     done
