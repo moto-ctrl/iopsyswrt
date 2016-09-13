@@ -161,7 +161,7 @@ define Device/ubnt-erx
   DEVICE_TITLE := Ubiquiti EdgeRouter X
   DEVICE_PACKAGES := -kmod-mt76 -kmod-rt2800-pci -kmod-cfg80211 -wpad-mini -iwinfo
 endef
-TARGET_DEVICES += ubnt-erx
+#TARGET_DEVICES += ubnt-erx
 
 define Device/sk-wb8
   DTS := SK-WB8
