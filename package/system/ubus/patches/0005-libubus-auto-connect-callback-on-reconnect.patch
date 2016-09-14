@@ -1,0 +1,30 @@
+#Author: Alex Oprea <alex.oprea@inteno.se>
+#Date:   Fri Jul 22 16:45:21 2016 +0200
+#
+#    libubus: c api: ubus_auto_connect: trigger connect callback on reconnect too
+#
+#    	libubus c api: ubus_auto_connect did not trigger the connect callback
+#    	on reconnects, but only on the first connect. The same for the
+#    	printing of the info message to stderr. Fixed this two.
+
+diff --git a/libubus.c b/libubus.c
+index ccaa069..a2755c9 100644
+--- a/libubus.c
++++ b/libubus.c
+@@ -300,10 +300,14 @@ static void ubus_auto_reconnect_cb(struct uloop_timeout *timeout)
+ {
+ 	struct ubus_auto_conn *conn = container_of(timeout, struct ubus_auto_conn, timer);
+ 
+-	if (!ubus_reconnect(&conn->ctx, conn->path))
++	if (!ubus_reconnect(&conn->ctx, conn->path)) {
+ 		ubus_add_uloop(&conn->ctx);
+-	else
++		if (conn->cb)
++			conn->cb(&conn->ctx);
++	} else {
+ 		uloop_timeout_set(timeout, 1000);
++		fprintf(stderr, "failed to connect to ubus\n");
++	}
+ }
+ 
+ static void ubus_auto_disconnect_cb(struct ubus_context *ctx)
