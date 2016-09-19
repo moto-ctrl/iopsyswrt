@@ -7,6 +7,7 @@ NAME=rpcd
 PROG=/sbin/rpcd
 
 USERS=""
+OWLNUM=0
 
 owsd_acl() {
 	local section=$1
@@ -28,6 +29,8 @@ owsd_acl() {
 			acl_add_user $usr
 		done
 	fi
+
+	OWLNUM=$((OWLNUM+1))
 }
 
 append_users() {
@@ -50,6 +53,9 @@ rpcd_acl() {
 		uci -q add_list rpcd.$section.owsd_listen="$owl"
 		_i=$((_i+1))
 	done
+
+	[ $((OWLNUM+1)) -eq $_i ] && uci -q delete rpcd.$section.owsd_listen
+
 	json_select ..
 }
 
@@ -61,6 +67,7 @@ handle_owsd_acl() {
 	json_init
 	for USR in $USERS; do
 		json_add_array "$USR"
+		OWLNUM=0
 		config_foreach owsd_acl "owsd-listen" "$USR"
 		json_close_array
 	done
