@@ -65,15 +65,6 @@ index d3e693c..ad0858c 100644
  		/* test for matching password */
  		ptr.option = "password";
  		ptr.o = NULL;
-@@ -1099,7 +1121,7 @@ rpc_handle_login(struct ubus_context *ctx, struct ubus_object *obj,
- 
- 	blobmsg_parse(login_policy, __RPC_L_MAX, tb, blob_data(msg), blob_len(msg));
- 
--	if (!tb[RPC_L_USERNAME] || !tb[RPC_L_PASSWORD]) {
-+	if (!tb[RPC_L_USERNAME] || !tb[RPC_L_PASSWORD] || !tb[RPC_L_OWSD_LISTENER]) {
- 		rv = UBUS_STATUS_INVALID_ARGUMENT;
- 		goto out;
- 	}
 @@ -1112,7 +1134,8 @@ rpc_handle_login(struct ubus_context *ctx, struct ubus_object *obj,
  	}
  
