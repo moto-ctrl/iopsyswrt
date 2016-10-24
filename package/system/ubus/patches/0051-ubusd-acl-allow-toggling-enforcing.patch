@@ -1,0 +1,134 @@
+From 8ad6b8cbfdb20c37f18d82d1c4fe49d2890f3b3b Mon Sep 17 00:00:00 2001
+From: Denis Osvald <denis.osvald@sartura.hr>
+Date: Mon, 24 Oct 2016 16:33:46 +0200
+Subject: [PATCH 51/53] ubusd: acl: allow toggling enforcing
+
+Signed-off-by: Denis Osvald <denis.osvald@sartura.hr>
+---
+ cli.c       | 18 ++++++++++++++++++
+ ubusd_acl.c | 46 +++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 63 insertions(+), 1 deletion(-)
+
+diff --git a/cli.c b/cli.c
+index 080f953..4281b8a 100644
+--- a/cli.c
++++ b/cli.c
+@@ -457,6 +457,22 @@ static int ubus_cli_monitor(struct ubus_context *ctx, int argc, char **argv)
+ 	return 0;
+ }
+ 
++static int ubus_cli_acl(struct ubus_context *ctx, int argc, char **argv)
++{
++	blob_buf_init(&b, 0);
++	if (argc < 1) {
++		fprintf(stderr, "Failed to parse message data\n");
++		return -1;
++	}
++
++	if (argc == 2 && !blobmsg_add_json_from_string(&b, argv[1])) {
++		if (!simple_output)
++			fprintf(stderr, "Failed to parse message data\n");
++		return -1;
++	}
++	return ubus_invoke(ctx, UBUS_SYSTEM_OBJECT_ACL, argv[0], b.head, receive_call_result_data, NULL, timeout * 1000);
++}
++
+ static int add_monitor_type(const char *type)
+ {
+ 	int i;
+@@ -492,6 +508,7 @@ static int usage(const char *prog)
+ 		" - send <type> [<message>]		Send an event\n"
+ 		" - wait_for <object> [<object>...]	Wait for multiple objects to appear on ubus\n"
+ 		" - monitor				Monitor ubus traffic\n"
++		" - acl					acl control\n"
+ 		"\n", prog);
+ 	return 1;
+ }
+@@ -507,6 +524,7 @@ static struct {
+ 	{ "send", ubus_cli_send },
+ 	{ "wait_for", ubus_cli_wait_for },
+ 	{ "monitor", ubus_cli_monitor },
++	{ "acl", ubus_cli_acl },
+ };
+ 
+ int main(int argc, char **argv)
+diff --git a/ubusd_acl.c b/ubusd_acl.c
+index 0c9a6f8..558f635 100644
+--- a/ubusd_acl.c
++++ b/ubusd_acl.c
+@@ -71,6 +71,9 @@ static struct avl_tree ubusd_acls;
+ static int ubusd_acl_seq;
+ static struct ubus_object *acl_obj;
+ 
++static bool enforce_root = false;
++static bool enforce_unnamed = false;
++
+ static int
+ ubusd_acl_match_path(const void *k1, const void *k2, void *ptr)
+ {
+@@ -107,9 +110,16 @@ ubusd_acl_check(struct ubus_client *cl, const char *obj,
+ 	struct blob_attr *cur;
+ 	int rem;
+ 
+-	if (!cl->uid || !obj)
++	if (!enforce_root && !cl->uid)
+ 		return 0;
+ 
++	if (!obj) {
++		if (!enforce_unnamed)
++			return 0;
++		else
++			obj = "";
++	}
++
+ 	acl = avl_find_le_element(&ubusd_acls, obj, acl, avl);
+ 	if (!acl)
+ 		return -1;
+@@ -500,10 +510,44 @@ static int ubusd_reply_query(struct ubus_client *cl, struct ubus_msg_buf *ub, st
+ 	return 0;
+ }
+ 
++static int ubusd_reply_enforce(struct ubus_client *cl, struct ubus_msg_buf *ub, struct blob_attr **attr, struct blob_attr *msg)
++{
++	struct ubus_object *obj;
++
++	if (!attr[UBUS_ATTR_OBJID])
++		return UBUS_STATUS_INVALID_ARGUMENT;
++
++	obj = ubusd_find_object(blob_get_u32(attr[UBUS_ATTR_OBJID]));
++	if (!obj)
++		return UBUS_STATUS_NOT_FOUND;
++
++	unsigned rem;
++	struct blob_attr *cur;
++	if (attr) blob_for_each_attr(cur, attr[UBUS_ATTR_DATA], rem) {
++		if (blobmsg_type(cur) == BLOBMSG_TYPE_INT8 && !strcmp("root_user", blobmsg_name(cur)))
++			enforce_root = blobmsg_get_u8(cur);
++		else if (blobmsg_type(cur) == BLOBMSG_TYPE_INT8 && !strcmp("internal_obj", blobmsg_name(cur)))
++			enforce_unnamed = blobmsg_get_u8(cur);
++	}
++
++	blob_buf_init(&b, 0);
++	blob_put_int32(&b, UBUS_ATTR_OBJID, obj->id.id);
++	void *d = blob_nest_start(&b, UBUS_ATTR_DATA);
++	blobmsg_add_u8(&b, "root_user", enforce_root);
++	blobmsg_add_u8(&b, "internal_obj", enforce_unnamed);
++
++	blob_nest_end(&b, d);
++	ubus_proto_send_msg_from_blob(cl, ub, UBUS_MSG_DATA);
++
++	return 0;
++}
++
+ static int ubusd_acl_recv(struct ubus_client *cl, struct ubus_msg_buf *ub, const char *method, struct blob_attr *msg)
+ {
+ 	if (!strcmp(method, "query"))
+ 		return ubusd_reply_query(cl, ub, ubus_parse_msg(ub->data), msg);
++	if (!strcmp(method, "enforce"))
++		return ubusd_reply_enforce(cl, ub, ubus_parse_msg(ub->data), msg);
+ 
+ 	return UBUS_STATUS_INVALID_COMMAND;
+ }
+-- 
+2.10.0
+
