@@ -1,0 +1,146 @@
+From 3f9b2c3a2295eb2bff2ae190b460978c710de97f Mon Sep 17 00:00:00 2001
+From: Denis Osvald <denis.osvald@sartura.hr>
+Date: Mon, 24 Oct 2016 16:34:14 +0200
+Subject: [PATCH 52/53] ubusd: acl: keep stats of checked ACLs
+
+Signed-off-by: Denis Osvald <denis.osvald@sartura.hr>
+---
+ ubusd_acl.c | 97 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+
+diff --git a/ubusd_acl.c b/ubusd_acl.c
+index 558f635..d3bdb32 100644
+--- a/ubusd_acl.c
++++ b/ubusd_acl.c
+@@ -65,6 +65,13 @@ struct ubusd_acl_file {
+ 	int ok;
+ };
+ 
++struct acl_attempt {
++	struct avl_node avl;
++	int count;
++};
++
++static struct avl_tree ubusd_acl_attempts;
++
+ const char *ubusd_acl_dir = "/usr/share/acl.d";
+ static struct blob_buf bbuf;
+ static struct avl_tree ubusd_acls;
+@@ -110,6 +117,21 @@ ubusd_acl_check(struct ubus_client *cl, const char *obj,
+ 	struct blob_attr *cur;
+ 	int rem;
+ 
++	size_t k_size = (obj ? strlen(obj) : 0) + (method ? strlen(method) : 0) + strlen(cl->user) + strlen(cl->exe) + 10;
++	char *k = malloc(k_size);
++	snprintf(k, k_size, "%d-%s::%s,%s,%s", type, obj?obj:"@", method?method:"#", cl->user, cl->exe);
++
++	struct acl_attempt *att = avl_find_element(&ubusd_acl_attempts, k, att, avl);
++	if (att) {
++		++att->count;
++		free(k);
++	} else {
++		att = malloc(sizeof *att);
++		att->count = 1;
++		att->avl.key = k;
++		avl_insert(&ubusd_acl_attempts, &att->avl);
++	}
++
+ 	if (!enforce_root && !cl->uid)
+ 		return 0;
+ 
+@@ -542,10 +564,84 @@ static int ubusd_reply_enforce(struct ubus_client *cl, struct ubus_msg_buf *ub,
+ 	return 0;
+ }
+ 
++static int ubusd_reply_stats(struct ubus_client *cl, struct ubus_msg_buf *ub, struct blob_attr **attr, struct blob_attr *msg)
++{
++	struct ubus_object *obj;
++	void *d, *a;
++
++	if (!attr[UBUS_ATTR_OBJID])
++		return UBUS_STATUS_INVALID_ARGUMENT;
++
++	obj = ubusd_find_object(blob_get_u32(attr[UBUS_ATTR_OBJID]));
++	if (!obj)
++		return UBUS_STATUS_NOT_FOUND;
++
++	struct ubusd_acl_obj *le = NULL, *ge = NULL;
++	{
++		unsigned rem;
++		struct blob_attr *cur;
++		if (attr) blob_for_each_attr(cur, attr[UBUS_ATTR_DATA], rem) {
++			if (blobmsg_type(cur) == BLOBMSG_TYPE_STRING && !strcmp("key", blobmsg_name(cur))) {
++				le = avl_find_le_element(&ubusd_acls, blobmsg_get_string(cur), le, avl);
++				ge = avl_find_ge_element(&ubusd_acls, blobmsg_get_string(cur), ge, avl);
++			}
++		}
++	}
++
++	blob_buf_init(&b, 0);
++	blob_put_int32(&b, UBUS_ATTR_OBJID, obj->id.id);
++	d = blob_nest_start(&b, UBUS_ATTR_DATA);
++	{
++		struct acl_attempt *att;
++		a = blobmsg_open_table(&b, "stats");
++		avl_for_each_element(&ubusd_acl_attempts, att, avl) {
++			if (att)
++				blobmsg_add_u32(&b, (char*)att->avl.key, att->count);
++		}
++		blobmsg_close_table(&b, a);
++
++		struct ubusd_acl_obj *acl;
++		a = blobmsg_open_table(&b, "acl");
++
++		avl_for_each_element(&ubusd_acls, acl, avl) {
++			void *t = blobmsg_open_table(&b, (char*)acl->avl.key);
++			if (acl->user)
++				blobmsg_add_string(&b, "user", acl->user);
++			if (acl->group)
++				blobmsg_add_string(&b, "group", acl->group);
++			if (acl->exe)
++				blobmsg_add_string(&b, "exe", acl->exe);
++			if (acl->publish)
++				blobmsg_add_u8(&b, "publish", acl->publish);
++			if (acl->subscribe)
++				blobmsg_add_u8(&b, "subscribe", acl->subscribe);
++			if (acl->methods)
++				blobmsg_add_blob(&b, acl->methods);
++			if (acl->tags)
++				blobmsg_add_blob(&b, acl->tags);
++			if (acl->priv)
++				blobmsg_add_blob(&b, acl->priv);
++			if (acl == le)
++				blobmsg_add_string(&b, "LLLLLLLLLLLLLLLLL", ">>>>>>");
++			if (acl == ge)
++				blobmsg_add_string(&b, "GGGGGGGGGGGGGGGGG", "<<<<<<");
++			blobmsg_close_table(&b, t);
++		}
++		blobmsg_close_table(&b, a);
++	}
++	blob_nest_end(&b, d);
++
++	ubus_proto_send_msg_from_blob(cl, ub, UBUS_MSG_DATA);
++	return 0;
++
++}
++
+ static int ubusd_acl_recv(struct ubus_client *cl, struct ubus_msg_buf *ub, const char *method, struct blob_attr *msg)
+ {
+ 	if (!strcmp(method, "query"))
+ 		return ubusd_reply_query(cl, ub, ubus_parse_msg(ub->data), msg);
++	if (!strcmp(method, "stats"))
++		return ubusd_reply_stats(cl, ub, ubus_parse_msg(ub->data), msg);
+ 	if (!strcmp(method, "enforce"))
+ 		return ubusd_reply_enforce(cl, ub, ubus_parse_msg(ub->data), msg);
+ 
+@@ -555,6 +651,7 @@ static int ubusd_acl_recv(struct ubus_client *cl, struct ubus_msg_buf *ub, const
+ void ubusd_acl_init(void)
+ {
+ 	avl_init(&ubusd_acls, avl_strcmp, true, NULL);
++	avl_init(&ubusd_acl_attempts, avl_strcmp, false, NULL);
+ 	acl_obj = ubusd_create_object_internal(NULL, UBUS_SYSTEM_OBJECT_ACL);
+ 	acl_obj->recv_msg = ubusd_acl_recv;
+ }
+-- 
+2.10.0
+

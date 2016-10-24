@@ -1,0 +1,205 @@
+From 24f7c27e089820841f6aff70d1f117d03e6b9bbb Mon Sep 17 00:00:00 2001
+From: Denis Osvald <denis.osvald@sartura.hr>
+Date: Mon, 24 Oct 2016 16:24:36 +0200
+Subject: [PATCH 53/53] ubusd: acl: allow generating ACL json files from stats
+
+Signed-off-by: Denis Osvald <denis.osvald@sartura.hr>
+---
+ ubusd_acl.c | 160 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 160 insertions(+)
+
+diff --git a/ubusd_acl.c b/ubusd_acl.c
+index d3bdb32..dfe206f 100644
+--- a/ubusd_acl.c
++++ b/ubusd_acl.c
+@@ -16,6 +16,9 @@
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ 
++#include <sys/types.h>
++#include <sys/stat.h>
++#include <fcntl.h>
+ #include <limits.h>
+ #include <syslog.h>
+ #include <unistd.h>
+@@ -23,6 +26,8 @@
+ #include <grp.h>
+ #include <pwd.h>
+ 
++#include <json-c/json.h>
++
+ #include <libubox/vlist.h>
+ #include <libubox/blobmsg_json.h>
+ #include <libubox/avl-cmp.h>
+@@ -636,6 +641,159 @@ static int ubusd_reply_stats(struct ubus_client *cl, struct ubus_msg_buf *ub, st
+ 
+ }
+ 
++static int ubusd_stats_to_acls(struct ubus_client *cl, struct ubus_msg_buf *ub, struct blob_attr **attr, struct blob_attr *msg)
++{
++	struct ubus_object *obj;
++	void *d;
++
++	if (!attr[UBUS_ATTR_OBJID])
++		return UBUS_STATUS_INVALID_ARGUMENT;
++
++	obj = ubusd_find_object(blob_get_u32(attr[UBUS_ATTR_OBJID]));
++	if (!obj)
++		return UBUS_STATUS_NOT_FOUND;
++
++	const char *dir_name = NULL;
++	{
++		unsigned rem;
++		struct blob_attr *cur;
++		blob_for_each_attr(cur, attr[UBUS_ATTR_DATA], rem) {
++			if (blobmsg_type(cur) == BLOBMSG_TYPE_STRING && !strcmp("dir", blobmsg_name(cur))) {
++				dir_name = blobmsg_get_string(cur);
++			}
++		}
++	}
++
++	if (!dir_name) {
++		blob_buf_init(&b, 0);
++		blob_put_int32(&b, UBUS_ATTR_OBJID, obj->id.id);
++		d = blob_nest_start(&b, UBUS_ATTR_DATA);
++		blobmsg_add_string(&b, "error", "specify \"dir\" argument where to write acl JSON files");
++		blob_nest_end(&b, d);
++		ubus_proto_send_msg_from_blob(cl, ub, UBUS_MSG_DATA);
++		return UBUS_STATUS_INVALID_ARGUMENT;
++	} else {
++		struct acl_attempt *att;
++
++		struct list_head acls_to_write = LIST_HEAD_INIT(acls_to_write);
++		struct ubusd_acl_obj *curr = NULL;
++
++		// hack, we're abusing avl.key as cookie to see if need closing previous obj
++		avl_for_each_element(&ubusd_acl_attempts, att, avl) {
++			if (!att)
++				continue;
++			int type;
++			char obj[128], method[128], user[128], exe[128];
++			sscanf((char*)att->avl.key, "%d-%[^:]::%[^,],%[^,],%[^,]", &type, obj, method, user, exe);
++			//snprintf(k, k_size, "%d-%s::%s,%s,%s", type, obj?obj:"", method?method:"", cl->user, cl->exe);
++
++			int found = 0;
++			list_for_each_entry(curr, &acls_to_write, list) {
++				if (!strcmp(curr->exe, exe) && !strcmp(curr->user, user)) {
++					found = 1;
++					break;
++				}
++			}
++
++			if (!found) {
++				curr = calloc(1, sizeof *curr);
++				curr->exe = strdup(exe);
++				curr->user = strdup(user);
++
++				curr->avl.key = json_object_new_object();
++
++				list_add_tail(&curr->list, &acls_to_write);
++			}
++
++			if (type == UBUS_ACL_PUBLISH)
++				curr->publish = 1;
++			if (type == UBUS_ACL_SUBSCRIBE)
++				curr->subscribe = 1;
++			if (type == UBUS_ACL_ACCESS) {
++				json_object *oj = (json_object*)curr->avl.key, *m = NULL;
++
++				json_object_object_get_ex(oj, obj, &m);
++
++				if (!m) {
++					json_object_object_add(oj, obj, m = json_object_new_array());
++				}
++
++				json_object_array_add(m, json_object_new_string(method));
++			}
++		}
++
++		int dirfd = open(dir_name, O_RDONLY);
++		if (dirfd < 0) {
++			goto out;
++		} else {
++			struct stat st = {};
++			fstat(dirfd, &st);
++			if (!S_ISDIR(st.st_mode)) {
++				goto out_dir;
++			}
++		}
++
++		list_for_each_entry(curr, &acls_to_write, list) {
++			char fnm[PATH_MAX] = "";
++			strcat(fnm, curr->user);
++			strcat(fnm, "_");
++			strcat(fnm, basename(curr->exe));
++			strcat(fnm, ".json");
++
++			int ffd = openat(dirfd, fnm, O_WRONLY | O_CREAT | O_TRUNC, 0644);
++			if (ffd < 0) {
++				perror(fnm);
++				continue;
++			}
++
++			FILE* f = fdopen(ffd, "a");
++			if (!f) {
++				close(ffd);
++				continue;
++			}
++
++
++			fprintf(f, "{\n");
++			fprintf(f, "	\"exe\": \"%s\",\n", curr->exe);
++			fprintf(f, "	\"user\": \"%s\",\n", curr->user);
++			if (curr->publish)
++				fprintf(f, "	\"publish\": [\"*\"],\n");
++			if (curr->subscribe)
++				fprintf(f, "	\"subscribe\": [\"*\"],\n");
++
++			json_object *oj = (json_object*)curr->avl.key;
++
++			fprintf(f, "	\"access\": {\n");
++			json_object_iter it;
++			json_object_object_foreachC(oj, it) {
++				fprintf(f, "		\"%s\": %s%s\n",
++						it.key, json_object_to_json_string(it.val), it.entry->next ? ", " : "");
++			}
++			fprintf(f, "	}\n");
++			fprintf(f, "}\n"); // object
++
++
++			json_object_put(oj);
++			free((void*)curr->exe);
++			free((void*)curr->user);
++
++			fclose(f);
++			close(ffd);
++		}
++
++		struct ubusd_acl_obj *o;
++		list_for_each_entry_safe(curr, o, &acls_to_write, list) {
++			free(curr);
++		}
++out_dir:
++		close(dirfd);
++	}
++
++out:
++	return 0;
++}
++
++
+ static int ubusd_acl_recv(struct ubus_client *cl, struct ubus_msg_buf *ub, const char *method, struct blob_attr *msg)
+ {
+ 	if (!strcmp(method, "query"))
+@@ -644,6 +802,8 @@ static int ubusd_acl_recv(struct ubus_client *cl, struct ubus_msg_buf *ub, const
+ 		return ubusd_reply_stats(cl, ub, ubus_parse_msg(ub->data), msg);
+ 	if (!strcmp(method, "enforce"))
+ 		return ubusd_reply_enforce(cl, ub, ubus_parse_msg(ub->data), msg);
++	if (!strcmp(method, "generate"))
++		return ubusd_stats_to_acls(cl, ub, ubus_parse_msg(ub->data), msg);
+ 
+ 	return UBUS_STATUS_INVALID_COMMAND;
+ }
+-- 
+2.10.0
+

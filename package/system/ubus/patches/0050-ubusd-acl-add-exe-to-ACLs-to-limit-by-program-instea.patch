@@ -1,0 +1,145 @@
+From 71e0bd21bbac5f9cdb191137e5603d8cc8ad7b0e Mon Sep 17 00:00:00 2001
+From: Denis Osvald <denis.osvald@sartura.hr>
+Date: Fri, 29 Jul 2016 14:22:42 +0200
+Subject: [PATCH 50/53] ubusd: acl: add exe to ACLs to limit by program instead
+ of user
+
+Signed-off-by: Denis Osvald <denis.osvald@sartura.hr>
+---
+ ubusd.h     |  1 +
+ ubusd_acl.c | 25 ++++++++++++++++++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/ubusd.h b/ubusd.h
+index 5031ed4..e832f26 100644
+--- a/ubusd.h
++++ b/ubusd.h
+@@ -44,6 +44,7 @@ struct ubus_client {
+ 	gid_t gid;
+ 	char *user;
+ 	char *group;
++	char *exe;
+ 
+ 	struct list_head objects;
+ 
+diff --git a/ubusd_acl.c b/ubusd_acl.c
+index 0028431..0c9a6f8 100644
+--- a/ubusd_acl.c
++++ b/ubusd_acl.c
+@@ -16,6 +16,7 @@
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ 
++#include <limits.h>
+ #include <syslog.h>
+ #include <unistd.h>
+ #include <glob.h>
+@@ -42,6 +43,7 @@ struct ubusd_acl_obj {
+ 
+ 	const char *user;
+ 	const char *group;
++	const char *exe;
+ 
+ 	struct blob_attr *methods;
+ 	struct blob_attr *tags;
+@@ -55,6 +57,7 @@ struct ubusd_acl_file {
+ 
+ 	const char *user;
+ 	const char *group;
++	const char *exe;
+ 
+ 	struct blob_attr *blob;
+ 	struct list_head acl;
+@@ -90,6 +93,9 @@ ubusd_acl_match_cred(struct ubus_client *cl, struct ubusd_acl_obj *obj)
+ 	if (obj->group && !strcmp(cl->group, obj->group))
+ 		return 0;
+ 
++	if (obj->exe && !strcmp(cl->exe, obj->exe))
++		return 0;
++
+ 	return -1;
+ }
+ 
+@@ -145,6 +151,9 @@ ubusd_acl_init_client(struct ubus_client *cl, int fd)
+ 	struct ucred cred;
+ 	struct passwd *pwd;
+ 	struct group *group;
++	char linkpath[PATH_MAX] = "";
++	char exepath[PATH_MAX] = "";
++	ssize_t exelen;
+ 
+ #ifdef SO_PEERCRED
+ 	unsigned int len = sizeof(struct ucred);
+@@ -163,11 +172,19 @@ ubusd_acl_init_client(struct ubus_client *cl, int fd)
+ 	if (!group)
+ 		return -1;
+ 
++	snprintf(linkpath, sizeof linkpath, "/proc/%ld/exe", (long)cred.pid);
++	exelen = readlink(linkpath, exepath, sizeof(exepath) - 1);
++	if (exelen < 0) {
++		return -1;
++	}
++	exepath[exelen] = '\0';
++
+ 	cl->uid = cred.uid;
+ 	cl->gid = cred.gid;
+ 
+ 	cl->group = strdup(group->gr_name);
+ 	cl->user = strdup(pwd->pw_name);
++	cl->exe = strdup(exepath);
+ 
+ 	return 0;
+ }
+@@ -177,6 +194,7 @@ ubusd_acl_free_client(struct ubus_client *cl)
+ {
+ 	free(cl->group);
+ 	free(cl->user);
++	free(cl->exe);
+ }
+ 
+ static void
+@@ -215,6 +233,7 @@ ubusd_acl_alloc_obj(struct ubusd_acl_file *file, const char *obj)
+ 	o = calloc_a(sizeof(*o), &k, strlen(obj) + 1);
+ 	o->user = file->user;
+ 	o->group = file->group;
++	o->exe = file->exe;
+ 	o->avl.key = k;
+ 	strcpy(k, obj);
+ 
+@@ -248,7 +267,7 @@ ubusd_acl_add_access(struct ubusd_acl_file *file, struct blob_attr *obj)
+ 	o->tags = tb[ACL_ACCESS_TAGS];
+ 	o->priv = tb[ACL_ACCESS_PRIV];
+ 
+-	if (file->user || file->group)
++	if (file->user || file->group || file->exe)
+ 		file->ok = 1;
+ }
+ 
+@@ -271,6 +290,7 @@ ubusd_acl_add_publish(struct ubusd_acl_file *file, const char *obj)
+ enum {
+ 	ACL_USER,
+ 	ACL_GROUP,
++	ACL_EXE,
+ 	ACL_ACCESS,
+ 	ACL_PUBLISH,
+ 	ACL_SUBSCRIBE,
+@@ -281,6 +301,7 @@ enum {
+ static const struct blobmsg_policy acl_policy[__ACL_MAX] = {
+ 	[ACL_USER] = { .name = "user", .type = BLOBMSG_TYPE_STRING },
+ 	[ACL_GROUP] = { .name = "group", .type = BLOBMSG_TYPE_STRING },
++	[ACL_EXE] = { .name = "exe", .type = BLOBMSG_TYPE_STRING },
+ 	[ACL_ACCESS] = { .name = "access", .type = BLOBMSG_TYPE_TABLE },
+ 	[ACL_PUBLISH] = { .name = "publish", .type = BLOBMSG_TYPE_ARRAY },
+ 	[ACL_SUBSCRIBE] = { .name = "subscribe", .type = BLOBMSG_TYPE_ARRAY },
+@@ -300,6 +321,8 @@ ubusd_acl_file_add(struct ubusd_acl_file *file)
+ 		file->user = blobmsg_get_string(tb[ACL_USER]);
+ 	else if (tb[ACL_GROUP])
+ 		file->group = blobmsg_get_string(tb[ACL_GROUP]);
++	else if (tb[ACL_EXE])
++		file->exe = blobmsg_get_string(tb[ACL_EXE]);
+ 	else
+ 		return;
+ 
+-- 
+2.10.0
+
