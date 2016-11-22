@@ -66,11 +66,25 @@ define BuildKernel
 
   .NOTPARALLEL:
 
+ifneq ($(strip $(CONFIG_KERNEL_GIT_COMMIT)),"")
+  $(STAMP_PREPARED): $(if $(LINUX_SITE),$(DL_DIR)/$(LINUX_SOURCE))
+	if [ -d $(LINUX_DIR) ]; then \
+		cd $(LINUX_DIR); \
+		git remote update; \
+		git checkout $(CONFIG_KERNEL_GIT_COMMIT); \
+	else \
+		rm -rf $(KERNEL_BUILD_DIR); \
+		mkdir -p $(KERNEL_BUILD_DIR); \
+		git clone $(KERNEL_GIT_OPTS) $(CONFIG_KERNEL_GIT_CLONE_URI) $(LINUX_DIR); \
+		cd $(LINUX_DIR) && git checkout $(CONFIG_KERNEL_GIT_COMMIT); \
+	fi
+else
   $(STAMP_PREPARED): $(if $(LINUX_SITE),$(DL_DIR)/$(LINUX_SOURCE))
 	-rm -rf $(KERNEL_BUILD_DIR)
 	-mkdir -p $(KERNEL_BUILD_DIR)
 	$(Kernel/Prepare)
 	touch $$@
+endif
 
   $(KERNEL_BUILD_DIR)/symtab.h: FORCE
 	rm -f $(KERNEL_BUILD_DIR)/symtab.h
