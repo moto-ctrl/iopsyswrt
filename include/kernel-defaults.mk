@@ -53,16 +53,9 @@ ifeq ($(strip $(CONFIG_EXTERNAL_KERNEL_TREE)),"")
 	touch $(LINUX_DIR)/.quilt_used
     endef
   else
-ifneq ($(strip $(CONFIG_KERNEL_GIT_COMMIT)),"")
-    define Kernel/Prepare/Default
-	git clone $(KERNEL_GIT_OPTS) $(CONFIG_KERNEL_GIT_CLONE_URI) $(LINUX_DIR) && \
-	cd $(LINUX_DIR) && git checkout $(CONFIG_KERNEL_GIT_COMMIT)
-    endef
-else
     define Kernel/Prepare/Default
 	git clone $(KERNEL_GIT_OPTS) $(CONFIG_KERNEL_GIT_CLONE_URI) $(LINUX_DIR)
     endef
-endif
   endif
 else
   define Kernel/Prepare/Default
