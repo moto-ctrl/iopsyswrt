@@ -94,6 +94,9 @@ Usage of the switch_val struct:
 
 #ifndef __SWLIB_H
 #define __SWLIB_H
+#ifndef IFNAMSIZ
+#define IFNAMSIZ	16
+#endif
 
 enum swlib_attr_group {
 	SWLIB_ATTR_GROUP_GLOBAL,
