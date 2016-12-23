@@ -13,6 +13,7 @@
 /feeds
 /feeds.conf
 /files
+/themes
 /package/feeds
 /package/openwrt-packages
 key-build*
