@@ -433,8 +433,7 @@ TARGET_CPPFLAGS := \
 TARGET_CFLAGS += \
 	-I$(PKG_BUILD_DIR)/include \
 	-I$(LINUX_DIR)/user_headers/include \
-	-ffunction-sections -fdata-sections \
-	-DNO_LEGACY
+	-ffunction-sections -fdata-sections
 
 TARGET_LDFLAGS += \
 	-Wl,--gc-sections
