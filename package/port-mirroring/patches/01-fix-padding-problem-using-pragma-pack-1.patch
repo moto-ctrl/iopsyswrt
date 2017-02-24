@@ -1,0 +1,11 @@
+diff -Naur a/src/net.c b/src/net.c
+--- a/src/net.c	2017-02-24 13:00:22.926085598 +0100
++++ b/src/net.c	2017-02-24 12:38:58.138024000 +0100
+@@ -8,6 +8,7 @@
+  *
+  */
+ 
++#pragma pack(1)
+ #include "net.h"
+ 
+ char * printMACStr(const char* mac)
