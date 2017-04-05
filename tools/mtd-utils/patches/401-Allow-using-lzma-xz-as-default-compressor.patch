@@ -1,0 +1,26 @@
+From d4795b62e79c8b44460c67846649fc3e89bb8672 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Jonas=20H=C3=B6glund?= <jonas.hoglund@embeddednation.com>
+Date: Wed, 5 Apr 2017 13:38:08 +0200
+Subject: [PATCH] Allow using lzma (xz) as default compressor
+
+---
+ mkfs.ubifs/mkfs.ubifs.c | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/mkfs.ubifs/mkfs.ubifs.c b/mkfs.ubifs/mkfs.ubifs.c
+index 83a812d..67b33ab 100644
+--- a/mkfs.ubifs/mkfs.ubifs.c
++++ b/mkfs.ubifs/mkfs.ubifs.c
+@@ -641,9 +641,6 @@ static int get_options(int argc, char**argv)
+ 					     &c->favor_lzo))
+ 				return err_msg("bad compressor name '%s'",
+ 						optarg);
+-			if (c->default_compr == UBIFS_COMPR_XZ)
+-				return err_msg("'%s' can't be used as default compressor",
+-						optarg);
+ 			break;
+ 		case 'X':
+ 			c->favor_percent = strtol(optarg, &endp, 0);
+-- 
+2.7.4
+
