@@ -178,36 +178,33 @@ check_brcm_tools(){
     fi
 
     if [ $install_mips -eq 1 -o $install_arm -eq 1 ]; then
-	read -p "Do you approve installation of missing toolchains (y/n): " ans
-	if [ "$ans" == "y" ]; then
-	    echo "Downloading toolchain"
-	else
-	    echo "can't continue. aborting"
-	    exit 1
-	fi
+		read -p "Do you approve installation of missing toolchains (y/n): " ans
+		if [ "$ans" == "y" ]; then
+			echo "Downloading toolchain"
+		else
+			echo "can't continue. aborting"
+			exit 1
+		fi
 
-	# create install dir
-	sudo mkdir -p /opt/toolchains/
-	sudo chown $USER:$USER /opt/toolchains/
+		# create install dir
+		sudo mkdir -p /opt/toolchains/
+		sudo chown $USER:$USER /opt/toolchains/
+		cd /opt/toolchains/
 
-	(
-	    mkdir tmp
-	    cd tmp
-
-	    if [ $install_mips -eq 1 ]; then
+		if [ $install_mips -eq 1 ]; then
 			echo "Installing MIPS toolchain"
 			wget http://iopsys.inteno.se/iopsys/toolchain/crosstools-mips-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
 			tar -Pjxf crosstools-mips-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
-	    fi
+			rm crosstools-mips-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
+		fi
 
-	    if [ $install_arm -eq 1 ]; then
+		if [ $install_arm -eq 1 ]; then
 			echo "Installing ARM toolchain"
 			wget http://iopsys.inteno.se/iopsys/toolchain/crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
 			tar -Pjxf crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
-	    fi
-
-	)
-    fi
+			rm crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
+		fi
+	fi
 }
 
 check_gcc_version(){
