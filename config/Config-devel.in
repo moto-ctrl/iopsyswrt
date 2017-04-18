@@ -107,6 +107,10 @@ menuconfig DEVEL
 		  Enter the commit id to checkout after cloning the git repository.
 		  If unused, the clone's repository HEAD will be checked-out.
 
+	config KERNEL_HTTP_WGET_URI
+		string "URI of kernel tarball" if DEVEL
+		default ""
+
 	config BUILD_LOG
 		bool "Enable log files during build process" if DEVEL
 		help

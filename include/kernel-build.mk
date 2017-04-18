@@ -68,6 +68,7 @@ define BuildKernel
 
 ifneq ($(strip $(CONFIG_KERNEL_GIT_COMMIT)),"")
   $(STAMP_PREPARED): $(if $(LINUX_SITE),$(DL_DIR)/$(LINUX_SOURCE))
+ifeq ($(strip $(CONFIG_KERNEL_HTTP_WGET_URI)),"")
 	if [ -d $(LINUX_DIR) ]; then \
 		cd $(LINUX_DIR); \
 		git remote update; \
@@ -78,6 +79,12 @@ ifneq ($(strip $(CONFIG_KERNEL_GIT_COMMIT)),"")
 		git clone $(KERNEL_GIT_OPTS) $(CONFIG_KERNEL_GIT_CLONE_URI) $(LINUX_DIR); \
 		cd $(LINUX_DIR) && git checkout $(CONFIG_KERNEL_GIT_COMMIT); \
 	fi
+else
+	wget $(CONFIG_KERNEL_HTTP_WGET_URI)-$(CONFIG_KERNEL_GIT_COMMIT).tar.gz -P $(DL_DIR)
+	$(TAR) xvfz $(DL_DIR)/`basename $(CONFIG_KERNEL_HTTP_WGET_URI)-$(CONFIG_KERNEL_GIT_COMMIT).tar.gz` \
+	-C $(KERNEL_BUILD_DIR)
+	touch $$@
+endif
 else
   $(STAMP_PREPARED): $(if $(LINUX_SITE),$(DL_DIR)/$(LINUX_SOURCE))
 	-rm -rf $(KERNEL_BUILD_DIR)
