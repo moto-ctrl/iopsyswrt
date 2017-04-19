@@ -109,17 +109,19 @@ $(curdir)/install: $(TMP_DIR)/.build $(curdir)/system/opkg/host/install
 		$(call file_copy,$(TOPDIR)/files/.,$(TARGET_DIR)); \
 	fi
 	@mkdir -p $(TARGET_DIR)/etc/rc.d
-	@( \
-		cd $(TARGET_DIR); \
-		for script in ./usr/lib/opkg/info/*.postinst; do \
-			IPKG_INSTROOT=$(TARGET_DIR) $$(which bash) $$script; \
-		done; \
-		for script in ./etc/init.d/*; do \
-			grep '#!/bin/sh /etc/rc.common' $$script >/dev/null || continue; \
-			IPKG_INSTROOT=$(TARGET_DIR) $$(which bash) ./etc/rc.common $$script enable; \
-		done || true \
-	)
-	$(if $(SOURCE_DATE_EPOCH),sed -i "s/Installed-Time: .*/Installed-Time: $(SOURCE_DATE_EPOCH)/" $(TARGET_DIR)/usr/lib/opkg/status)
+	# Generate a script which in turn creates SysVinit symlinks.
+	# This replaces OpenWRT broken execution of target scripts in the host.
+	cd "$(TARGET_DIR)/etc/init.d" && \
+		grep -E "^START=" * | tr ":=" "  " | \
+		awk '{ printf "ln -sf ../init.d/%s S%d%s\n",$$1,$$3,$$1 }' \
+			>"$(TMP_DIR)/initd-symlinks" && \
+		grep -E "^STOP=" * | tr ":=" "  " | \
+		awk '{ printf "ln -sf ../init.d/%s K%d%s\n",$$1,$$3,$$1 }'\
+			>>"$(TMP_DIR)/initd-symlinks"
+	cd "$(TARGET_DIR)/etc/rc.d" && \
+		rm -f [KS][0-9]* && \
+		bash "$(TMP_DIR)/initd-symlinks"
+	@$(if $(SOURCE_DATE_EPOCH),sed -i "s/Installed-Time: .*/Installed-Time: $(SOURCE_DATE_EPOCH)/" $(TARGET_DIR)/usr/lib/opkg/status)
 	@-find $(TARGET_DIR) -name CVS   | $(XARGS) rm -rf
 	@-find $(TARGET_DIR) -name .svn  | $(XARGS) rm -rf
 	@-find $(TARGET_DIR) -name .git  | $(XARGS) rm -rf
