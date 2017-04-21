@@ -2,9 +2,18 @@
 
 URL="$1"
 SUBDIR="$2"
-MIRROR="$3"
-VERSION="$4"
-REWRITE="$5"
+if [ $# -eq 4 ]; then
+	MIRROR=""
+	VERSION="$3"
+	REWRITE="$4"
+elif [ $# -eq 5 ]; then
+	MIRROR="$3"
+	VERSION="$4"
+	REWRITE="$5"
+else
+	echo "$0: Error, invalid number of arguments"
+	exit 1
+fi
 
 repo=$(basename ${URL})
 server=$(dirname ${URL})
