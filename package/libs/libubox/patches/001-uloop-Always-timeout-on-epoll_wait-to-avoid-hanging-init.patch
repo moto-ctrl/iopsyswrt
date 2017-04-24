@@ -1,8 +1,6 @@
-diff --git a/uloop.c b/uloop.c
-index ea160a0..8343bc5 100644
---- a/uloop.c
-+++ b/uloop.c
-@@ -256,7 +256,7 @@ static int uloop_fetch_events(int timeout)
+--- a/uloop-epoll.c
++++ b/uloop-epoll.c
+@@ -71,7 +71,7 @@ static int uloop_fetch_events(int timeou
  {
  	int n, nfds;
  
