@@ -56,10 +56,8 @@ def all_boards = [ "cg300", "cg301", "eg300", "dg301", "dg301al", "vg50",
 		   "dg150v2",
 		   "dg150alv2",
 
-		   "stage_clean",
 		   "dg400","eg400",
 
-		   "stage_clean",
 		   "ex400"]
 
 /* boards to build */
@@ -118,7 +116,8 @@ node('build_default'){
 
 def our_stages(boards){
     def brcm_last_profile=""
-    
+    def last_arch=""
+
     stage('Initial setup'){
 
 	/* should we start with a clean workspace */
@@ -128,9 +127,11 @@ def our_stages(boards){
 		deleteDir()
 	    }else
 		echo "Not deleting working dir"
-	    
+		/* if we do not clean the working dir save the last used profile and arch */
+		brcm_last_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+		last_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
 	} catch(error){}
-	
+
 	// get source repo
 	git( url    : gitrepo,
 	     branch : gitbranch)
@@ -151,7 +152,7 @@ def our_stages(boards){
     for (String board : boards) {
 
 	/* first check for stage directives. */
-	
+	/* BUG: this was not really a good idea. try to avoid using this feature */
 	if (board.startsWith("stage_")){
 	    echo "stage directive detected [$board]"
 	    switch (board)
@@ -161,34 +162,43 @@ def our_stages(boards){
 		sh "make package/feeds/feed_inteno_broadcom/bcmkernel/clean"
 		break
 
-		case "stage_clean": 
+		case "stage_clean":
 		echo  "clean"
 		sh "make clean"
 		break
 	    }
-	    continue 
+	    continue
 	}
 
 	/* If this is a real board name do the compile */
-	
+
 	stage (" ${board} genconfig") {
 	    echo "genconfig ${board}"
 	    sh "./iop genconfig -c ${board}"
 	}
 
-	/* 
-	   If this is not the same broadcom profile as last compile we have to clean the 
-	   bcmkernel package, if there is no package just ignore the error 
+	/*
+	   If this is not the same broadcom profile as last compile we have to clean the
+	   bcmkernel package, if there is no bcmkernel package just ignore the error.
 	*/
 	def current_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
 
 	if (brcm_last_profile.length() > 0 ){
 	    if (brcm_last_profile != current_profile ){
-		try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
+			    try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
 	    }
-	}	
+	}
 	brcm_last_profile = current_profile
-	
+
+	/* Also do a "make clean" if the arch is different from previous compile */
+	def current_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+
+	if (last_arch.length() > 0 ){
+		if (last_arch != current_arch ){
+			sh 'make clean'
+		}
+	}
+	last_arch = current_arch
 
 	stage (" ${board} Download") {
 	    echo "make download"
