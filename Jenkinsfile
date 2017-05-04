@@ -182,6 +182,7 @@ def our_stages(boards){
 
 		if (brcm_last_profile.length() > 0 ){
 			if (brcm_last_profile != current_profile ){
+				echo "Doing bcmkernel clean as brcm_last_profile=${brcm_last_profile and current_profile=${current_profile}"
 				try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
 			}
 		}
@@ -192,6 +193,7 @@ def our_stages(boards){
 
 		if (last_arch.length() > 0 ){
 			if (last_arch != current_arch ){
+				echo "Doing clean as last_arch=${last_arch and current_arch=${current_arch}"
 				sh 'make clean'
 			}
 		}
