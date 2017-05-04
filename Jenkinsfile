@@ -39,16 +39,16 @@
 
 */
 
-/* 
-   OBS!!!! order is important. 
+/*
+   OBS!!!! order is important.
 
    Boards of a specific architecure HAVE TO be in sequence.
 
    Try to sort the board list so that boards sharing the same broadcom profile number
    is in sequence to avoid recompile of bcmkernel package
 
-   special boards named stage_XXXX is used to trigger specail handlings. 
-   ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted. 
+   special boards named stage_XXXX is used to trigger specail handlings.
+   ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
 */
 def all_boards = [ "cg300", "cg301", "eg300", "dg301", "dg301al", "vg50",
 		   "dg200", "dg200al",
@@ -71,35 +71,33 @@ for (String board : boards) {
 
 //node('buildserver_17'){
 node('build_default'){
-    
-    // find out how many parallel jobs to run on node.
-    // For now just read out how many cpus the node has
 
-    if (Parallel_build) {
-	echo "parallel"
-	node_cpus = sh(script: "nproc", returnStdout : true).trim() as Integer
-    }else{
-	node_cpus = 1
-        echo "single thread"
-    }
+	// find out how many parallel jobs to run on node.
+	// For now just read out how many cpus the node has
 
-    // Do all the build stuff in stages.
-    try{
-	our_stages(boards)
-	
-    } catch(error){
-	echo "Got error"
+	if (Parallel_build) {
+		echo "parallel"
+		node_cpus = sh(script: "nproc", returnStdout : true).trim() as Integer
+	}else{
+		node_cpus = 1
+		echo "single thread"
+	}
 
-	mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
-	      body: "Build URL: ${env.BUILD_URL}.\n\n",
-	      //to :"kenneth.johansson@inteno.se"
-	        to :"dev_se@inteno.se"
-	     )
+	// Do all the build stuff in stages.
+	try{
+		our_stages(boards)
 
-	throw error
-	
-    }finally {
-    }
+	} catch(error){
+		echo "Got error"
+
+		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
+		      body: "Build URL: ${env.BUILD_URL}.\n\n",
+		      //to :"kenneth.johansson@inteno.se"
+		      to :"dev_se@inteno.se"
+			)
+		throw error
+	}finally {
+	}
 }
 
 
@@ -115,142 +113,140 @@ node('build_default'){
 /****************************************/
 
 def our_stages(boards){
-    def brcm_last_profile=""
-    def last_arch=""
+	def brcm_last_profile=""
+	def last_arch=""
 
-    stage('Initial setup'){
+	stage('Initial setup'){
 
-	/* should we start with a clean workspace */
-	try {
-	    if ( params.Clean_Method == "deleteDir" ){
-		echo "Deleting working dir"
-		deleteDir()
-	    }else
-		echo "Not deleting working dir"
-		/* if we do not clean the working dir save the last used profile and arch */
-		brcm_last_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
-		last_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
-	} catch(error){}
+		/* should we start with a clean workspace */
+		try {
+			if ( params.Clean_Method == "deleteDir" ){
+				echo "Deleting working dir"
+				deleteDir()
+			}else
+				echo "Not deleting working dir"
+				/* if we do not clean the working dir save the last used profile and arch */
+				brcm_last_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+				last_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+		} catch(error){}
 
-	// get source repo
-	git( url    : gitrepo,
-	     branch : gitbranch)
+		// get source repo
+		git( url    : gitrepo,
+		     branch : gitbranch)
 
-    }
-    
-    stage ('Bootstrap') {
-	echo "bootstrap"
-	sh './iop bootstrap'
-    }
-    
-    stage ('Feeds') {
-	echo "feeds"
-	sh './iop feeds_update'
-    }
-    
-
-    for (String board : boards) {
-
-	/* first check for stage directives. */
-	/* BUG: this was not really a good idea. try to avoid using this feature */
-	if (board.startsWith("stage_")){
-	    echo "stage directive detected [$board]"
-	    switch (board)
-	    {
-		case "stage_bcmkernel_clean": /* not really needed. profile is checked so this is done automatic */
-		echo  "bcmkernel clean"
-		sh "make package/feeds/feed_inteno_broadcom/bcmkernel/clean"
-		break
-
-		case "stage_clean":
-		echo  "clean"
-		sh "make clean"
-		break
-	    }
-	    continue
 	}
 
-	/* If this is a real board name do the compile */
-
-	stage (" ${board} genconfig") {
-	    echo "genconfig ${board}"
-	    sh "./iop genconfig -c ${board}"
+	stage ('Bootstrap') {
+		echo "bootstrap"
+		sh './iop bootstrap'
 	}
 
-	/*
-	   If this is not the same broadcom profile as last compile we have to clean the
-	   bcmkernel package, if there is no bcmkernel package just ignore the error.
-	*/
-	def current_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
-
-	if (brcm_last_profile.length() > 0 ){
-	    if (brcm_last_profile != current_profile ){
-			    try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
-	    }
+	stage ('Feeds') {
+		echo "feeds"
+		sh './iop feeds_update'
 	}
-	brcm_last_profile = current_profile
 
-	/* Also do a "make clean" if the arch is different from previous compile */
-	def current_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+	for (String board : boards) {
 
-	if (last_arch.length() > 0 ){
-		if (last_arch != current_arch ){
-			sh 'make clean'
+		/* first check for stage directives. */
+		/* BUG: this was not really a good idea. try to avoid using this feature */
+		if (board.startsWith("stage_")){
+			echo "stage directive detected [$board]"
+			switch (board)
+			{
+			case "stage_bcmkernel_clean": /* not really needed. profile is checked so this is done automatic */
+			echo  "bcmkernel clean"
+			sh "make package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+			break
+
+			case "stage_clean":
+			echo  "clean"
+			sh "make clean"
+			break
+			}
+			continue
+		}
+
+		/* If this is a real board name do the compile */
+
+		stage (" ${board} genconfig") {
+			echo "genconfig ${board}"
+			sh "./iop genconfig -c ${board}"
+		}
+
+		/*
+		  If this is not the same broadcom profile as last compile we have to clean the
+		  bcmkernel package, if there is no bcmkernel package just ignore the error.
+		*/
+		def current_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+
+		if (brcm_last_profile.length() > 0 ){
+			if (brcm_last_profile != current_profile ){
+				try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
+			}
+		}
+		brcm_last_profile = current_profile
+
+		/* Also do a "make clean" if the arch is different from previous compile */
+		def current_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+
+		if (last_arch.length() > 0 ){
+			if (last_arch != current_arch ){
+				sh 'make clean'
+			}
+		}
+		last_arch = current_arch
+
+		stage (" ${board} Download") {
+			echo "make download"
+			sh 'make download'
+		}
+
+		stage ("${board} Tools") {
+			echo "make tools"
+			sh "make -j $node_cpus tools/install"
+		}
+
+		stage ("${board} Toolchain") {
+			echo "make toolchain"
+			sh "make -j $node_cpus toolchain/install"
+		}
+
+		stage ("${board} Build") {
+			echo "make "
+			try {
+				sh "make -j$node_cpus"
+			} /* if build fail rebuild non parallel and verbose output */
+			catch(error){
+				sh 'make -j1 V=s'
+			}
+		}
+
+		stage ("${board} Result") {
+			//	    sh "scp ./bin/iopsys-brcm63xx-*/$filename* $SOFTWARE_UPLOAD_PATH/$BUILD_TYPE/IOP3/$dirnam/"
+			build_type = "NIGHTLY"
+			filename = board.toUpperCase()
+			dirname =  board.toUpperCase()
+			sh "scp ./bin/iopsys-brcm63xx-*/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP3/${dirname}/"
+			echo "Done"
 		}
 	}
-	last_arch = current_arch
-
-	stage (" ${board} Download") {
-	    echo "make download"
-	    sh 'make download'
-	}
-	
-	stage ("${board} Tools") {
-	    echo "make tools"	    
-	    sh "make -j $node_cpus tools/install"
-	}
-	
-	stage ("${board} Toolchain") {
-	    echo "make toolchain"
-	    sh "make -j $node_cpus toolchain/install"
-	}
-	
-	
-	stage ("${board} Build") {
-	    echo "make "
-	    try {
-		sh "make -j$node_cpus"
-	    } /* if build fail rebuild non parallel and verbose output */
-	    catch(error){
-		sh 'make -j1 V=s'
-	    }
-	}
-	
-	stage ("${board} Result") {
-	    //	    sh "scp ./bin/iopsys-brcm63xx-*/$filename* $SOFTWARE_UPLOAD_PATH/$BUILD_TYPE/IOP3/$dirnam/"
-	    build_type = "NIGHTLY"
-	    filename = board.toUpperCase()
-	    dirname =  board.toUpperCase()
-	    sh "scp ./bin/iopsys-brcm63xx-*/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP3/${dirname}/"
-	    echo "Done"
-	}
-    }
 }
 
 /* Takes a list of boolean parameters and return the ones that is true in a new list */
 /* speacial name stage_* is not checked and just copied over */
 def get_enabled(all){
-    def boards = [];
-    
-    for (String board : all){
-	if (board.startsWith("stage_")){
-	    boards.add("$board")
+	def boards = [];
+
+	for (String board : all){
+		if (board.startsWith("stage_")){
+			boards.add("$board")
+		}
+
+		if (params."$board"){
+			boards.add("$board")
+		}
 	}
-	
-	if (params."$board"){
-	    boards.add("$board")
-	}
-    }
-    return boards
+	return boards
 }
 
