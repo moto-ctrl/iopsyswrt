@@ -1,0 +1,348 @@
+/*
+	Jenkins build script.
+
+
+	Parameters that can be set in jenkins parameter section
+
+		Name		Type		Value
+		¯¯¯¯		¯¯¯¯		¯¯¯¯¯
+		gitrepo		string
+		gitbranch	string
+
+		build_type	string		NIGHTLY
+						LAUNDRY
+						RELEASE
+
+
+		Clean_Method:	choice.		deleteDir	// "rm -rf ." before git clone
+						DistClean	// currently a noop
+						SemiClean	// do one make clean before build loop starts. useful for Laundry
+						Clean		// this is doing a make clean before the make of every board.
+						NoClean
+
+
+		Parallel_build	bolean
+
+		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
+
+
+         Boards:
+		cg301		boolean
+		eg300
+		dg301
+		dg301al
+		vg50
+
+		dg200
+		dg200al
+
+		dg150
+
+		dg150v2
+		dg150alv2
+
+		dg400
+		eg400
+		f104w
+		dg400prime
+		
+		ex400
+
+*/
+
+/*
+   OBS!!!! order is important.
+
+   Boards of a specific architecure HAVE TO be in sequence.
+
+   Try to sort the board list so that boards sharing the same broadcom profile number
+   is in sequence to avoid recompile of bcmkernel package
+
+   special boards named stage_XXXX is used to trigger specail handlings.
+   ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
+*/
+def all_boards = [ "cg300", "cg301", "eg300", "dg301", "dg301al", "vg50",
+		   "dg200", "dg200al",
+		   "dg150",
+		   "dg150v2",
+		   "dg150alv2",
+
+		   "dg400","eg400","f104w","dg400prime",
+
+		   "ex400"]
+
+/* boards to build */
+def boards = get_enabled(all_boards)
+
+echo "enabled boards is $boards"
+
+/* Sanity check on mandatory parameters, to fail fast */
+def params_check = [ "gitrepo", "gitbranch", "build_type" ]
+for (String param_check : params_check) {
+
+	if (params."$param_check" == null){
+		error "Pararameter \"$param_check\" needs to be set";
+	}else{
+		def res=params."$param_check"
+		echo "Parameter $param_check set to [${res}]"
+	}
+}
+
+/* set defaults to parameters if none given, to avoid having to use try /catch as parameter will aways exist later in code */
+if (params.Parallel_build == null){
+	Parallel_build = false;
+}
+echo "Parameter Parallel_build set to [${Parallel_build}]"
+
+if (params.execute_on_node == null){
+	execute_on_node = 'build_default';
+}
+echo "Parameter execute_on_node set to [${execute_on_node}]"
+
+
+//node('buildserver_17'){
+node(execute_on_node){
+
+	// find out how many parallel jobs to run on node.
+	// For now just read out how many cpus the node has
+
+	if (Parallel_build) {
+		echo "parallel"
+		node_cpus = sh(script: "nproc", returnStdout : true).trim() as Integer
+	}else{
+		node_cpus = 1
+		echo "single thread"
+	}
+
+	// Do all the build stuff in stages.
+	try{
+		our_stages(boards)
+
+	} catch(error){
+		echo "Got error"
+
+		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
+		      body: "Build URL: ${env.BUILD_URL}.\n\n",
+		      to :"dev_se@inteno.se"
+		      //to :"kenneth.johansson@inteno.se"
+			)
+		throw error
+	}finally {
+	}
+}
+
+/********************************************************************************/
+/*                                 helper functions                             */
+/********************************************************************************/
+
+
+/****************************************/
+/* Build all the boards                 */
+/****************************************/
+
+def our_stages(boards){
+	def brcm_last_profile=""
+	def last_arch=""
+
+
+	stage('Initial setup'){
+
+		/* should we start with a clean workspace */
+		try {
+			if ( params.Clean_Method == "deleteDir" ){
+				echo "Deleting working dir"
+				deleteDir()
+			}else
+				echo "Not deleting working dir"
+				if ( params.Clean_Method == "SemiClean" ){
+					echo "Doing a make clean before build start"
+					sh "make clean"
+				}
+
+				/* if we do not clean the working dir save the last used profile and arch */
+				brcm_last_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+				last_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+		} catch(error){}
+
+		// get source repo
+		git( url    : gitrepo,
+		     branch : gitbranch)
+
+	}
+
+	stage ('Bootstrap') {
+		echo "bootstrap"
+		sh './iop bootstrap'
+	}
+
+	stage ('Feeds') {
+		echo "feeds"
+		sh './iop feeds_update'
+	}
+
+	for (String board : boards) {
+
+		/* first check for stage directives. */
+		/* BUG: this was not really a good idea. try to avoid using this feature */
+		if (board.startsWith("stage_")){
+			echo "stage directive detected [$board]"
+			switch (board)
+			{
+			case "stage_bcmkernel_clean": /* not really needed. profile is checked so this is done automatic */
+			echo  "bcmkernel clean"
+			sh "make package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+			break
+
+			case "stage_clean":
+			echo  "clean"
+			sh "make clean"
+			break
+			}
+			continue
+		}
+
+
+		/* If this is a real board name do the compile */
+
+		stage (" ${board} genconfig") {
+			echo "genconfig ${board}"
+			sh "./iop genconfig -c ${board}"
+		}
+
+		/*
+		  If this is not the same broadcom profile as last compile we have to clean the
+		  bcmkernel package, if there is no bcmkernel package just ignore the error.
+		*/
+		def current_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+
+		if (brcm_last_profile.length() > 0 ){
+			if (brcm_last_profile != current_profile ){
+				echo "Doing bcmkernel clean as brcm_last_profile=${brcm_last_profile} and current_profile=${current_profile}"
+				try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
+			}
+		}
+		brcm_last_profile = current_profile
+
+		/* Also do a "make clean" if the arch is different from previous compile */
+		def current_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+
+		if (last_arch.length() > 0 ){
+			if (last_arch != current_arch ){
+				echo "Doing clean as last_arch=${last_arch} and current_arch=${current_arch}"
+				sh 'make clean'
+			}
+		}
+		last_arch = current_arch
+
+
+
+		stage (" ${board} Download") {
+			echo "make download"
+			sh 'make download V=s'
+		}
+
+		stage ("${board} Tools") {
+			echo "make tools"
+			sh "make -j $node_cpus tools/install"
+		}
+
+		stage ("${board} Toolchain") {
+			echo "make toolchain"
+			sh "make -j $node_cpus toolchain/install"
+		}
+
+		stage ("${board} Build") {
+			echo "make "
+
+			if ( params.Clean_Method == "Clean" ){
+				echo "Doing a make clean"
+				sh "make clean"
+			}
+
+			try {
+				sh "make -j$node_cpus"
+			} /* if build fail rebuild non parallel and with verbose output */
+			catch(error){
+				sh 'make -j1 V=s'
+			}
+		}
+
+		stage ("${board} Result") {
+	  		def target = sh (script: "grep CONFIG_TARGET_iopsys .config | grep =y | grep -v ${board} | \
+				sed \'s/CONFIG_TARGET_//\' | sed \'s/=y//\' | tr _ -", returnStdout: true ).trim()
+
+			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
+				head -c 1', returnStdout: true).trim()
+
+			def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
+				echo private', returnStdout: true).trim()
+
+			filename = board.toUpperCase()
+			dirname =  board.toUpperCase()
+
+			def user = SOFTWARE_UPLOAD_PATH.split("@")[0]
+			def host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+
+			/* If a private build copy images to software repository */
+			if ( access_level == "private" ) {
+				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
+				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+			}
+
+			/*
+			   Generate tarballs. this should only be done on private NIGTHLY builds and only
+			   after building board cg300,dg150,dg150v2,EG400,EX400
+			*/
+			if ( build_type == "NIGHTLY"){
+				if ( access_level == "private" ) {
+					echo "Generating tarballs to public mirror"
+					switch( board.toString() ) {
+						case ["cg300", "dg150", "dg150v2", "eg400"]:
+							sh "./iop generate_tarballs -t broadcom"
+							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+							break
+						case ['ex400']:
+							sh "./iop generate_tarballs -t mediatek"
+							sh "make clean"
+							break
+						default:
+							echo "Do not generate tarbool for  board ${board}"
+							break
+					}
+				}
+			}
+
+			if ( access_level == "public" ) {
+			   echo "Copying tarballs to public mirror"
+			   /* Copy tar files to mirror but skip tar files with a git commit id. */
+		  	   sh 'for file in dl/*; do \
+		  	   	  if [ ! $(echo $file | sed -nr \'/-[0-9a-f]{40}.tar.gz/p\') ]; then \
+		  	 	  scp -r $file inteno@mirror.inteno.se:/var/www/mirror/; \
+			   fi; \
+			done'
+		   	}
+
+			echo "Done"
+		}
+	}
+}
+
+
+/* Takes a list of boolean parameters and return the ones that is true in a new list */
+/* speacial name stage_* is not checked and just copied over */
+def get_enabled(all){
+	def boards = [];
+
+	for (String board : all){
+		if (board.startsWith("stage_")){
+			boards.add("$board")
+		}
+
+		if (params."$board"){
+			boards.add("$board")
+		}
+	}
+	return boards
+}
+
