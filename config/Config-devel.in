@@ -109,7 +109,6 @@ menuconfig DEVEL
 
 	config KERNEL_HTTP_WGET_URI
 		string "URI of kernel tarball" if DEVEL
-		depends on (KERNEL_GIT_COMMIT != "")
 		default ""
 
 	config BUILD_LOG
