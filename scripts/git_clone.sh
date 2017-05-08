@@ -3,9 +3,8 @@
 URL="$1"
 SUBDIR="$2"
 if [ $# -eq 4 ]; then
-	MIRROR=""
-	VERSION="$3"
-	REWRITE="$4"
+	MIRROR="$3"
+	VERSION="$4"
 elif [ $# -eq 5 ]; then
 	MIRROR="$3"
 	VERSION="$4"
