@@ -92,7 +92,6 @@ node('build_default'){
 
 		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
 		      body: "Build URL: ${env.BUILD_URL}.\n\n",
-		      //to :"kenneth.johansson@inteno.se"
 		      to :"dev_se@inteno.se"
 			)
 		throw error
@@ -115,6 +114,7 @@ node('build_default'){
 def our_stages(boards){
 	def brcm_last_profile=""
 	def last_arch=""
+
 
 	stage('Initial setup'){
 
@@ -167,6 +167,7 @@ def our_stages(boards){
 			continue
 		}
 
+
 		/* If this is a real board name do the compile */
 
 		stage (" ${board} genconfig") {
@@ -199,6 +200,8 @@ def our_stages(boards){
 		}
 		last_arch = current_arch
 
+
+
 		stage (" ${board} Download") {
 			echo "make download"
 			sh 'make download'
@@ -225,11 +228,14 @@ def our_stages(boards){
 		}
 
 		stage ("${board} Result") {
-			//	    sh "scp ./bin/iopsys-brcm63xx-*/$filename* $SOFTWARE_UPLOAD_PATH/$BUILD_TYPE/IOP3/$dirnam/"
+	  		def target = sh (script: "grep CONFIG_TARGET_iopsys .config | grep =y | grep -v ${board} | \
+				sed \'s/CONFIG_TARGET_//\' | sed \'s/=y//\' | tr _ -", returnStdout: true ).trim()
+			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
+				head -c 1', returnStdout: true).trim()
 			build_type = "NIGHTLY"
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
-			sh "scp ./bin/iopsys-brcm63xx-*/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP3/${dirname}/"
+			sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 			echo "Done"
 		}
 	}
