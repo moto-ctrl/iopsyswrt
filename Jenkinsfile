@@ -16,8 +16,8 @@
 
 		Clean_Method:	choice.		deleteDir    // "rm -rf ." before git clone
 						DistClean
-						SemiClean
-						Clean		// this is doing a make clean before the make. 
+						SemiClean	// do one make clean before build loop starts. usefull for Laundry
+						Clean		// this is doing a make clean before the make.
 						NoClean
 
 
@@ -125,7 +125,6 @@ node('build_default'){
 /********************************************************************************/
 
 
-
 /****************************************/
 /* Build all the boards                 */
 /****************************************/
@@ -144,6 +143,11 @@ def our_stages(boards){
 				deleteDir()
 			}else
 				echo "Not deleting working dir"
+				if ( params.Clean_Method == "SemiClean" ){
+					echo "Doing a make clean before build start"
+					sh "make clean"
+				}
+
 				/* if we do not clean the working dir save the last used profile and arch */
 				brcm_last_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
 				last_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
