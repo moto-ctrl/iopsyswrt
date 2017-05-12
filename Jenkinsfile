@@ -9,12 +9,15 @@
 		gitrepo		string
 		gitbranch	string
 
-		build_type	string		"NIGHTLY"
-						"LAUNDRY"
+		build_type	string		NIGHTLY
+						LAUNDRY
+						RELEASE
+
 
 		Clean_Method:	choice.		deleteDir    // "rm -rf ." before git clone
 						DistClean
 						SemiClean
+						Clean		// this is doing a make clean before the make. 
 						NoClean
 
 
@@ -66,11 +69,7 @@ def all_boards = [ "cg300", "cg301", "eg300", "dg301", "dg301al", "vg50",
 /* boards to build */
 def boards = get_enabled(all_boards)
 
-/*
-for (String board : boards) {
-    echo "enabled $board"
-}
-*/
+echo "enabled boards is $boards"
 
 /* Sanity check on mandatory parameters, to fail fast */
 def params_check = [ "gitrepo", "gitbranch", "build_type" ]
@@ -239,6 +238,12 @@ def our_stages(boards){
 
 		stage ("${board} Build") {
 			echo "make "
+
+			if ( params.Clean_Method == "Clean" ){
+				echo "Doing a make clean"
+				sh "make clean"
+			}
+
 			try {
 				sh "make -j$node_cpus"
 			} /* if build fail rebuild non parallel and verbose output */
@@ -252,7 +257,6 @@ def our_stages(boards){
 				sed \'s/CONFIG_TARGET_//\' | sed \'s/=y//\' | tr _ -", returnStdout: true ).trim()
 			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
-
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 			sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
@@ -260,6 +264,7 @@ def our_stages(boards){
 		}
 	}
 }
+
 
 /* Takes a list of boolean parameters and return the ones that is true in a new list */
 /* speacial name stage_* is not checked and just copied over */
