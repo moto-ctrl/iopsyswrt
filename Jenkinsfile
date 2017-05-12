@@ -14,10 +14,10 @@
 						RELEASE
 
 
-		Clean_Method:	choice.		deleteDir    // "rm -rf ." before git clone
-						DistClean
-						SemiClean	// do one make clean before build loop starts. usefull for Laundry
-						Clean		// this is doing a make clean before the make.
+		Clean_Method:	choice.		deleteDir	// "rm -rf ." before git clone
+						DistClean	// currently a noop
+						SemiClean	// do one make clean before build loop starts. useful for Laundry
+						Clean		// this is doing a make clean before the make of every board.
 						NoClean
 
 
@@ -250,7 +250,7 @@ def our_stages(boards){
 
 			try {
 				sh "make -j$node_cpus"
-			} /* if build fail rebuild non parallel and verbose output */
+			} /* if build fail rebuild non parallel and with verbose output */
 			catch(error){
 				sh 'make -j1 V=s'
 			}
