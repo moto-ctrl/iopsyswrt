@@ -9,7 +9,10 @@
 		gitrepo		string
 		gitbranch	string
 
-		Clean_Method:	choice.
+		build_type	string		"NIGHTLY"
+						"LAUNDRY"
+
+		Clean_Method:	choice.		deleteDir    // "rm -rf ." before git clone
 						DistClean
 						SemiClean
 						NoClean
@@ -69,6 +72,25 @@ for (String board : boards) {
 }
 */
 
+/* Sanity check on mandatory parameters, to fail fast */
+def params_check = [ "gitrepo", "gitbranch", "build_type" ]
+for (String param_check : params_check) {
+
+	if (params."$param_check" == null){
+		error "Pararameter \"$param_check\" needs to be set";
+	}else{
+		def res=params."$param_check"
+		echo "Parameter $param_check set to [${res}]"
+	}
+}
+
+/* set defaults to parameters if none given, to avoid having to use try /catch as parameter will aways exist later in code */
+if (params.Parallel_build == null){
+	Parallel_build = false;
+}
+echo "Parameter Parallel_build set to [${Parallel_build}]"
+
+
 //node('buildserver_17'){
 node('build_default'){
 
@@ -98,8 +120,6 @@ node('build_default'){
 	}finally {
 	}
 }
-
-
 
 /********************************************************************************/
 /*                                 helper functions                             */
@@ -232,7 +252,7 @@ def our_stages(boards){
 				sed \'s/CONFIG_TARGET_//\' | sed \'s/=y//\' | tr _ -", returnStdout: true ).trim()
 			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
-			build_type = "NIGHTLY"
+
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 			sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
