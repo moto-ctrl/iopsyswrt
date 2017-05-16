@@ -113,7 +113,8 @@ node('build_default'){
 
 		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
 		      body: "Build URL: ${env.BUILD_URL}.\n\n",
-		      to :"dev_se@inteno.se"
+		      //to :"dev_se@inteno.se"
+			  	to :"jonas.hoglund@inteno.se"			  
 			)
 		throw error
 	}finally {
@@ -227,7 +228,7 @@ def our_stages(boards){
 
 		stage (" ${board} Download") {
 			echo "make download"
-			sh 'make download'
+			sh 'make download V=s'
 		}
 
 		stage ("${board} Tools") {
@@ -261,9 +262,23 @@ def our_stages(boards){
 				sed \'s/CONFIG_TARGET_//\' | sed \'s/=y//\' | tr _ -", returnStdout: true ).trim()
 			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
+			def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
+				echo private', returnStdout: true).trim()
+
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 			sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+
+			if ( access_level == "public" ) {
+			   echo "Copying tarballs to public mirror"
+			   /* Copy tar files to mirror but skip tar files with a git commit id. */
+		  	   sh 'for file in dl/*; do \
+		  	   	  if [ ! $(echo $file | sed -nr \'/-[0-9a-f]{40}.tar.gz/p\') ]; then \
+		  	 	  scp -r $file inteno@mirror.inteno.se:/var/www/mirror/; \
+			   fi; \
+			done'
+		   	}
+			
 			echo "Done"
 		}
 	}
