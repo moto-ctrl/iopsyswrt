@@ -260,14 +260,39 @@ def our_stages(boards){
 		stage ("${board} Result") {
 	  		def target = sh (script: "grep CONFIG_TARGET_iopsys .config | grep =y | grep -v ${board} | \
 				sed \'s/CONFIG_TARGET_//\' | sed \'s/=y//\' | tr _ -", returnStdout: true ).trim()
+
 			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
+
 			def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
 				echo private', returnStdout: true).trim()
 
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 			sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+
+			/*
+			   Generate tarballs. this should only be done on private NIGTHLY builds and only
+			   after building board cg300,dg150,dg150v2,EG400,EX400
+			*/
+			if ( build_type == "NIGHTLY"){
+				if ( access_level == "private" ) {
+					echo "Generating tarballs to public mirror"
+					switch( board.toString() ) {
+						case ["cg300", "dg150", "dg150v2", "eg400"]:
+							sh "./iop generate_tarballs -t broadcom"
+							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+							break
+						case ['ex400']:
+							sh "./iop generate_tarballs -t mediatek"
+							sh "make clean"
+							break
+						default:
+							echo "Do not generate tarbool for  board ${board}"
+							break
+					}
+				}
+			}
 
 			if ( access_level == "public" ) {
 			   echo "Copying tarballs to public mirror"
