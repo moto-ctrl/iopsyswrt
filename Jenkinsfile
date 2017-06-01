@@ -23,6 +23,9 @@
 
 		Parallel_build	bolean
 
+		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
+
+
          Boards:
 		cg301		boolean
 		eg300
@@ -89,9 +92,14 @@ if (params.Parallel_build == null){
 }
 echo "Parameter Parallel_build set to [${Parallel_build}]"
 
+if (params.execute_on_node == null){
+	execute_on_node = 'build_default';
+}
+echo "Parameter execute_on_node set to [${execute_on_node}]"
+
 
 //node('buildserver_17'){
-node('build_default'){
+node(execute_on_node){
 
 	// find out how many parallel jobs to run on node.
 	// For now just read out how many cpus the node has
