@@ -283,7 +283,7 @@ def our_stages(boards){
 			def host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
 			def path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
 
-			sh "ssh ${user}@${host} mkdir -p ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}"
+			sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
 			sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 
 			/*
