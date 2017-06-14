@@ -300,7 +300,6 @@ def our_stages(boards){
 							break
 						case ['ex400']:
 							sh "./iop generate_tarballs -t mediatek"
-							sh "make clean"
 							break
 						default:
 							echo "Do not generate tarbool for  board ${board}"
