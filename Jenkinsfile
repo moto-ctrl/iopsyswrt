@@ -295,7 +295,7 @@ def our_stages(boards){
 				if ( access_level == "private" ) {
 					echo "Generating tarballs to public mirror"
 					switch( board.toString() ) {
-						case ["cg300", "dg150", "dg150v2", "eg400"]:
+						case ["cg300", "dg150", "dg150v2", "dg400", "eg400"]:
 							sh "./iop generate_tarballs -t broadcom"
 							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
 							break
