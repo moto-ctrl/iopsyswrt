@@ -191,6 +191,7 @@ def our_stages(boards){
 			case "stage_bcmkernel_clean": /* not really needed. profile is checked so this is done automatic */
 			echo  "bcmkernel clean"
 			sh "make package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+			sh "make package/feeds/feed_inteno_packages/natalie-dect/clean"
 			break
 
 			case "stage_clean":
