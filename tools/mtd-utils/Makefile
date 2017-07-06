@@ -11,7 +11,7 @@ PKG_VERSION:=1.4.5
 PKG_RELEASE:=4
 PKG_SOURCE_URL:=http://public.inteno.se:/mtd-utils
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=30548ce8b20cf6e1d33fe522511561e809add77d
+PKG_SOURCE_VERSION:=3a31ce3644eb0508c8c393c74de37a933c3c6ecd
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(PKG_SOURCE_VERSION).tar.gz
 PKG_SOURCE_SUBDIR:=$(PKG_NAME)-$(PKG_VERSION)
 PKG_CAT:=zcat
@@ -55,7 +55,6 @@ define Host/Install
 		$(HOST_BUILD_DIR)/mkfs.jffs2 \
 		$(HOST_BUILD_DIR)/mkfs.ubifs/mkfs.ubifs \
 		$(HOST_BUILD_DIR)/ubinize \
-		$(HOST_BUILD_DIR)/deubinize \
 		$(STAGING_DIR_HOST)/bin/
 endef
 
