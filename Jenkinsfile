@@ -44,6 +44,7 @@
 		dg400
 		eg400
 		f104w
+		f104
 		dg400prime
 		
 		ex400
