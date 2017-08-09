@@ -314,8 +314,6 @@ def our_stages(boards){
 							break
 					}
 				}
-
-				}
 			}
 
 			if ( access_level == "public" ) {
