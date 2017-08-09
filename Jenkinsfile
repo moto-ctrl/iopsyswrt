@@ -46,7 +46,7 @@
 		f104w
 		f104
 		dg400prime
-		
+
 		ex400
 
 */
@@ -285,10 +285,13 @@ def our_stages(boards){
 			def host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
 			def path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
 
-			/* If a private build copy images to software repository */
+			/* Copy images to software repository */
 			if ( access_level == "private" ) {
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+			}else{ /* This are for testing only it's images built from OpenSDK */
+				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
 			/*
@@ -310,6 +313,8 @@ def our_stages(boards){
 							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
 							break
 					}
+				}
+
 				}
 			}
 
