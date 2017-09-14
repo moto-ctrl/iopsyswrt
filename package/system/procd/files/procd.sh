@@ -296,7 +296,6 @@ _procd_add_network_reload_trigger() {
 
 	json_add_array
 	_procd_add_array_data "array_contains" "updated" "addresses"
-	shift
 	json_close_array
 
 	json_add_array
@@ -306,6 +305,50 @@ _procd_add_network_reload_trigger() {
 	json_close_array
 	_procd_add_timeout
 	json_close_array
+}
+
+_procd_add_interface_data_update_trigger() {
+	json_add_array
+	_procd_add_array_data "$1"
+	shift
+
+	json_add_array
+	_procd_add_array_data "if"
+
+	json_add_array
+	_procd_add_array_data "eq" "interface" "$1"
+	shift
+	json_close_array
+
+	json_add_array
+	_procd_add_array_data "if"
+
+	json_add_array
+	_procd_add_array_data "array_contains" "updated" "data"
+	shift
+	json_close_array
+
+	json_add_array
+	_procd_add_array_data "run_script" "$@"
+	json_close_array
+
+
+	json_close_array
+	json_close_array
+	_procd_add_timeout
+	json_close_array
+}
+
+_procd_add_interface_data_update_reload_trigger() {
+	local script=$(readlink "$initscript")
+	local name=$(basename ${script:-$initscript})
+	local file
+
+	_procd_open_trigger
+	for file in "$@"; do
+		_procd_add_interface_data_update_trigger "interface.update" "wan" "$file" /etc/init.d/$name reload
+	done
+	_procd_close_trigger
 }
 
 _procd_add_raw_trigger() {
@@ -345,7 +388,7 @@ _procd_add_interface_reload_trigger() {
 
 	_procd_open_trigger
 	for file in "$@"; do
-		_procd_add_network_reload_trigger "interface.update" "$file" /etc/init.d/$name reload
+		_procd_add_network_reload_trigger "interface.update" /etc/init.d/$name reload
 	done
 	_procd_close_trigger
 }
@@ -495,6 +538,8 @@ _procd_wrapper \
 	procd_add_reload_interface_trigger \
 	procd_add_network_reload_trigger \
 	procd_add_interface_reload_trigger \
+	procd_add_interface_data_update_trigger \
+	procd_add_interface_data_update_reload_trigger \
 	procd_open_trigger \
 	procd_close_trigger \
 	procd_open_instance \
