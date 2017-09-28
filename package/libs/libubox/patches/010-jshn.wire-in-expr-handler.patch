@@ -10,7 +10,7 @@ Index: libubox-2016-07-29/json_script.c
 -		ctx->handle_error(ctx, "Unknown expression type", cur);
 +	if (!found) {
 +		const char *name = blobmsg_data(blobmsg_data(cur));
-+		ctx->handle_expr(ctx, name, cur, call->vars);
++		ret = ctx->handle_expr(ctx, name, cur, call->vars);
 +	}
  
  	return ret;

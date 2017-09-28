@@ -1,11 +1,25 @@
-Index: procd-2016-07-29/service/trigger.c
+Index: procd-2017-01-26/service/trigger.c
 ===================================================================
---- procd-2016-07-29.orig/service/trigger.c
-+++ procd-2016-07-29/service/trigger.c
-@@ -64,6 +64,61 @@ static const char* rule_handle_var(struc
+--- procd-2017-01-26.orig/service/trigger.c
++++ procd-2017-01-26/service/trigger.c
+@@ -64,6 +64,75 @@ static const char* rule_handle_var(struc
  	return NULL;
  }
  
++static int _msg_find_member(struct blob_attr *vars, const char *name)
++{
++	struct blob_attr *cur;
++	int rem;
++
++	blobmsg_for_each_attr(cur, vars, rem) {
++		if (strcmp(blobmsg_data(cur), name) == 0) {
++			return 1;
++		}
++	}
++
++	return 0;
++}
++
 +static struct blob_attr* _msg_find_var(struct json_script_ctx *ctx, struct blob_attr *vars,
 +				const char *name, int type)
 +{
@@ -52,7 +66,7 @@ Index: procd-2016-07-29/service/trigger.c
 +				if (blobmsg_type(cur) != BLOBMSG_TYPE_STRING)
 +					return -1;
 +				blobmsg_format_json(cur, false);
-+				return !!_msg_find_var(ctx, var, blobmsg_data(cur), 0);
++				return _msg_find_member(var, blobmsg_data(cur));
 +			}
 +		}
 +		return -1;
@@ -64,7 +78,7 @@ Index: procd-2016-07-29/service/trigger.c
  static struct json_script_file *
  rule_load_script(struct json_script_ctx *ctx, const char *name)
  {
-@@ -218,6 +273,7 @@ static struct trigger* _trigger_add(char
+@@ -218,6 +287,7 @@ static struct trigger* _trigger_add(char
  	t->jctx.handle_var = rule_handle_var,
  	t->jctx.handle_error = rule_handle_error,
  	t->jctx.handle_command = rule_handle_command,
