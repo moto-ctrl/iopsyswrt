@@ -322,12 +322,11 @@ _procd_add_interface_update() {
 _procd_add_interface_update_trigger() {
 	local script=$(readlink "$initscript")
 	local name=$(basename ${script:-$initscript})
-	local file
 	local interface="$1"; shift;
 	local updated="$1"; shift;
 
 	_procd_open_trigger
-	_procd_add_interface_update "interface.update" "$interface" "$updated" "$file" /etc/init.d/$name reload
+	_procd_add_interface_update "interface.update" "$interface" "$updated" /etc/init.d/$name reload
 	_procd_close_trigger
 }
 
