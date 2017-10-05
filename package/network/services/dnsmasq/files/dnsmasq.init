@@ -112,6 +112,14 @@ append_pxe_service() {
 	xappend "--pxe-service=$1"
 }
 
+append_bl_server() {
+	xappend "--bl-server=$1"
+}
+
+append_bl_mac() {
+        xappend "--bl-mac=$1"
+}
+
 dnsmasq() {
 	local cfg="$1"
 	append_bool "$cfg" authoritative "--dhcp-authoritative"
@@ -157,6 +165,8 @@ dnsmasq() {
 	config_list_foreach "$cfg" "notinterface" append_notinterface
 	config_list_foreach "$cfg" "addnhosts" append_addnhosts
 	config_list_foreach "$cfg" "bogusnxdomain" append_bogusnxdomain
+	config_list_foreach "$cfg" "blserver" append_bl_server
+        config_list_foreach "$cfg" "blmac" append_bl_mac
 	append_parm "$cfg" "leasefile" "--dhcp-leasefile"
 	append_parm "$cfg" "resolvfile" "--resolv-file"
 	append_parm "$cfg" "serversfile" "--servers-file"

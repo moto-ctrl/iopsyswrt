@@ -1,0 +1,310 @@
+Index: dnsmasq-2.76/src/dnsmasq.h
+===================================================================
+--- dnsmasq-2.76.orig/src/dnsmasq.h
++++ dnsmasq-2.76/src/dnsmasq.h
+@@ -1057,6 +1057,10 @@ extern struct daemon {
+   char *addrbuff;
+   char *addrbuff2; /* only allocated when OPT_EXTRALOG */
+ 
++  /* Inteno stuff */
++  struct blserver *blservers;
++  struct blmac *blmacs;
++
+ } *daemon;
+ 
+ /* cache.c */
+@@ -1532,3 +1536,18 @@ int check_source(struct dns_header *head
+ /* arp.c */
+ int find_mac(union mysockaddr *addr, unsigned char *mac, int lazy, time_t now);
+ int do_arp_script_run(void);
++
++/* inteno.c */
++int inteno_extract_mac(const union mysockaddr *sender, unsigned char *sender_mac);
++int inteno_compare_mac(const unsigned char *mac_req, const unsigned char *mac_bl);
++
++struct blserver {
++	char *name;
++	struct blserver *next;
++};
++
++struct blmac {
++	unsigned char address[ETHER_ADDR_LEN];
++	struct blmac *next;
++};
++
+Index: dnsmasq-2.76/src/inteno.c
+===================================================================
+--- /dev/null
++++ dnsmasq-2.76/src/inteno.c
+@@ -0,0 +1,70 @@
++#include "dnsmasq.h"
++
++
++struct macparm {
++	const union mysockaddr *l3;
++	unsigned char mac[ETHER_ADDR_LEN];
++};
++
++int inteno_compare_mac(const unsigned char *mac_req, const unsigned char *mac_bl)
++{
++	int i;
++
++	for (i = 0; i < 6; i++) {
++		if (mac_req[i] != mac_bl[i])
++			return 0;
++	}
++
++	return 1;
++}
++
++static int inteno_find_mac(int family, char *addrp, char *mac, size_t maclen, void *parmv)
++{
++	struct macparm *parm = parmv;
++	int match = 0;
++
++	if (family == parm->l3->sa.sa_family) {
++		if (family == AF_INET && memcmp(&parm->l3->in.sin_addr, addrp, INADDRSZ) == 0)
++			match = 1;
++#ifdef HAVE_IPV6
++		else if (family == AF_INET6 && memcmp(&parm->l3->in6.sin6_addr, addrp, IN6ADDRSZ) == 0)
++			match = 1;
++#endif
++	}
++	if (!match)
++		return 1; /* continue */
++	memcpy(parm->mac, mac, maclen);
++	return 0;
++}
++
++int inteno_extract_mac(const union mysockaddr *sender, unsigned char *sender_mac)
++{
++	int found = 0;
++
++	struct dhcp_lease *sender_lease = lease_find_by_addr(sender->in.sin_addr);
++
++	if (sender_lease) {
++		if (sender_lease->hwaddr_type != ARPHRD_ETHER || sender_lease->hwaddr_len != ETHER_ADDR_LEN) {
++			my_syslog(LOG_ERR, _("hwaddr of IP by lease is not ether MAC!"));
++		} else {
++			memcpy(sender_mac, sender_lease->hwaddr, ETHER_ADDR_LEN);
++			found = 1;
++		}
++	} else {
++		struct macparm parm;
++		parm.l3 = sender;
++		if (0 != iface_enumerate(AF_UNSPEC, &parm, inteno_find_mac)) {
++			my_syslog(LOG_ERR, _("neighbor not found by IP"));
++		} else {
++			memcpy(sender_mac, parm.mac, ETHER_ADDR_LEN);
++			found = 1;
++		}
++	}
++
++	if (!found) {
++		my_syslog(LOG_ERR, _("error - no MAC for client"));
++		return -1;
++	}
++
++	return 0;
++}
+Index: dnsmasq-2.76/Makefile
+===================================================================
+--- dnsmasq-2.76.orig/Makefile
++++ dnsmasq-2.76/Makefile
+@@ -73,6 +73,7 @@ objs = cache.o rfc1035.o util.o option.o
+        dnsmasq.o dhcp.o lease.o rfc2131.o netlink.o dbus.o bpf.o \
+        helper.o tftp.o log.o conntrack.o dhcp6.o rfc3315.o \
+        dhcp-common.o outpacket.o radv.o slaac.o auth.o ipset.o \
++       inteno.o \
+        domain.o dnssec.o blockdata.o tables.o loop.o inotify.o \
+        poll.o rrfilter.o edns0.o arp.o
+ 
+Index: dnsmasq-2.76/src/forward.c
+===================================================================
+--- dnsmasq-2.76.orig/src/forward.c
++++ dnsmasq-2.76/src/forward.c
+@@ -107,7 +107,8 @@ int send_from(int fd, int nowild, char *
+ }
+           
+ static unsigned int search_servers(time_t now, struct all_addr **addrpp, unsigned int qtype,
+-				   char *qdomain, int *type, char **domain, int *norebind)
++				   char *qdomain, int *type, char **domain, int *norebind,
++				   const unsigned char *mac_req)
+ 			      
+ {
+   /* If the query ends in the domain in one of our servers, set
+@@ -118,7 +119,35 @@ static unsigned int search_servers(time_
+   unsigned int matchlen = 0;
+   struct server *serv;
+   unsigned int flags = 0;
+-  
++
++  if (mac_req != NULL) {
++  	struct blserver *bl_serv;
++  	struct blmac *bl_mac;
++
++	/* First go through the list of blacklisted domains */
++  	for (bl_serv = daemon->blservers; bl_serv; bl_serv = bl_serv->next) {
++		if (strcmp(qdomain, bl_serv->name) == 0) {
++			/* If domain is blacklisted, then go through the list of blacklisted
++			   MAC addresses */
++			for (bl_mac = daemon->blmacs; bl_mac; bl_mac = bl_mac->next) {
++				/* If MAC address is also blacklisted */
++				if (inteno_compare_mac(mac_req, bl_mac->address)) {
++					char macstr[18];
++					snprintf(macstr, sizeof macstr, "%02X:%02X:%02X:%02X:%02X:%02X",
++					bl_mac->address[0], bl_mac->address[1], bl_mac->address[2],
++					bl_mac->address[3], bl_mac->address[4], bl_mac->address[5]);
++
++					my_syslog(LOG_INFO, _("Blocking domain %s for MAC address %s"),
++							qdomain, macstr);
++
++					flags = F_NXDOMAIN;
++					return flags;
++				}
++			}
++		}
++  	}
++  }
++
+   for (serv = daemon->servers; serv; serv=serv->next)
+     /* domain matches take priority over NODOTS matches */
+     if ((serv->flags & SERV_FOR_NODOTS) && *type != SERV_HAS_DOMAIN && !strchr(qdomain, '.') && namelen != 0)
+@@ -324,8 +353,14 @@ static int forward_query(int udpfd, unio
+     }
+   else 
+     {
+-      if (gotname)
+-	flags = search_servers(now, &addrp, gotname, daemon->namebuff, &type, &domain, &norebind);
++      if (gotname) {
++	unsigned char sender_mac[ETHER_ADDR_LEN] = {0};
++	if (inteno_extract_mac(udpaddr, sender_mac) == 0) {
++		flags = search_servers(now, &addrp, gotname, daemon->namebuff, &type, &domain, &norebind, sender_mac);
++	} else {
++		flags = search_servers(now, &addrp, gotname, daemon->namebuff, &type, &domain, &norebind, NULL);
++	}
++      }
+       
+ #ifdef HAVE_DNSSEC
+       do_dnssec = type & SERV_DO_DNSSEC;
+@@ -932,7 +967,7 @@ void reply_query(int fd, int family, tim
+ 		      /* Find server to forward to. This will normally be the 
+ 			 same as for the original query, but may be another if
+ 			 servers for domains are involved. */		      
+-		      if (search_servers(now, NULL, F_QUERY, daemon->keyname, &type, &domain, NULL) == 0)
++		      if (search_servers(now, NULL, F_QUERY, daemon->keyname, &type, &domain, NULL, NULL) == 0)
+ 			{
+ 			  struct server *start = server, *new_server = NULL;
+ 			   type &= ~SERV_DO_DNSSEC;
+@@ -1503,7 +1538,7 @@ static int tcp_key_recurse(time_t now, i
+       /* Find server to forward to. This will normally be the 
+ 	 same as for the original query, but may be another if
+ 	 servers for domains are involved. */		      
+-      if (search_servers(now, NULL, F_QUERY, keyname, &type, &domain, NULL) == 0)
++      if (search_servers(now, NULL, F_QUERY, keyname, &type, &domain, NULL, NULL) == 0)
+ 	{
+ 	  struct server *start = server, *new_server = NULL;
+ 	  type &= ~SERV_DO_DNSSEC;
+@@ -1776,8 +1811,9 @@ unsigned char *tcp_request(int confd, ti
+ 		  size = new_size;
+ 		}
+ 	      
+-	      if (gotname)
+-		flags = search_servers(now, &addrp, gotname, daemon->namebuff, &type, &domain, &norebind);
++	      if (gotname) {
++		flags = search_servers(now, &addrp, gotname, daemon->namebuff, &type, &domain, &norebind, NULL);
++	      }
+ 	      
+ 	      type &= ~SERV_DO_DNSSEC;
+ 	      
+Index: dnsmasq-2.76/src/option.c
+===================================================================
+--- dnsmasq-2.76.orig/src/option.c
++++ dnsmasq-2.76/src/option.c
+@@ -159,6 +159,8 @@ struct myoption {
+ #define LOPT_SCRIPT_ARP    347
+ #define LOPT_DHCPTTL       348
+ #define LOPT_TFTP_MTU      349
++#define LOPT_BL_SERVER     350
++#define LOPT_BL_MAC        351
+  
+ #ifdef HAVE_GETOPT_LONG
+ static const struct option opts[] =  
+@@ -323,6 +325,8 @@ static const struct myoption opts[] =
+     { "dns-loop-detect", 0, 0, LOPT_LOOP_DETECT },
+     { "script-arp", 0, 0, LOPT_SCRIPT_ARP },
+     { "dhcp-ttl", 1, 0 , LOPT_DHCPTTL },
++    { "bl-server", 1, 0, LOPT_BL_SERVER },
++    { "bl-mac", 1, 0, LOPT_BL_MAC },
+     { NULL, 0, 0, 0 }
+   };
+ 
+@@ -494,6 +498,8 @@ static struct {
+   { LOPT_LOOP_DETECT, OPT_LOOP_DETECT, NULL, gettext_noop("Detect and remove DNS forwarding loops."), NULL },
+   { LOPT_IGNORE_ADDR, ARG_DUP, "<ipaddr>", gettext_noop("Ignore DNS responses containing ipaddr."), NULL }, 
+   { LOPT_DHCPTTL, ARG_ONE, "<ttl>", gettext_noop("Set TTL in DNS responses with DHCP-derived addresses."), NULL }, 
++  { LOPT_BL_SERVER, ARG_DUP, "<blserver>", gettext_noop("Set blacklisted server (works in combination with blacklisted MAC addresses)."), NULL },
++  { LOPT_BL_MAC, ARG_DUP, "<blmac>", gettext_noop("Set blacklisted MAC address for given list of blacklisted servers."), NULL },
+   { 0, 0, NULL, NULL, NULL }
+ }; 
+ 
+@@ -1457,6 +1463,23 @@ void reset_option_bool(unsigned int opt)
+     daemon->options2 &= ~(1u << (opt - 32));
+ }
+ 
++static int validate_mac_str(const char * mac_str, unsigned char *address)
++{
++  int ret = 0;
++  if (mac_str == NULL) return -1;
++  if (strlen(mac_str) != 17) return -1;
++
++  ret = sscanf(mac_str, "%02X:%02X:%02X:%02X:%02X:%02X",
++		  &address[0],
++		  &address[1],
++		  &address[2],
++		  &address[3],
++		  &address[4],
++		  &address[5]);
++
++  return ret;
++}
++
+ static int one_opt(int option, char *arg, char *errstr, char *gen_err, int command_line, int servers_only)
+ {      
+   int i;
+@@ -4045,7 +4068,34 @@ static int one_opt(int option, char *arg
+ 	break;
+       }
+ #endif
+-		
++
++    case LOPT_BL_SERVER:
++      {
++	struct blserver *new = opt_malloc(sizeof(struct blserver));
++	new->name = opt_string_alloc(arg);
++
++	new->next = daemon->blservers;
++	daemon->blservers = new;
++
++	break;
++      }
++
++    case LOPT_BL_MAC:
++      {
++	struct blmac *new = opt_malloc(sizeof(struct blmac));
++
++	int ret;
++	ret = validate_mac_str(arg, new->address);
++	if (ret != 6) {
++		ret_err(_("error validating BL MAC address"));
++	}
++
++	new->next = daemon->blmacs;
++	daemon->blmacs = new;
++
++	break;
++      }
++
+     default:
+       ret_err(_("unsupported option (check that dnsmasq was compiled with DHCP/TFTP/DNSSEC/DBus support)"));
+       
