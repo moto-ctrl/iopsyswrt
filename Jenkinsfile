@@ -44,6 +44,7 @@
 		dg400
 		eg400
 		f104w
+		dg400prime
 		
 		ex400
 
@@ -66,7 +67,7 @@ def all_boards = [ "cg300", "cg301", "eg300", "dg301", "dg301al", "vg50",
 		   "dg150v2",
 		   "dg150alv2",
 
-		   "dg400","eg400","f104w",
+		   "dg400","eg400","f104w","dg400prime",
 
 		   "ex400"]
 
@@ -283,8 +284,11 @@ def our_stages(boards){
 			def host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
 			def path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
 
-			sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
-			sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+			/* If a private build copy images to software repository */
+			if ( access_level == "private" ) {
+				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
+				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+			}
 
 			/*
 			   Generate tarballs. this should only be done on private NIGTHLY builds and only
@@ -300,6 +304,7 @@ def our_stages(boards){
 							break
 						case ['ex400']:
 							sh "./iop generate_tarballs -t mediatek"
+							sh "make clean"
 							break
 						default:
 							echo "Do not generate tarbool for  board ${board}"
