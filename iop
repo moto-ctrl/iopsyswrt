@@ -53,6 +53,7 @@ function install_pkgs()
     local packages_misc="
 bison
 build-essential
+ccache
 execstack
 flex
 g++
