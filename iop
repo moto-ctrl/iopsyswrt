@@ -184,13 +184,18 @@ check_brcm_tools(){
 	install_mips=1
 	echo "Need to install broadcom MIPS toolchain"
     fi
-    
+
     if [ ! -d /opt/toolchains/crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8 ]; then
-	install_arm=1
-	echo "Need to install broadcom ARM toolchain"
+        install_arm_uclib=1
+	echo "Need to install broadcom ARM Uclibs toolchain"
     fi
 
-    if [ $install_mips -eq 1 -o $install_arm -eq 1 ]; then
+    if [ ! -d /opt/toolchains/crosstools-arm-gcc-5.3-linux-4.1-glibc-2.22-binutils-2.25 ]; then
+	install_arm_glib=1
+	echo "Need to install broadcom ARM Glibc toolchain"
+    fi
+
+    if [ $install_mips -eq 1 -o $install_arm_uclib -eq 1 -o $install_arm_glib -eq 1 ]; then
 		read -p "Do you approve installation of missing toolchains (y/n): " ans
 		if [ "$ans" == "y" ]; then
 			echo "Downloading toolchain"
@@ -211,11 +216,18 @@ check_brcm_tools(){
 			rm crosstools-mips-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
 		fi
 
-		if [ $install_arm -eq 1 ]; then
-			echo "Installing ARM toolchain"
-			wget http://iopsys.inteno.se/iopsys/toolchain/crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
-			tar -Pjxf crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
-			rm crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
+		if [ $install_arm_uclib -eq 1 ]; then
+                        echo "Installing ARM Uclibs toolchain"
+                       wget http://iopsys.inteno.se/iopsys/toolchain/crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
+                       tar -Pjxf crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
+                       rm crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8.tar.bz2
+		fi
+
+		if [ $install_arm_glib -eq 1 ]; then
+			echo "Installing ARM Glibc toolchain"
+			wget http://iopsys.inteno.se/iopsys/toolchain/crosstools-arm-gcc-5.3-linux-4.1-glibc-2.22-binutils-2.25.Rel1.8.tar.bz2
+			tar -Pjxf crosstools-arm-gcc-5.3-linux-4.1-glibc-2.22-binutils-2.25.Rel1.8.tar.bz2
+			rm crosstools-arm-gcc-5.3-linux-4.1-glibc-2.22-binutils-2.25.Rel1.8.tar.bz2
 		fi
 	fi
 }
