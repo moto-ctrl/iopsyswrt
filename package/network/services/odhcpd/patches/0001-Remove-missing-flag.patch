@@ -1,0 +1,24 @@
+From 05b1bc7674a0f4079b2677eae1e360e37afc75ec Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Jonas=20H=C3=B6glund?= <jonas.hoglund@embeddednation.com>
+Date: Fri, 17 Nov 2017 16:37:48 +0100
+Subject: [PATCH] Remove missing flag
+
+---
+ src/odhcpd.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/odhcpd.c b/src/odhcpd.c
+index f59d5a8..81d5daa 100644
+--- a/src/odhcpd.c
++++ b/src/odhcpd.c
+@@ -588,7 +588,6 @@ int odhcpd_setup_addr(struct odhcpd_ipaddr *addr,
+ 
+ 		nla_put(msg, IFA_CACHEINFO, sizeof(cinfo), &cinfo);
+ 
+-		nla_put_u32(msg, IFA_FLAGS, IFA_F_NOPREFIXROUTE);
+ 	} else {
+ 		if (addr->broadcast.s_addr)
+ 			nla_put_u32(msg, IFA_BROADCAST, addr->broadcast.s_addr);
+-- 
+2.7.4
+
