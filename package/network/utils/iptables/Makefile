@@ -496,6 +496,9 @@ define Package/iptables/install
 	if [ -e $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_SNAT.so ]; then \
 		$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libipt_SNAT.so $(1)/usr/lib/iptables/ ; \
 	fi
+	if [ -e $(PKG_INSTALL_DIR)/usr/lib/iptables/libip6t_frag.so ]; then \
+		$(CP) $(PKG_INSTALL_DIR)/usr/lib/iptables/libip6t_frag.so $(1)/usr/lib/iptables/ ; \
+	fi
 endef
 
 define Package/ip6tables/install
