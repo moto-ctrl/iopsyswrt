@@ -284,10 +284,13 @@ def our_stages(boards){
 			def host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
 			def path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
 
-			/* If a private build copy images to software repository */
+			/* Copy images to software repository */
 			if ( access_level == "private" ) {
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+			}else{ /* This are for testing only it's images built from OpenSDK */
+				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
 			/*
@@ -298,16 +301,15 @@ def our_stages(boards){
 				if ( access_level == "private" ) {
 					echo "Generating tarballs to public mirror"
 					switch( board.toString() ) {
-						case ["cg300", "dg150", "dg150v2", "eg400"]:
-							sh "./iop generate_tarballs -t broadcom"
-							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
-							break
+						/* mediatek */
 						case ['ex400']:
 							sh "./iop generate_tarballs -t mediatek"
 							sh "make clean"
 							break
+						/* assume this is a broadcom board*/
 						default:
-							echo "Do not generate tarbool for  board ${board}"
+							sh "./iop generate_tarballs -t broadcom"
+							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
 							break
 					}
 				}
