@@ -223,6 +223,14 @@ def our_stages(boards){
 		}
 		brcm_last_profile = current_profile
 
+		/* FIXUP: the above test to see if bcmkernel should be cleand no longer works for IOP4 as the profile is partly dynamic */
+		/* for now do a clean every time to avoid any issue */
+		/* should take the md5sum of the actual profile config file to see if it is the same */
+
+		echo "Doing bcmkernel clean as brcm_last_profile=${brcm_last_profile} and current_profile=${current_profile}"
+		try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
+
+
 		/* Also do a "make clean" if the arch is different from previous compile */
 		def current_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
 
