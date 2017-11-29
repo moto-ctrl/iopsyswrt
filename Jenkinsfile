@@ -287,7 +287,7 @@ def our_stages(boards){
 			/* If a private build copy images to software repository */
 			if ( access_level == "private" ) {
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
-				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				sh "scp ./bin/targets/${target}/*/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 			}
 
 			/*
