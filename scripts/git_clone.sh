@@ -48,7 +48,7 @@ then
 	    fi
 	    # checkout failed mirror is not correct
 	    cd $old
-	    rm -rf cd ${SUBDIR}
+	    rm -rf ${SUBDIR}
 	fi
     fi
 fi
