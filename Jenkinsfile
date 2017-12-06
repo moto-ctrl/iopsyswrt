@@ -95,7 +95,7 @@ if (params.Parallel_build == null){
 echo "Parameter Parallel_build set to [${Parallel_build}]"
 
 if (params.execute_on_node == null){
-	execute_on_node = 'buildserver_31';
+	execute_on_node = 'build_default';
 }
 echo "Parameter execute_on_node set to [${execute_on_node}]"
 
