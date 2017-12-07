@@ -23,7 +23,7 @@
 
 		Parallel_build	bolean
 
-		execute_on_node	string	def	"buildserver_31" // This is the jenkins node names to execute on.
+		execute_on_node	string	def	"buildserver_default" // This is the jenkins node names to execute on.
 
 
          Boards:
@@ -89,7 +89,6 @@ for (String param_check : params_check) {
 		echo "Parameter $param_check set to [${res}]"
 	}
 }
-
 /* set defaults to parameters if none given, to avoid having to use try /catch as parameter will aways exist later in code */
 if (params.Parallel_build == null){
 	Parallel_build = false;
@@ -97,7 +96,7 @@ if (params.Parallel_build == null){
 echo "Parameter Parallel_build set to [${Parallel_build}]"
 
 if (params.execute_on_node == null){
-	execute_on_node = 'buildserver_31';
+	execute_on_node = 'build_default';
 }
 echo "Parameter execute_on_node set to [${execute_on_node}]"
 
