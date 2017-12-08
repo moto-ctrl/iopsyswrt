@@ -1,3 +1,25 @@
+Release notes for Iopsys Software version 3.13.3 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 13271:  Software Development> Severe-flaw-in-wpa2-protocol-leaves-wi-fi-traffic-open-to-eavesdropping/ (KRACK) (2.4G)
+    Security update for WPA2 (KRACK) 2.4GHz radio chip.
+
+Update include vulnerabilities listed below
+CVE-2017-13077​ 
+CVE-2017-13078​ ​
+CVE-2017-13079​ 
+​CVE-2017-13080
+CVE-2017-13081
+CVE-2017-13086​ ​ 
+CVE-2017-13087​ ​ 
+CVE-2017-13088​
+
+For vulnerabilities listed below the WiFi chip are not affect
+​CVE-2017-13082​ ​ 
+CVE-2017-13084​ ​
+
+
 Release notes for Iopsys Software version 3.13.2 
 ================================================
 Inteno Broadband Technology AB
@@ -61,6 +83,7 @@ CVE-2017-14496
 CVE-2017-13704
 
 #Refs 13048:  Bugg> EG300 slow loading of web GUI
+
     Update Questd backend to make EG300 JUCI quicker.
 
 #Refs 13066:  Bugg> defaultreset -menu in WEBGUI is not as specification
