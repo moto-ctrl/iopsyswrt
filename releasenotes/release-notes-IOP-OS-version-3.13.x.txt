@@ -1,3 +1,47 @@
+Release notes for Iopsys Software version 3.13.2 
+================================================
+Inteno Broadband Technology AB
+
+
+#Refs 10291:  Bugg> CLIP not working on older handset
+    Voice:CLIP is now working on holder handset
+
+#Refs 10526:  Bugg> Caller ID only showing last 4 digits or not displayed at all
+    Voicer: Caller ID only showing last 4 digits or not displayed at all is now corrected.
+
+#Refs 13089:  Software Development> Severe-flaw-in-wpa2-protocol-leaves-wi-fi-traffic-open-to-eavesdropping/ (KRACK) (5G Radio ONLY)
+    Security update for WPA2 (KRACK) 5GHz radio chip.
+
+Update include vulnerabilities listed below
+CVE-2017-13077​ 
+CVE-2017-13078​ ​
+CVE-2017-13079​ 
+​CVE-2017-13080
+CVE-2017-13081
+CVE-2017-13086​ ​ 
+CVE-2017-13087​ ​ 
+CVE-2017-13088​
+ 
+For vulnerabilities listed below the WiFi chip are not affect
+​CVE-2017-13082​ ​ 
+CVE-2017-13084​ ​ 
+
+#Refs 13166:  Bugg> Zero touch provisioning EX400 SSID
+    Zero-touch: do not push guest SSID credentials to extenders on LAN network.
+
+#Refs 13250:  Bugg> JUCI: It is not possible to add port forwarding with subnet as source ip
+    WebGUI: it is possible to add port forwarding with subnet as source ip
+
+#Refs 13254:  Bugg> ADSL/VDSL menus broken
+    GUI: Corrected broken ADSL/VDSL menus in Juci.
+
+#Refs 13267:  Bugg> Error in GUI when changing Advanced SIP Register Interval
+    WebGUI: changing Voice -> Advanced SIP Settings -> Register Interval takes effect.
+
+#Refs 13270:  Bugg> RPC call over http/ws  Security Enhancement
+    Limit the accessible ubus methods for unauthenticated rpc calls.
+
+
 Release notes for Iopsys Software version 3.13.1 
 ================================================
 Inteno Broadband Technology AB
