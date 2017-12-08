@@ -1,0 +1,165 @@
+Release notes for Iopsys Software version 3.13.0 
+================================================
+Inteno Broadband Technology AB
+
+--------------------------- Known Issues ------------------------------------------------------------------
+
+#Refs 13116:  Bugg> 3.13.0 Known Issues
+
+#12630: WPS Longpress (>10 sec) will connect the CPE to a Master and act as Repeater.
+Known Issue: DG400 and EG400 are not supporting this and will fall back in router mode.
+
+#12675: EG400: WAN speed for SPF media is not working. 
+
+#12809: DG400PRIME: LED panel is partly working.
+
+------------------------------ News -------------------------------------------------------------------------
+
+#Refs 10446:  Feature request> TR-069 DeviceConfig
+    TR069: new read/write parameter: InternetGatewayDevice.DeviceConfig.ConfigFile added
+
+#Refs 11341:  Software Development> WEBGUI: Portal status/config 
+    Add ICE client page to JUCI.
+
+#Refs 12302:  Bugg> Line ID (DHCP option 226) not visible in portal
+    Portal: Line ID (DHCP option 226) is now propagated to the Portal
+
+#Refs 12355:  Feature request> Set bandsteering options via TR069
+    TR069:band-steering is configurable through TR069
+
+
+#Refs 12358:  Feature request> Added support for enabling/disabling Echo cancellation
+    TR069:Echo cancellation is configurable through TR069
+
+
+#Refs 12359:  Feature request> Enable/Disable comfort noise via tr069
+    TR069: comfort noise configurable from TR069
+
+#Refs 12360:  Feature request> Manage firewall via tr069 (for remote access purposes)
+    TR069: Firewall is configurable from TR069.
+
+#Refs 12364:  Software Development> Update ca-certificates package
+    ca-certificates updated to version 20161130
+
+#Refs 12443:  Bugg> icwmp / empty OUI value
+    icwmp sometimes sending empty OUI issue is fixed.
+
+
+#Refs 12448:  Bugg> Upgrade software from CFE clean the production data
+    Upgrading firmware from CFE clearing nvram issue is fixed.
+
+#Refs 12468:  Bugg> root access by pushing preped file to /temp directory and sysupgrade --restore-backup
+    Reduced the access rights for the User <user> and split out dangerous calls to their own access lists.
+
+#Refs 12479:  Feature request> Preparation for new kernel lift to 4.1.0
+    IOP3 firmware (*.y2) is now future proof, 3.13 release support updating to IOP4 firmware (*.y3)
+
+#Refs 12487:  Feature request> Enable/Disable bandsteering via Tr069 (BRCM)
+    TR069:band-steering is configurable through TR069
+
+
+#Refs 12496:  Bugg> EG400: 5G radio stopped working when using AP Steering
+    EG400: Improved AP steering and 5G radio connectivity is persistent
+
+#Refs 12555:  Feature request> Softreset control using tr69c
+    TR69c: defaultreset soft is possible but system configuration need to be configured first to selec which sections to soft reset shall keep.
+
+#Refs 12556:  Feature request> defaultreset --soft config in WEBGUI
+    JUCI: Factory reset is now configurable from GUI, called Soft reset.
+Parameters that can saved during a soft reset is:
+WiFi settings
+Port redirects
+Parental rules
+User password
+ICE config
+
+
+#Refs 12558:  Bugg> At random bootup the CPE does not route traffic between LAN and WAN. Possible only DG200 HW.
+    Sometimes LAN to WAN traffic not forwarded issue is fixed.
+
+#Refs 12560:  Feature request> LED panel bootup indication for system ready,(Status GREEN and BLINKING) (MTK+BRCM)
+    Status LED is initially red and starts blinking orange. When system is up, status LED turns green.
+
+#Refs 12564:  Software Development> ICE 3.13.0 (BRCM)
+    ICE-client updated
+
+#Refs 12582:  Bugg> CG300 simplified GUI is using EX400 image
+    Change JUCI netmode-wizard images without EX400 text.
+
+#Refs 12626:  Bugg> PPTP WAN support
+    PPTP (Point-to-Point Tunneling Protocol) support is added to the WAN interface 
+
+#Refs 12630:  Bugg> Longpress > 10 sec change non Extender/Repeaters to repeater/extender  mode using client mode WPS
+    WPS Longpress (>10 sec) will connect the CPE to a Master and act as Repeater.
+Known Issue: DG400 and EG400 are not supporting this and will fall back in router mode.
+
+
+#Refs 12649:  Feature request> Upgrade with y3 image to Iopsys 4
+    IOP3 firmware (*.y2) is now future proof, 3.13 release support updating to IOP4 firmware (*.y3)
+
+#Refs 12651:  Bugg> Do not delete extended nvram on cfe upgrade (BRCM)
+    nvram parameters are now persistent after CFE update 
+
+#Refs 12660:  Bugg> Config wiki is hard koded in juci file
+    Dokuwiki link updated to 3.13 
+
+#Refs 12675:  Bugg> EG400 show no WAN link speed
+    EG400:JUCI display for WAN link speed
+WAN speed for ETH media is displayed correct.
+WAN speed for SPF media is not working. (Known issue)
+
+#Refs 12741:  Bugg> WLAN FEATURE,( /proc/nvram/wlanFeature)
+    EG400: Wlan script added for patching factory data
+
+#Refs 12762:  Bugg> Device will not always send OUI in Inform
+    icwmp sometimes sending empty OUI issue is fixed.
+
+#Refs 12809:  Bugg> DG400 Prime LED and buttons
+    Known issue!
+DG400PRIME: LED panel is partly working.
+WiFi is EXT LED
+WPS  is WiFi LED
+DECT is WPS LED
+EXT  is DECT LED
+STATUS is STATUS LED
+INTERNET is INTERNET LED
+BROADBAND is BROADBAND LED 
+
+
+#Refs 12821:  Bugg> 4366E Radio default settings for E, improved sensitivity
+    root@Inteno:~# wlctl smth_enable 1
+root@Inteno:~# wlctl phy_lesi 1
+To enable 4366E improved sensitivity function
+
+
+#Refs 12828:  Bugg> AP-Steering, allowing user to type number besides inc/decrementing with arrows
+    Juci: AP-Steering Retry Interval can be configured manually.
+
+#Refs 12832:  Bugg> Realtime Graphs Download & Upload Speed, traffic should change place
+    Juci: corrected display of Download and Upload Speed in Realtime Graphs.
+
+#Refs 12834:  Bugg> Reloading firewall due to ifupdate of wan6 (eth0.1)
+    IPv6: Firewall is not reloaded due to ifupdate.
+
+#Refs 12841:  Bugg> VDSL 35b profile is not working
+    DG400PRIME:VDSL 35b is corrected. 
+
+#Refs 12848:  Change request> Time format displayed in GUI
+    JUCI changed Local Time format to yyyy-mm-dd, HH:MM:SS.
+
+#Refs 12852:  Bugg> EG400: WIFI Calibration Values Improvement
+    EG400: Wi-Fi calibration improved.
+
+#Refs 12861:  Bugg> JUCI: It is possible to add static lease with asterisk (*) as a hostname
+    In WebGUI, possibility to add static lease with asterisk (*) as a hostname issue is fixed.
+
+#Refs 12872:  Bugg> JUCI WebGUI dhcp static lease check failed
+    JUCI WebGUI dhcp static lease check fixed
+
+#Refs 12876:  Support> CVE-2016-10176 - RouteX 
+    CVE-2016-10176 - RouteX patch is included in release
+
+
+
+
+Copyright (C) 2012-2017 Inteno Broadband Technology AB. All rights reserved.
