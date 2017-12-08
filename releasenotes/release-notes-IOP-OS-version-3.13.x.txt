@@ -1,3 +1,12 @@
+Release notes for Iopsys Software version 3.13.4 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 13460:  Software Development> Make a 3.13.4 release
+    Broadcom KRACK WPA2 vulnerability patches which are causing reboot or IPTV problems during rekey generation are removed.
+I.e #Refs 13271 from 3.13.3 and #Refs 13089 from 3.13.2 are now removed from the release.
+All other fixes included in 3.13.2 are still valid in the 3.13.4 build
+
 Release notes for Iopsys Software version 3.13.3 
 ================================================
 Inteno Broadband Technology AB
