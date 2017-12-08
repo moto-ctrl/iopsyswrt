@@ -1,3 +1,10 @@
+Release notes for Iopsys Software version 3.13.5 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 13519:  Bugg> Infinite file descriptors 
+    Fix bug where questd creates a new socket (file descriptors) every 5 seconds.
+
 Release notes for Iopsys Software version 3.13.4 
 ================================================
 Inteno Broadband Technology AB
