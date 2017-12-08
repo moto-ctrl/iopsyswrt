@@ -1,3 +1,31 @@
+Release notes for Iopsys Software version 3.13.1 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 13028:  Bugg> Reset button not part of softrestoredefault
+    Reset button will make full factory default, all rules configured for soft reset will be overridden.
+
+#Refs 13034:  Bugg> 6 vulnerabilities in dnsmasq prior 2.78
+    Security update of dnsmasq to version 2.78-1
+Update include vulnerabilities listed
+CVE-2017-14491
+CVE-2017-14492
+CVE-2017-14493
+CVE-2017-14494
+CVE-2017-14495
+CVE-2017-14496
+CVE-2017-13704
+
+#Refs 13048:  Bugg> EG300 slow loading of web GUI
+    Update Questd backend to make EG300 JUCI quicker.
+
+#Refs 13066:  Bugg> defaultreset -menu in WEBGUI is not as specification
+    Changed JUCI soft-reset to specifications.
+
+#Refs 13068:  Bugg> Voice: Speed Dialing enable button no function
+    Remove unused slider on speed dialing page in JUCI.
+
+
 Release notes for Iopsys Software version 3.13.0 
 ================================================
 Inteno Broadband Technology AB
@@ -92,6 +120,7 @@ ICE config
 #Refs 12630:  Bugg> Longpress > 10 sec change non Extender/Repeaters to repeater/extender  mode using client mode WPS
     WPS Longpress (>10 sec) will connect the CPE to a Master and act as Repeater.
 Known Issue: DG400 and EG400 are not supporting this and will fall back in router mode.
+
 
 
 #Refs 12649:  Feature request> Upgrade with y3 image to Iopsys 4
