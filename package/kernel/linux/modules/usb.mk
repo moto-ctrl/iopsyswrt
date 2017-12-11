@@ -1318,7 +1318,19 @@ define KernelPackage/usb-net-rtl8152/description
  Kernel module for USB-to-Ethernet Realtek 8152 USB2.0/3.0 convertors
 endef
 
-$(eval $(call KernelPackage,usb-net-rtl8152))
+define KernelPackage/usb-net-plusb
+  TITLE:=Kernel module for USB-to-USB Prolific
+  KCONFIG:=CONFIG_USB_NET_PLUSB
+  FILES:=$(LINUX_DIR)/drivers/$(USBNET_DIR)/plusb.ko
+  AUTOLOAD:=$(call AutoProbe,plusb)
+  $(call AddDepends/usb-net)
+endef
+
+define KernelPackage/usb-net-plusb/description
+ Kernel module for USB-to-USB Prolific PL-2301/PL-2302/PL-25A1/PL-27A1
+endef
+
+$(eval $(call KernelPackage,usb-net-plusb))
 
 
 define KernelPackage/usb-net-sr9700
