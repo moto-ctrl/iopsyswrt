@@ -2,6 +2,19 @@ Release notes for Iopsys Software version 3.13.5
 ================================================
 Inteno Broadband Technology AB
 
+#Refs 11763:  Bugg> WIFI Client incorect towards EX400 repeater
+    GUI: Correct info for Repeater under web GUI Status -> Wifi 
+
+#Refs 12827:  Bugg> remove Annex A/B adding to model name in GUI
+    DSL Annex "Letter" are now removed from modelname for DSL products.
+
+#Refs 12831:  Bugg> WIFI Max linkrate display 2166 Mbit/s
+    GUI: Corrected WIFI Max linkrate.
+
+#Refs 13275:  Bugg> questd: sometimes disconnected clients still show as connected up to 5 minutes
+    GUI: topology map and LAN clients (connected and disconnected) will updated within a few seconds.
+
+
 #Refs 13519:  Bugg> Infinite file descriptors 
     Fix bug where questd creates a new socket (file descriptors) every 5 seconds.
 
