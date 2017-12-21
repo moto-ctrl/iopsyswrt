@@ -296,8 +296,9 @@ def our_stages(boards){
 /*				def pkg_dir = sh (script: "ls -t bin/${target}/ | grep ${filename} | sed -e \'s/(.*)\\.[^.]*$/\\1/\' | head -n1",
 						returnStdout: true).trim()
 */
-				def pkg_dir = sh (script: "ls -t bin/${target}/ | grep ${filename} ",
+				def pkg_dir = sh (script: "ls -t bin/${target}/ | grep ${filename} | sed -e \'s/.y[23]\\?//\' | head -n1",
 						  returnStdout: true).trim()
+				
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}/${pkg_dir}"
 				sh "scp -r ./bin/${target}/packages/* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/${pkg_dir}/"
 
