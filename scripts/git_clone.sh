@@ -29,29 +29,35 @@ then
     # is this an inteno server ? in that case do not use the mirror
     use_mirror=0
 
-    if [[ $URL != *inteno.se* ]]; then
-		use_mirror=1
-		if [ "$REWRITE" = y ]; then
-		   # clone with ssh
-		   CLONE_URL="git@"${MIRROR}:${repo}
-		else
-		   # clone remote servers with http (the repos are read-only)
-		   CLONE_URL="http://"${MIRROR}/${repo}
-		fi
-	fi
+    if [[ $URL != *inteno.se* ]]
+    then
+	use_mirror=1
+	# clone remote servers with http (the repos are read-only)
+	CLONE_URL="http://"${MIRROR}/${repo}
+    fi
 
-    if [ $use_mirror = 1 ]; then
-		echo "trying to clone from mirror ${CLONE_URL}"
-		if git clone ${CLONE_URL} ${SUBDIR} --recursive; then
-			old="$PWD"
-			cd ${SUBDIR}
-			if git checkout ${VERSION}; then
-				exit 0
-			fi
-			# checkout failed mirror is not correct
-			cd $old
-			rm -rf cd ${SUBDIR}
-		fi
+    if [ "$REWRITE" = y ]
+    then
+	use_mirror=1
+	# clone with ssh 
+	CLONE_URL="git@"${MIRROR}:${repo}
+    fi
+
+    if [ $use_mirror = 1 ]
+    then
+	echo "trying to clone from mirror ${CLONE_URL}"
+	if git clone ${CLONE_URL} ${SUBDIR} --recursive
+	then
+	    old="$PWD"
+	    cd ${SUBDIR}
+	    if git checkout ${VERSION}
+	    then
+		exit 0
+	    fi
+	    # checkout failed mirror is not correct
+	    cd $old
+	    rm -rf cd ${SUBDIR}
+	fi
     fi
 fi
 
