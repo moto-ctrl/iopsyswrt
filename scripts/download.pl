@@ -26,6 +26,10 @@ my $scriptdir = dirname($0);
 my @mirrors;
 my $ok;
 
+if($file_hash eq "x" or $file_hash eq "X"){
+    $skip_hash = 1;
+}
+
 $url_filename or $url_filename = $filename;
 
 sub localmirrors {
