@@ -31,4 +31,4 @@ customerconfigs/
 target/linux/iopsys-brcm63xx-arm
 target/linux/iopsys-brcm63xx-mips
 target/linux/iopsys-ramips
-
+target/linux/iopsys-realtek
