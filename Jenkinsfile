@@ -27,7 +27,6 @@
 
 
          Boards:
-		cg301		boolean
 		eg300
 		dg301
 		dg301al
@@ -63,7 +62,7 @@
    special boards named stage_XXXX is used to trigger specail handlings.
    ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
 */
-def all_boards = [ "cg300", "cg301", "eg300", "dg301", "dg301al", "vg50",
+def all_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
 		   "dg200", "dg200al",
 		   "dg150",
 		   "dg150v2",
