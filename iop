@@ -53,6 +53,7 @@ function install_pkgs()
     local packages_misc="
 bison
 build-essential
+ccache
 execstack
 flex
 g++
@@ -110,6 +111,18 @@ zlib1g-dev
     sudo update-alternatives --install /usr/bin/node node /usr/bin/nodejs 10
 }
 
+function upgrade_nodejs()
+{
+	echo "Need to upgrade nodejs"
+	read -p "Do you approve installation of this package (y/n): " ans
+	if [ "$ans" == "y" ]; then
+		curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+		sudo apt-get install -y nodejs
+	else
+		echo "can't continue. aborting!"
+		exit 1
+	fi
+}
 
 check_bash()
 {
@@ -333,6 +346,7 @@ function setup_host {
 
     install_locales
     install_pkgs
+    upgrade_nodejs
     check_bash
     install_npm
     check_brcm_tools
