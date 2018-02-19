@@ -23,6 +23,8 @@
 
 		Parallel_build	bolean
 
+		Verbose_build	bolean
+
 		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
 
 
@@ -45,7 +47,7 @@
 		f104w
 		dg400prime
 		sdx810_rg
-		
+
 		ex400
 		sdx_500ap
 
@@ -94,6 +96,11 @@ if (params.Parallel_build == null){
 	Parallel_build = false;
 }
 echo "Parameter Parallel_build set to [${Parallel_build}]"
+
+if (params.Verbose_build == null){
+	Verbose_build = false;
+}
+echo "Parameter Verbose set to [${Verbose_build}]"
 
 if (params.execute_on_node == null){
 	execute_on_node = 'build_default';
@@ -261,7 +268,11 @@ def our_stages(boards){
 			}
 
 			try {
-				sh "make -j$node_cpus"
+				if ( Verbose_build ){
+					sh "make -j$node_cpus V=s"
+				}else{
+					sh "make -j$node_cpus"
+				}
 			} /* if build fail rebuild non parallel and with verbose output */
 			catch(error){
 				sh 'make -j1 V=s'
