@@ -301,17 +301,17 @@ def our_stages(boards){
 
 				/* firmware file */
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
-				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 
 				/* packages */
 				def pkg_dir = sh (script: "ls -t bin/${target}/ | grep ${filename} | sed -e 's/\\.y[23]\\?\$//' | head -n1",
 						  returnStdout: true).trim()
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}"
-				sh "scp -r ./bin/${target}/packages/* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}/"
+				sh "scp -r ./bin/targets/${target}/generic/packages/* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}/"
 
 			}else{ /* This are for testing only it's images built from OpenSDK */
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
-				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
+				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
 			/*
