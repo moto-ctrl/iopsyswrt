@@ -179,6 +179,8 @@ check_brcm_tools(){
 
     local install_mips=0
     local install_arm=0
+    local install_arm_uclib=0
+    local install_arm_glib=0
 
     if [ ! -d /opt/toolchains/crosstools-mips-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8 ]; then
 	install_mips=1
