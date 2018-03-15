@@ -158,6 +158,7 @@ def our_stages(boards){
 				if ( params.Clean_Method == "SemiClean" ){
 					echo "Doing a make clean before build start"
 					sh "make clean"
+					sh "rm -rf ./bin"
 				}
 
 				/* if we do not clean the working dir save the last used profile and arch */
