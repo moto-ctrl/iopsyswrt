@@ -1,0 +1,21 @@
+--- a/libfstools/mtd.c
++++ b/libfstools/mtd.c
+@@ -182,6 +182,10 @@ static int mtd_volume_find(struct volume
+ 
+ static int mtd_volume_identify(struct volume *v)
+ {
++#if 1
++	ULOG_WARN("using jffs2 overlay (fixed)\n");
++	return FS_JFFS2;
++#else
+ 	struct mtd_priv *p = (struct mtd_priv*) v->priv;
+ 	__u32 deadc0de;
+ 	__u16 jffs2;
+@@ -217,6 +221,7 @@ static int mtd_volume_identify(struct vo
+ 	}
+ 
+ 	return FS_NONE;
++#endif
+ }
+ 
+ static int mtd_volume_erase(struct volume *v, int offset, int len)
