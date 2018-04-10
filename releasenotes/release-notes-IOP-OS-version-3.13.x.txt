@@ -1,3 +1,11 @@
+Release notes for Iopsys Software version 3.13.6 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 13459:  Bugg> DG150 Red/Orange Status LED
+    DG150: Status LED is corrected.
+
+
 Release notes for Iopsys Software version 3.13.5 
 ================================================
 Inteno Broadband Technology AB
@@ -287,4 +295,4 @@ To enable 4366E improved sensitivity function
 
 
 
-Copyright (C) 2012-2017 Inteno Broadband Technology AB. All rights reserved.
+Copyright (C) 2012-2018 Inteno Broadband Technology AB. All rights reserved.
