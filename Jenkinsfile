@@ -23,7 +23,7 @@
 
 		Parallel_build	bolean
 
-		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
+		execute_on_node	string	def	"buildserver_default" // This is the jenkins node names to execute on.
 
 
          Boards:
@@ -46,6 +46,7 @@
 		f104w
 		f104
 		dg400prime
+		963138REF_P502
 
 		ex400
 
@@ -88,7 +89,6 @@ for (String param_check : params_check) {
 		echo "Parameter $param_check set to [${res}]"
 	}
 }
-
 /* set defaults to parameters if none given, to avoid having to use try /catch as parameter will aways exist later in code */
 if (params.Parallel_build == null){
 	Parallel_build = false;
@@ -287,8 +287,17 @@ def our_stages(boards){
 
 			/* Copy images to software repository */
 			if ( access_level == "private" ) {
+
+				/* firmware file */
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+
+				/* packages */
+				def pkg_dir = sh (script: "ls -t bin/${target}/ | grep ${filename} | sed -e 's/\\.y[23]\\?\$//' | head -n1",
+						  returnStdout: true).trim()
+				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}"
+				sh "scp -r ./bin/${target}/packages/* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}/"
+
 			}else{ /* This are for testing only it's images built from OpenSDK */
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
