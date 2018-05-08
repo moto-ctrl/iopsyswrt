@@ -193,28 +193,6 @@ def our_stages(boards){
 
 	for (String board : boards) {
 
-		/* first check for stage directives. */
-		/* BUG: this was not really a good idea. try to avoid using this feature */
-		if (board.startsWith("stage_")){
-			echo "stage directive detected [$board]"
-			switch (board)
-			{
-			case "stage_bcmkernel_clean": /* not really needed. profile is checked so this is done automatic */
-			echo  "bcmkernel clean"
-			sh "make package/feeds/feed_inteno_broadcom/bcmkernel/clean"
-			break
-
-			case "stage_clean":
-			echo  "clean"
-			sh "make clean"
-			break
-			}
-			continue
-		}
-
-
-		/* If this is a real board name do the compile */
-
 		stage (" ${board} genconfig") {
 			echo "genconfig ${board}"
 			sh "./iop genconfig -c ${board}"
