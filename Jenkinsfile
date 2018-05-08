@@ -11,6 +11,9 @@
 
 		build_type	string		NIGHTLY
 						LAUNDRY
+						ALPHA
+						BETA
+						RC
 						RELEASE
 
 
