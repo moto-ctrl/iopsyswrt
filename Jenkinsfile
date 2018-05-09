@@ -49,7 +49,7 @@
 		sdx810_rg
 
 		ex400
-		sdx_500ap
+		sdx810_ap
 
 */
 
@@ -72,7 +72,7 @@ def all_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
 
 		   "dg400","eg400","sdx810_rg","f104w","dg400prime",
 
-		   "ex400","sdx_500ap"]
+		   "ex400","sdx810_ap"]
 
 /* boards to build */
 def boards = get_enabled(all_boards)
