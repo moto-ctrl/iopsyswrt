@@ -175,9 +175,12 @@ def our_stages(boards){
 				last_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
 		} catch(error){}
 
+		sh "git clone ${gitrepo} ."
+		sh "git checkout ${gitbranch}"
+
 		// get source repo
-		git( url    : gitrepo,
-		     branch : gitbranch)
+		// git( url    : gitrepo,
+		//      branch : gitbranch)
 
 	}
 
