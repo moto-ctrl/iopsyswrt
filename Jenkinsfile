@@ -277,9 +277,13 @@ def our_stages(boards){
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 
-			def user = SOFTWARE_UPLOAD_PATH.split("@")[0]
-			def host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
-			def path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
+			def sw_host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def sw_path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+
+			def pkg_user = PACKAGE_UPLOAD_PATH.split("@")[0]
+			def pkg_host = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def pkg_path = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[1]
 
 			/* If a private build copy images to software repository */
 			if ( access_level == "private" ) {
@@ -312,7 +316,7 @@ def our_stages(boards){
 				}
 
 			}else{ /* This are for testing only it's images built from OpenSDK */
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
