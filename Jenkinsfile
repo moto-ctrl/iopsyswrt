@@ -132,11 +132,11 @@ node(execute_on_node){
 	} catch(error){
 		echo "Got error"
 
-		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
-		      body: "Build URL: ${env.BUILD_URL}.\n\n",
-		      to :"dev_se@inteno.se"
-		      //to :"kenneth.johansson@inteno.se"
-			)
+		/* mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed", */
+		/*       body: "Build URL: ${env.BUILD_URL}.\n\n", */
+		/*       to :"dev_se@inteno.se" */
+		/*       //to :"kenneth.johansson@inteno.se" */
+		/* 	) */
 		throw error
 	}finally {
 	}
@@ -175,12 +175,12 @@ def our_stages(boards){
 				last_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
 		} catch(error){}
 
-		sh "git clone ${gitrepo} ."
-		sh "git checkout ${gitbranch}"
-
-		// get source repo
-		// git( url    : gitrepo,
-		//      branch : gitbranch)
+		try {
+			sh "git clone ${gitrepo} ."
+		} catch(error){
+			sh "git fetch --tags --prune"
+		}
+		sh "git checkout \$(git rev-parse ${gitbranch})"
 
 	}
 
