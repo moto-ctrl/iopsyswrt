@@ -1,0 +1,118 @@
+Release notes for Iopsys Software version 4.1.0 (MTK) 
+====================================================
+Inteno Broadband Technology AB
+
+#Refs 14269:  Bugg> Known Issues 4.1.0
+    Known Issues within release 4.1.0
+- UPnP port frowarding does not close ports (#13509)
+- EX400 as Master and Repeater multicast stream kills WiFi uplink (#14221)
+- EX400 does not work with Telias IPTV (#13529)
+- EX400 loose 5G uplink and report radar detection on channel 36 (#14931)
+- EX400 chooses wrong channel (#14906)
+- EX400 Wifi TX:Power settings doesn't work (#14903)
+- EX400 Realtime graphs does not work (#14714)
+
+#Refs 12299:  Bugg> Device with same address apears 2 x in list of devices
+    Same device appearing twice in topology map issue is fixed.
+
+#Refs 13330:  Bugg> EX400  switches to repeater behind public ip
+    Switching to repeater mode behind public IP issue is fixed.
+
+#Refs 13427:  Bugg> EX400 AP steering causes device to connect to mobile network
+    AP Steering causing client to connect to mobile network issue is fixed.
+
+#Refs 13495:  Bugg> EX400 s a repeater only the link credentials are copied (WPS paired towards TC)
+    WPS received credentials are passed to downlink WiFi interfaces as well.
+
+#Refs 13502:  Bugg> EX400 uses wrong Mac address after factory reset and device is an extender
+    EX400 using wrong mac address in extender mode after factory reset issue is fixed.
+
+#Refs 13527:  Bugg> EX400 shows red globe when being configured as repeater
+    EX400 Internet LED behavior is corrected.
+
+#Refs 13528:  Bugg> Ex400 takes too long to become repeater
+    EX400 switching to repeater mode and gaining WiFi uplink connection is enhanced.
+
+#Refs 13597:  Software Development> MTK: Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2
+    KRACK patches fully implemented.
+
+#Refs 13673:  Bugg> softreset when in repetear mode doesn't work 
+    WebGUI: Soft Reset functionality is hidden in repeater mode.
+
+#Refs 13690:  Software Development> ice-client 5.0.3-RC5:
+    ICE client version - 5.0.3-RC5
+
+#Refs 13785:  Bugg> CVE-2017-17867: Remote Code Execution vulnerability in Inteno's Iopsys (MTK)
+    CVE-2017-17867 fixed
+
+#Refs 13926:  Bugg> EX400: in repeater mode, clients cannot connect to main 5G downlink wireless SSID
+    EX400 not accepting WiFi clients to 5G radio when in repeater mode issue is fixed.
+
+#Refs 13939:  Bugg> EX400 cannot establish 5G link after zerotouch
+    EX400 not establishing WiFi uplink connection after zero-touch issue is fixed.
+
+#Refs 13962:  Support> LED behaviur documentation
+    EX400: LED behavior have been updated.
+ 
+#Refs 14026:  Bugg> EX400 software update notification inform new sw available always
+    False new software available notification issue is fixed.
+
+#Refs 14033:  Bugg> No OBSS_Coex enabled in EX400
+    EX400: OBSS Coexistence is enabled.
+
+#Refs 14039:  Bugg> EX400 LED deactivate is turned on after power OFF/ON
+    EX400: LED deactivation is persistent over reboot.
+
+#Refs 14155:  Bugg> EX400 repater FW upgrade with keep settings breaks config
+    EX400: losing config files over upgrade with keep settings issue is fixed.
+
+#Refs 14191:  Change request> EX400 WIFI Router and Extender netmode-discover 
+    Added support for detecting devices on the same network in extender/repeater mode.
+
+#Refs 14192:  Bugg> Update ice-client to fix DOS scripts
+    ice-client: DOS scripts is now converted to UNIX before scripts are executed on target.
+
+#Refs 14213:  Bugg> EX400 radios not completely turned off when disabled
+    EX400: not able to turn off WiFi radio issue is fixed.
+
+#Refs 14220:  Bugg> EX400 omcproxy not started by default in router mode
+    EX400: multicast proxy (omcproxy) not being started by default in router mode issue is fixed.
+
+#Refs 14274:  Bugg> EX400 & Portal Heatmap: UBUS missing RSSI and Noise for router.wireless scanresults
+    EX400: RSSI is reported correctly in WiFi scan results.
+
+#Refs 14336:  Bugg> EX400 return device on both SSID if more then 2 SSID are used.
+    EX400: reporting a STA twice in assoclist in multi BSS mode issue is fixed.
+
+#Refs 14348:  Bugg> AP steering fails
+    Various AP steering flaws are fixed and more logs are added.
+
+#Refs 14431:  Bugg> EX400 Diagnostic tools in web GUI  not working
+    WebGUI diagnostic utilities not working issue is fixed.
+
+#Refs 14450:  Bugg> MTK: bandsteering not working
+    EX400: Bandsteering is activated
+
+#Refs 14531:  Bugg> EX400 does not permit clients to connect when in Extender mode
+    EX400 not allowing clients to connect to WiFi downlink when in extender mode issue is fixed.
+
+#Refs 14623:  Bugg> Attaching USB stick not creating device
+    EX400: USB port is working.
+
+#Refs 14636:  Bugg> EX400 does not permit to choose channel 100
+    EX400: inability to manually setting WiFi radio to a DFS channel issue is fixed.
+
+#Refs 14734:  Feature request> EX400: log when connection to MASTER is lost and EX400 reboots
+    EX400: uplink connection status changes are logged when in extender/repeater mode.
+
+#Refs 14748:  Bugg> sysupgrade: add firstboot handling for upgrade. (empty files when sw upgrade)
+    After 3 disrupted 'first boot', router does a default reset next complete boot
+
+#Refs 14901:  Bugg> Credentials not stored on Repeater when changed on Master
+    EX400: Fix a issue in timing of wifi driver after zero touch.
+
+#Refs 14902:  Bugg> EX400 becomes unstable after changing WiFi parameters
+    EX400: Fix a issue in timing of wifi driver after zero touch.
+
+
+Copyright (C) 2012-2018 Inteno Broadband Technology AB. All rights reserved.
