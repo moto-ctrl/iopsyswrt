@@ -1,3 +1,4 @@
+#!groovy
 /*
 	Jenkins build script.
 
@@ -294,10 +295,10 @@ def our_stages(boards){
 
 				/* packages if type is alpha || beta || rc || release */
 				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
-					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
-
 					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
 							returnStdout: true).trim()
+
+					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
 
 					if ( iopsys_version == 4 ) {
 						def package_arch = sh (script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
