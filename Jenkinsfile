@@ -284,14 +284,31 @@ def our_stages(boards){
 			if ( access_level == "private" ) {
 
 				/* firmware file */
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
-				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
 
-				/* packages */
-				def pkg_dir = sh (script: "ls -t bin/${target}/ | grep ${filename} | sed -e 's/\\.y[23]\\?\$//' | head -n1",
-						  returnStdout: true).trim()
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}"
-				sh "scp -r ./bin/targets/${target}/generic/packages/* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}/"
+				if ( iopsys_version == 4 ) {
+					sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				} else if ( iopsys_version == 3 ) {
+					sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				}
+
+				/* packages if type is alpha || beta || rc || release */
+				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
+					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
+
+					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+							returnStdout: true).trim()
+
+					if ( iopsys_version == 4 ) {
+						def package_arch = sh (script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+								returnStdout: true).trim()
+
+						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/targets/{target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+					} else if ( iopsys_version == 3 ) {
+						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+					}
+				}
 
 			}else{ /* This are for testing only it's images built from OpenSDK */
 				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
