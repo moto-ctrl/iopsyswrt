@@ -276,25 +276,36 @@ def our_stages(boards){
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 
-			def user = SOFTWARE_UPLOAD_PATH.split("@")[0]
-			def host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
-			def path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
+			def sw_host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def sw_path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+
+			def pkg_user = PACKAGE_UPLOAD_PATH.split("@")[0]
+			def pkg_host = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def pkg_path = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[1]
 
 			/* If a private build copy images to software repository */
 			if ( access_level == "private" ) {
 
 				/* firmware file */
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 
-				/* packages */
-				def pkg_dir = sh (script: "ls -t bin/${target}/ | grep ${filename} | sed -e 's/\\.y[23]\\?\$//' | head -n1",
-						  returnStdout: true).trim()
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}"
-				sh "scp -r ./bin/targets/${target}/generic/packages/* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}/"
+				/* packages if type is alpha || beta || rc || release */
+				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
+					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+							returnStdout: true).trim()
+
+					def package_arch = sh (script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+							returnStdout: true).trim()
+
+					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
+					sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+					sh "scp \$(find bin/targets/{target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+				}
 
 			}else{ /* This are for testing only it's images built from OpenSDK */
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
