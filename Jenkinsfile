@@ -181,7 +181,7 @@ def our_stages(boards){
 			echo "Trying to clone ${gitrepo}"
 			sh "git clone ${gitrepo} ."
 		} catch(error){
-			def cur_repo = sh (script: "git remote -v | awk '/fetch/{print$2}'", returnStdout: true).trim()
+			def cur_repo = sh (script: "git remote -v | awk '/fetch/{print\$2}'", returnStdout: true).trim()
 			echo "Working directory was already a git repo (${cur_repo}). Presuming that it is correct"
 			sh "git fetch --tags --prune"
 		}
