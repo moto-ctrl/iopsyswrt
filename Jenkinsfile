@@ -304,13 +304,13 @@ def our_stages(boards){
 
 					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
 
-					if ( iopsys_version == 4 ) {
+					if ( iopsys_version == "4" ) {
 						def package_arch = sh (script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
 								returnStdout: true).trim()
 
 						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 						sh "scp \$(find bin/targets/{target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
-					} else if ( iopsys_version == 3 ) {
+					} else if ( iopsys_version == "3" ) {
 						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 					}
 				}
