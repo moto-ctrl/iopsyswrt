@@ -1,3 +1,4 @@
+#!groovy
 /*
 	Jenkins build script.
 
@@ -132,11 +133,11 @@ node(execute_on_node){
 	} catch(error){
 		echo "Got error"
 
-		/* mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed", */
-		/*       body: "Build URL: ${env.BUILD_URL}.\n\n", */
-		/*       to :"dev_se@inteno.se" */
-		/*       //to :"kenneth.johansson@inteno.se" */
-		/* 	) */
+		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
+		      body: "Build URL: ${env.BUILD_URL}.\n\n",
+		      to :"dev_se@inteno.se"
+		      //to :"kenneth.johansson@inteno.se"
+			)
 		throw error
 	}finally {
 	}
@@ -176,10 +177,15 @@ def our_stages(boards){
 		} catch(error){}
 
 		try {
+			/* This will fail if the working directory is already a git repo */
+			echo "Trying to clone ${gitrepo}"
 			sh "git clone ${gitrepo} ."
 		} catch(error){
+			def cur_repo = sh (script: "git remote -v | awk '/fetch/{print\$2}'", returnStdout: true).trim()
+			echo "Working directory was already a git repo (${cur_repo}). Presuming that it is correct"
 			sh "git fetch --tags --prune"
 		}
+		echo "checking out git branch or tag (${gitbranch}) in detached HEAD state"
 		sh "git checkout \$(git rev-parse ${gitbranch})"
 
 	}
@@ -276,45 +282,81 @@ def our_stages(boards){
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 
-			def user = SOFTWARE_UPLOAD_PATH.split("@")[0]
-			def host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
-			def path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
+			def sw_host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def sw_path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+
+			def pkg_user = PACKAGE_UPLOAD_PATH.split("@")[0]
+			def pkg_host = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def pkg_path = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[1]
 
 			/* If a private build copy images to software repository */
 			if ( access_level == "private" ) {
 
+				echo "Create the folder for the new image(s)"
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
+
+				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 				/* firmware file */
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/${dirname}"
-				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				echo "Uploading the image(s) to ${img_upload_path}"
+				if ( iopsys_version == "4" ) {
+					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+				} else if ( iopsys_version == "3" ) {
+					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
+				}
 
-				/* packages */
-				def pkg_dir = sh (script: "ls -t bin/${target}/ | grep ${filename} | sed -e 's/\\.y[23]\\?\$//' | head -n1",
-						  returnStdout: true).trim()
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}"
-				sh "scp -r ./bin/targets/${target}/generic/packages/* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/packages/${dirname}/${pkg_dir}/"
+				/* packages if type is alpha || beta || rc || release */
+				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
 
-			}else{ /* This are for testing only it's images built from OpenSDK */
-				sh "ssh ${user}@${host} mkdir -p ${path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
+					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+							returnStdout: true).trim()
+
+					echo "Create folder to upload packages to"
+					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
+
+					echo "Upload packages"
+
+					if ( iopsys_version == "4" ) {
+						def package_arch = sh (
+							script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+							returnStdout: true
+						).trim()
+
+						/* upload generic packages */
+						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+
+						/* upload target-specific packages */
+						sh "scp \$(find bin/targets/{target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+
+					} else if ( iopsys_version == "3" ) {
+						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+					}
+				}
+
+			} else {
+				/* This are for testing only it's images built from OpenSDK */
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
-			/*
-			   Generate tarballs. this should only be done on private NIGTHLY builds and only
-			   after building board cg300,dg150,dg150v2,EG400,EX400
-			*/
+			/* Generate tarballs. this should only be done on private NIGTHLY builds */
 			if ( build_type == "NIGHTLY"){
 				if ( access_level == "private" ) {
 					echo "Generating tarballs to public mirror"
 					switch( board.toString() ) {
-						/* mediatek */
-						case ['ex400']:
+						/* mediatek board */
+						case ['ex400', 'sdx_500ap']:
 							sh "./iop generate_tarballs -t mediatek"
 							sh "make clean"
 							break
-						/* assume this is a broadcom board*/
-						default:
+						/* broadcom board */
+						case ['eg300', 'dg301', 'dg301al', 'vg50', 'dg200', 'dg200al', 'dg150', 'dg150v2', 'dg150alv2', 'dg400', 'eg400', 'f104w', 'dg400prime', 'sdx810_rg']:
 							sh "./iop generate_tarballs -t broadcom"
 							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+							break
+						/* unknown board */
+						default:
 							break
 					}
 				}
