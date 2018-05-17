@@ -177,10 +177,15 @@ def our_stages(boards){
 		} catch(error){}
 
 		try {
+			/* This will fail if the working directory is already a git repo */
+			echo "Trying to clone ${gitrepo}"
 			sh "git clone ${gitrepo} ."
 		} catch(error){
+			def cur_repo = sh (script: "git remote -v | awk '/fetch/{print$2}'", returnStdout: true).trim()
+			echo "Working directory was already a git repo (${cur_repo}). Presuming that it is correct"
 			sh "git fetch --tags --prune"
 		}
+		echo "checking out git branch or tag (${gitbranch}) in detached HEAD state"
 		sh "git checkout \$(git rev-parse ${gitbranch})"
 
 	}
@@ -288,42 +293,54 @@ def our_stages(boards){
 			/* If a private build copy images to software repository */
 			if ( access_level == "private" ) {
 
-				/* firmware file */
+				echo "Create the folder for the new image(s)"
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
 
-				if ( iopsys_version == 4 ) {
-					sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
-				} else if ( iopsys_version == 3 ) {
-					sh "scp ./bin/${target}/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				/* firmware file */
+				echo "Uploading the image(s) to ${img_upload_path}"
+				if ( iopsys_version == "4" ) {
+					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+				} else if ( iopsys_version == "3" ) {
+					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
 
 				/* packages if type is alpha || beta || rc || release */
 				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
+
+					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
 					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
 							returnStdout: true).trim()
 
+					echo "Create folder to upload packages to"
 					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
 
-					if ( iopsys_version == "4" ) {
-						def package_arch = sh (script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
-								returnStdout: true).trim()
+					echo "Upload packages"
 
+					if ( iopsys_version == "4" ) {
+						def package_arch = sh (
+							script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+							returnStdout: true
+						).trim()
+
+						/* upload generic packages */
 						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+
+						/* upload target-specific packages */
 						sh "scp \$(find bin/targets/{target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+
 					} else if ( iopsys_version == "3" ) {
 						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 					}
 				}
 
-			}else{ /* This are for testing only it's images built from OpenSDK */
+			} else {
+				/* This are for testing only it's images built from OpenSDK */
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
 				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
-			/*
-			   Generate tarballs. this should only be done on private NIGTHLY builds and only
-			   after building board cg300,dg150,dg150v2,EG400,EX400
-			*/
+			/* Generate tarballs. this should only be done on private NIGTHLY builds */
 			if ( build_type == "NIGHTLY"){
 				if ( access_level == "private" ) {
 					echo "Generating tarballs to public mirror"
