@@ -345,15 +345,18 @@ def our_stages(boards){
 				if ( access_level == "private" ) {
 					echo "Generating tarballs to public mirror"
 					switch( board.toString() ) {
-						/* mediatek */
-						case ['ex400']:
+						/* mediatek board */
+						case ['ex400', 'sdx_500ap']:
 							sh "./iop generate_tarballs -t mediatek"
 							sh "make clean"
 							break
-						/* assume this is a broadcom board*/
-						default:
+						/* broadcom board */
+						case ['eg300', 'dg301', 'dg301al', 'vg50', 'dg200', 'dg200al', 'dg150', 'dg150v2', 'dg150alv2', 'dg400', 'eg400', 'f104w', 'dg400prime', 'sdx810_rg']:
 							sh "./iop generate_tarballs -t broadcom"
 							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+							break
+						/* unknown board */
+						default:
 							break
 					}
 				}
