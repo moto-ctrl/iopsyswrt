@@ -95,16 +95,33 @@ for (String param_check : params_check) {
 	}
 }
 
-/* set defaults to parameters if none given, to avoid having to use try /catch as parameter will aways exist later in code */
+/* Make sure that bolean parameters are actually bolean and not strings */
+/* variables to check: Parallel_build , Verbose_build */
+
 if (params.Parallel_build == null){
 	Parallel_build = false;
+}else {
+	if (params.Parallel_build){
+		Parallel_build = true;
+	}
+	else {
+		Parallel_build = false;
+	}
 }
 echo "Parameter Parallel_build set to [${Parallel_build}]"
 
 if (params.Verbose_build == null){
 	Verbose_build = false;
+}else{
+	if (params.Verbose_build){
+		Verbose_build = true;
+	}
+	else {
+		Verbose_build = false;
+	}
 }
 echo "Parameter Verbose set to [${Verbose_build}]"
+
 
 if (params.execute_on_node == null){
 	execute_on_node = 'build_default';
