@@ -287,8 +287,7 @@ def our_stages(boards){
 		}
 
 		stage ("${board} Result") {
-	  		def target = sh (script: "grep CONFIG_TARGET_iopsys .config | grep =y | grep -v ${board} | \
-				sed \'s/CONFIG_TARGET_//\' | sed \'s/=y//\' | tr _ -", returnStdout: true ).trim()
+			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
 
 			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
