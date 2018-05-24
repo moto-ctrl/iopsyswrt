@@ -14,7 +14,7 @@ else
 	exit 1
 fi
 
-repo=$(basename ${URL})
+repo=${URL##*[/:]}
 server=$(dirname ${URL})
 
 
