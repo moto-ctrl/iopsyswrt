@@ -74,7 +74,7 @@ def all_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
 		   "dg150v2",
 		   "dg150alv2",
 
-		   "dg400","eg400","sdx810_rg","f104w","dg400prime",
+		   "dg400","eg400","sdx810_rg","dg400prime","f104w",
 
 		   "ex400","sdx_500ap"]
 
