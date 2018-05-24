@@ -1,0 +1,158 @@
+Release notes for Iopsys Software version 3.15.1 (MIPS Only) 
+============================================================
+Inteno Broadband Technology AB
+
+#Refs 14153:  Bugg> DSCP in tr069 datamodell
+    According TR098 standard, DSCP parameter have been implemented for InternetGatewayDevice.UploadDiagnostics.
+
+#Refs 14159:  Feature request> TR-069: Vendor logfile in datamodel
+    TR-069 Vendor logfile is added to the datamodel.
+
+#Refs 14487:  Bugg> If DHCP LAN lease is in seconds, it will not be shown properly in the webgui
+    GUI: Show DHCP lease time even if it is not one of the values in the drop-down in JUCI.
+
+#Refs 14627:  Bugg> GUI: DHCP pool size, pool start and lease time.
+    GUI: added help text containing IP version under common DHCP options.
+
+#Refs 14775:  Bugg> CVE-2018-10123: unpublished: IOPSYS specific: get root access through p910nd
+    -Removed p910nd Printer service from Inteno default software.
+    -CVE-2018-10123: Vulnerability in p910nd Printer package. Printer package is partially patched.
+
+#Refs 14870:  Software Development> QoS widget change placement in overview
+    Move JUCI QoS overview widgets load order from 00 to 91.
+
+#Refs 14962:  Bugg> SECURITY: arbitrary code execution via voice user/authuser configuration parameter using web gui (voicesec is required)
+    Fix security issue that allowed user to execute code as root through voice-client voicesec.
+
+#Refs 14963:  Bugg> SECURITY: arbitrary code execution via minidlna db_dir configuration parameter using web gui
+    Fix security hole that allowed users to execute any code by setting minidlna db_dir option.
+
+#Refs 15032:  Feature request> Update IOPSYS package iperf3
+    Iperf3 package updated to version to 3.3-1.
+
+Release notes for Iopsys Software version 3.15.0 (MIPS ONLY) 
+============================================================
+Inteno Broadband Technology AB
+
+#Refs 5803:  Software Development> OpenVPN Simplified configuration, Client Side Only (customer builds only, not part of inteno standard)
+    Simple OpenVPN configuration page is available for WebGUI. 
+
+#Refs 11928:  Feature request> DHCPv6 static lease automatically fill DUID
+    When creating a static lease from overview LAN widget if the client has IPv6 it will now automatically populate the newly created lease with DUID and Host ID.
+
+#Refs 11939:  Bugg> BRCM: acsd sometimes gets stuck and consumes high CPU  (2 BCM: rb120273.patch and rb130965.)
+    BCM rb120273.patch and rb130965 for ACSD applied
+
+#Refs 12939:  Feature request> GUI: WIFI TX power control 
+    TX Power percentage can be changed via WebGUI.
+
+#Refs 13392:  Software Development> Easy QoS GUI setup
+    Add Qos rate-limit widget to JUCI. Not visible by default.
+
+#Refs 14049:  Change request> SECURITY for BRCM MIPS: Restrict device to use WIFI Repeater Mode
+    WiFi Repeater mode support is removed by default from Broadcom platforms.
+
+#Refs 14052:  Bugg> Update of hostfile for browser redirect to WEBGUI
+    
+
+#Refs 14057:  Feature request> Dropdown meny of 5Ghz channels
+    DFS Channels are removed from Channel list for manual selection when DFS Channels option is disabled.
+
+#Refs 14102:  Bugg> FAP BPM: bufCache box unresponsive  (unmanaged WAN bridge and mapping 5GHz )
+    Now igmp_allow_brdevice has to be set to 1 in /etc/config/mcpd to allow usage of a bridge as WAN port (br-wan) for the igmp proxy feature. This only work on ARM based devices. setting this on MIPS based devices results in no networking working when multicast traffic enters the bridge(br-wan) if the bridge also contain a wifi device.
+
+
+#Refs 14175:  Bugg> ice-client issue with DOS/Windows formatted scripts
+    ice-client fixes DOS type support for scripts by converting to Unix style.
+
+#Refs 14185:  Bugg> TR069 reboot not working
+    Reboot via TR-069 not working when CommandKey is empty issue is fixed.
+
+#Refs 14190:  Bugg> BSD goes to HANGUP
+    Broadcom's BSD is not monitor by imonitor.
+
+#Refs 14194:  Bugg> Overview  Client Status MAC mixed with RSSI etc
+    Overview client shows MAC address mixed with RSSI issue is fixed.
+
+#Refs 14273:  Change request> Soft sysupgrade 
+    Add soft as an option to sysupgrade from the command line and JUCI.
+
+#Refs 14320:  Bugg> BRCM : Channel Selection in static mode not follow available chanspecs to BRCM
+    Wireless Channel list is populated based on frequency and bandwidth.
+
+#Refs 14407:  Change request> TSSI calibration values for 4366E 5G WIFI (HV=1.2)
+    Wifi 5G i/f TSSI calibration values updated for 4366E
+
+#Refs 14416:  Bugg> Outgoing ARPs with vlan501 bridge
+    questd stops sending ARP packets via northbound interfaces.
+
+#Refs 14422:  Bugg> iMonitor Restarting questd.
+    To prevent duplicate questd we do not start if questd did not exit properly.
+
+#Refs 14456:  Software Development> mpstats in CLI
+    mpstat is installed by default.
+
+#Refs 14457:  Change request> imonitor:remove monitoring of acsd
+    Broadcom's ACSD is not monitored by imonitor.
+
+#Refs 14461:  Bugg> Defaultreset -s does not save user saved user password if password is set by software
+    Soft default reset prevents override of user password via password config file.
+
+#Refs 14474:  Software Development> BRCM: make wireless logging configurable, Default OFF
+    Wireless logging from driver is configurable via wireless config. 
+
+#Refs 14479:  Change request> ice-client 5.0.3-RC5
+    ice-client 5.0.2-RC15 with the fixes below:
+Package install issue by requesting system calls to be performed in separate process
+WAN link speed was provided incorrectly
+Fix wrapping counters for interface counters which showed as speed spikes in the helpdesk topology map
+
+ice-client 5.0.3-RC1:
+Changes:
+-Fix logging duplication on overload
+-Add 'from cloud'configurable max lograte
+-Add 'from cloud'configurable max rate for monitoring system parameters
+-Support for SSDP names to provide alternative name when CIFS and DHCP names provide an IP-address
+-Remove logging and move some other logs from NOTICE to DEBUG
+-ice-client sometimes no longer connected when the server restarted
+-logread from cloud is no longer accessible for users
+-memory leak fix
+
+ice-client 5.0.3-RC5: (compared to 5.0.3-RC1)
+Changes:
+- fix stopping ice-client failed to end all processes from init.d script
+- fix filetransfer taking too much CPU + logging high CPU during the process
+- compilation fixes for iop-4
+- check port ranges comming from ice-client config file
+
+#Refs 14568:  Bugg> Juci Wiki points to old release 3.13
+    Update JUCI to point to wiki version 3.15.
+
+#Refs 14590:  Bugg> CG300 Zero Touch not working on CG300
+    Fix Zero-touch bug on CG300 as Extender.
+
+#Refs 14707:  Bugg> Non-present client shown as connected
+    Known issue: Wifi driver sometimes does not remove a station from assoclist right away.
+
+#Refs 14710:  Support> BRCM pathes for 3.15.0
+    - BCM rb130965.patch
+- BCM rb120273.patch
+- BCM dhd: do not add sta with same mac0
+- BCM CVE-2013-1059 libceph: Fix NULL pointer dereference in auth client code
+- BCM CVE-2014-3673 net: sctp: fix skb_over_panic when receiving malformed ASCONF chunks
+- BCM CVE patch ref#25245
+
+
+#Refs 14711:  Support> 3.1.15.0 WIFI Driver- 7.14.164.307.cpe4.16L05.1-kdb
+    BRCM Wifi driver 7.14.164.307.cpe4.16L05.1-kdb applied
+wlctl ver 1.363 RC7.0
+wl0: Jan 25 2017 19:59:56 version 10.10.122.309 (r673690) FWID 01-1b6e3050
+
+#Refs 14766:  Bugg> WAN6 interface crash owsd
+    Add fix that prevents owsd from exiting when receiving invalid ipv6 address.
+
+#Refs 14767:  Bugg> Netifd stuck waiting for nvram get
+    Internal issue:Remove code that made Netifd get stuck if nvram did not respond.
+
+
+Copyright (C) 2012-2018 Inteno Broadband Technology AB. All rights reserved.
