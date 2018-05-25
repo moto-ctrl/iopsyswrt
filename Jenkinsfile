@@ -151,12 +151,13 @@ node(execute_on_node){
 	} catch(error){
 		echo "Got error"
 
-		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
+/*		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
 		      body: "Build URL: ${env.BUILD_URL}.\n\n",
 		      to :"dev_se@inteno.se"
 		      //to :"kenneth.johansson@inteno.se"
 			)
-		throw error
+*/
+                throw error
 	}finally {
 	}
 }
