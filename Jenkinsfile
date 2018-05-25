@@ -316,12 +316,12 @@ def our_stages(boards){
 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
-				if ( iopsys_version == "4" ) {
+/*				if ( iopsys_version == "4" ) {
 					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
 				} else if ( iopsys_version == "3" ) {
 					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
-
+*/
 				/* packages if type is alpha || beta || rc || release */
 				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
 
@@ -330,7 +330,7 @@ def our_stages(boards){
 							returnStdout: true).trim()
 
 					echo "Create folder to upload packages to"
-					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
+/*					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
 
 					echo "Upload packages"
 
@@ -349,7 +349,7 @@ def our_stages(boards){
 					} else if ( iopsys_version == "3" ) {
 						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 					}
-				}
+*/				}
 
 			} else {
 				/* This are for testing only it's images built from OpenSDK */
@@ -394,6 +394,7 @@ def our_stages(boards){
 	}
 }
 
+echo "here we shall trigger test dependeing on build_type"
 
 /* Takes a list of boolean parameters and return the ones that is true in a new list */
 /* speacial name stage_* is not checked and just copied over */
