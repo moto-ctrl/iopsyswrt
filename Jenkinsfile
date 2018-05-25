@@ -38,6 +38,7 @@
 		dg301al
 		vg50
 
+		eg200
 		dg200
 		dg200al
 
@@ -69,7 +70,7 @@
    ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
 */
 def all_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
-		   "dg200", "dg200al",
+		   "eg200", "dg200", "dg200al",
 		   "dg150",
 		   "dg150v2",
 		   "dg150alv2",
@@ -367,7 +368,7 @@ def our_stages(boards){
 							sh "make clean"
 							break
 						/* broadcom board */
-						case ['eg300', 'dg301', 'dg301al', 'vg50', 'dg200', 'dg200al', 'dg150', 'dg150v2', 'dg150alv2', 'dg400', 'eg400', 'f104w', 'dg400prime', 'sdx810_rg']:
+						case ['eg300', 'dg301', 'dg301al', 'vg50', 'eg200', 'dg200', 'dg200al', 'dg150', 'dg150v2', 'dg150alv2', 'dg400', 'eg400', 'f104w', 'dg400prime', 'sdx810_rg']:
 							sh "./iop generate_tarballs -t broadcom"
 							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
 							break
