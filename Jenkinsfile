@@ -396,7 +396,20 @@ def our_stages(boards){
 	}
 }
 
-echo "here we shall trigger test dependeing on build_type"
+        echo "here we shall trigger test depending on build_type"
+	stage ('Test') {
+		echo "starting test"
+                if ( build_type == "ALPHA")
+                        echo "build_type=$build_type : start testjob here"
+                if ( build_type == "BETA")
+                        echo "build_type=$build_type : start testjob here"
+                if ( build_type == "RC")
+                        echo "build_type=$build_type : start testjob here"
+                if ( build_type == "RELEASE")
+                        echo "build_type=$build_type : start testjob here"
+                if ( build_type == "NIGHTLY")
+                        echo "build_type=$build_type : start testjob here"
+	}
 
 /* Takes a list of boolean parameters and return the ones that is true in a new list */
 /* speacial name stage_* is not checked and just copied over */
