@@ -331,7 +331,7 @@ def our_stages(boards){
 							returnStdout: true).trim()
 
 					echo "Create folder to upload packages to"
-/*					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
+					echo sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
 
 					echo "Upload packages"
 
@@ -340,22 +340,23 @@ def our_stages(boards){
 							script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
 							returnStdout: true
 						).trim()
-
+                                                
 						/* upload generic packages */
-						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						echo sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 
 						/* upload target-specific packages */
-						sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						echo sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 
 					} else if ( iopsys_version == "3" ) {
-						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						echo sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 					}
-*/				}
+				}
 
 			} else {
 				/* This are for testing only it's images built from OpenSDK */
-				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
-				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
+				
+                                echo sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+				echo sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
 			/* Generate tarballs. this should only be done on private NIGTHLY builds */
