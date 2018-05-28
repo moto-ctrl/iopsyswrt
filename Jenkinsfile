@@ -407,7 +407,8 @@ def our_stages(boards){
                         echo "build_type=$build_type : start testjob here"
                 if ( build_type == "BETA")
                         echo "build_type=$build_type : start testjob here"
-                        build job: 'test_01_updateALLsimple_IOP4_brcm_stage'
+                        //build job: 'test_01_updateALLsimple_IOP4_brcm_stage', parameters: ['wait' , value: false]
+                        build job: 'test_03_InternetConnections_IOP4_brcm_stage', wait : false
                 if ( build_type == "RC")
                         echo "build_type=$build_type : start testjob here"
                 if ( build_type == "RELEASE")
