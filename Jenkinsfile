@@ -99,6 +99,11 @@ for (String param_check : params_check) {
 /* Make sure that bolean parameters are actually bolean and not strings */
 /* variables to check: Parallel_build , Verbose_build */
 
+if (params.customer == null)
+	customer = "";
+
+echo "Parameter customer set to [${customer}]"
+
 if (params.Parallel_build == null){
 	Parallel_build = false;
 }else {
@@ -221,8 +226,8 @@ def our_stages(boards){
 	for (String board : boards) {
 
 		stage (" ${board} genconfig") {
-			echo "genconfig ${board}"
-			sh "./iop genconfig -c ${board}"
+			echo "genconfig ${board} ${customer}"
+			sh "./iop genconfig -c ${board} ${customer}"
 		}
 
 		/*
@@ -311,9 +316,17 @@ def our_stages(boards){
 			if ( access_level == "private" ) {
 
 				echo "Create the folder for the new image(s)"
-				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
+
+				def mkdir_path = "${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
+				if ( customer != "" )
+					mkdir_path = "${sw_path}/CUSTOMER/${customer}"
+
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				if ( customer != "" ) {
+					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${customer}/"
+				}
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
@@ -323,7 +336,7 @@ def our_stages(boards){
 				}
 
 				/* packages if type is alpha || beta || rc || release */
-				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
+				if ( customer == "" && (build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) ) {
 
 					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
 					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
