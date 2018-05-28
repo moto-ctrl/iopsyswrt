@@ -407,7 +407,8 @@ def our_stages(boards){
                         echo "build_type=$build_type : start testjob here"
                 if ( build_type == "BETA")
                         echo "build_type=$build_type : start testjob here"
-                        build job: 'test_01_updateALLsimple_IOP4_brcm_stage'
+                       // build job: 'test_01_updateALLsimple_IOP4_brcm_stage'
+                        build job: 'http://jk.inteno.se:8080/view/Test-staging/job/test_01_updateALLsimple_IOP4_brcm_stage/'
                 if ( build_type == "RC")
                         echo "build_type=$build_type : start testjob here"
                 if ( build_type == "RELEASE")
