@@ -16,6 +16,7 @@
 						BETA
 						RC
 						RELEASE
+						CUSTOMER
 
 
 		Clean_Method:	choice.		deleteDir	// "rm -rf ." before git clone
