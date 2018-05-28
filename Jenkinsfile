@@ -210,16 +210,20 @@ def our_stages(boards){
 	}
 
 	stage ('Bootstrap') {
-		echo "bootstrap"
+/*		echo "bootstrap"
 		sh './iop bootstrap'
-	}
+*/
+            
+        }
 
 	stage ('Feeds') {
-		echo "feeds"
+/*		echo "feeds"
 		sh './iop feeds_update'
-	}
+*/
+            
+        }
 
-	for (String board : boards) {
+/*	for (String board : boards) {
 
 		stage (" ${board} genconfig") {
 			echo "genconfig ${board}"
@@ -395,6 +399,7 @@ def our_stages(boards){
 		}
 	}
 }
+*/
 
         echo "here we shall trigger test depending on build_type"
 	stage ('Test') {
@@ -403,6 +408,7 @@ def our_stages(boards){
                         echo "build_type=$build_type : start testjob here"
                 if ( build_type == "BETA")
                         echo "build_type=$build_type : start testjob here"
+                        
                 if ( build_type == "RC")
                         echo "build_type=$build_type : start testjob here"
                 if ( build_type == "RELEASE")
