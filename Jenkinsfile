@@ -312,17 +312,17 @@ def our_stages(boards){
 			if ( access_level == "private" ) {
 
 				echo "Create the folder for the new image(s)"
-				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
+				echo sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
 
 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
-/*				if ( iopsys_version == "4" ) {
-					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+				if ( iopsys_version == "4" ) {
+					echo sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
 				} else if ( iopsys_version == "3" ) {
-					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
+					echo sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
-*/
+
 				/* packages if type is alpha || beta || rc || release */
 				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
 
