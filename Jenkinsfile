@@ -91,21 +91,39 @@ def boards = get_enabled(all_boards)
 
 echo "enabled boards is $boards"
 
+/********************************************************************************/
+/*                                 sanity check input parameters		*/
+/********************************************************************************/
+
 /* Sanity check on mandatory parameters, to fail fast */
 def params_check = [ "gitrepo", "gitbranch", "build_type" ]
 for (String param_check : params_check) {
 
-	if (params."$param_check" == null){
+	if (params["$param_check"] == null || params["$param_check"] == ""){
 		error "Pararameter \"$param_check\" needs to be set";
 	}else{
-		def res=params."$param_check"
+		def res=params["$param_check"];
 		echo "Parameter $param_check set to [${res}]"
 	}
 }
 
-/* Make sure that bolean parameters are actually bolean and not strings */
-/* variables to check: Parallel_build , Verbose_build */
+/* make sure that no release/alpha/beta/rc/ is built with a tag containing the wrong name */
 
+switch (build_type) {
+	case ["ALPHA", "BETA", "RC"]:
+		if ( !(gitbranch.contains(build_type)) )
+			error "Invalid git branch [$gitbranch]. Only tags containing $build_type is allowed"
+		break;
+	case "RELEASE":
+		if ( !( gitbranch ==~ /^\d+\.\d+\.\d+$/ ) )
+			error "Invalid git branch [$gitbranch]. RELEASE must be built from tag on the form Major.Minor.Maintenance release"
+		break;
+	default:
+		echo "No validation done for build_type $build_type"
+		break;
+}
+
+/* set default value for email and customer if not set */
 if (params.email == null)
 	email = "dev_se@inteno.se";
 
@@ -115,6 +133,9 @@ if (params.customer == null)
 	customer = "";
 
 echo "Parameter customer set to [${customer}]"
+
+/* Make sure that bolean parameters are actually bolean and not strings */
+/* variables to check: Parallel_build , Verbose_build */
 
 if (params.Parallel_build == null){
 	Parallel_build = false;
@@ -145,7 +166,6 @@ if (params.execute_on_node == null){
 	execute_on_node = 'build_default';
 }
 echo "Parameter execute_on_node set to [${execute_on_node}]"
-
 
 //node('buildserver_17'){
 node(execute_on_node){
