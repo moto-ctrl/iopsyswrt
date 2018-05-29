@@ -402,29 +402,24 @@ def our_stages(boards){
 			done'
 		   	}
 
-                        echo "3. access_level_$access_level"
 			echo "Done"
 		}
-                        echo "4. access_level_$access_level"
 	}
-                        echo "5. access_level_$access_level"
 }
 
 def test_stages() {
 	stage ('Test') {
-                echo "6. access_level_$access_level"
                 echo "starting test"
-   //            if ( access_level == "private" ) {
+                if ( access_level == "private" ) {
                     
                    // FIXME create testjobs with naming convention below
                    //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
                    // 
-                   echo "start test of $build_type, IOP$iopsys_version $access_level"
+                   echo "start test of $build_type, IOP$iopsys_version access_level_$access_level"
                    if ( build_type == "ALPHA") {
                             build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                     }
                     if ( build_type == "BETA") {
-                            echo "hepp"
                             build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                     }
                     if ( build_type == "RC") {
@@ -436,15 +431,16 @@ def test_stages() {
                     if ( build_type == "NIGHTLY") {
                             build job: 'test_01_updateALLsimple_IOP4_nightly_brcm', wait : false
                     }
-               //} //access_level == private
+               } //access_level == private
                
-//               if ( access_level == "public" ) {
+             if ( access_level == "public" ) {
                    // FIXME create testjobs for openSDK
                    //build job: ' test_01_OpenSDK_IOP"$iopsys_version"_"$build_type", wait : false
                    echo "start test OpenSDK"
- //           } //access_level == public
+                } //access_level == public
 
 	} //stage
+	echo "Done testing"
 } //test_stages()
 
 /* Takes a list of boolean parameters and return the ones that is true in a new list */
