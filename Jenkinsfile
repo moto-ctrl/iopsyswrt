@@ -429,7 +429,7 @@ def our_stages(boards){
                     if ( build_type == "NIGHTLY") {
                             build job: 'test_01_updateALLsimple_IOP4_nightly_brcm', wait : false
                     }
-               } //access_level == private
+               //} //access_level == private
                
 //               if ( access_level == "public" ) {
                    // FIXME create testjobs for openSDK
