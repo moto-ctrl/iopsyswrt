@@ -401,9 +401,8 @@ def our_stages(boards){
 }
 
 	stage ('Test') {
-//                def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
-// 				echo private', returnStdout: true).trim()
-// 
+               def access_level = sh (script: 'git remote -v | grep -q http && echo public || \echo private', returnStdout: true).trim()
+//             
 //                def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 // 				head -c 1', returnStdout: true).trim()
 
@@ -413,12 +412,13 @@ def our_stages(boards){
                    // FIXME create testjobs with naming convention below
                    //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
                    // 
-                   echo "start test of $build_type"
+                   echo "start test of $build_type, $access_level"
                    if ( build_type == "ALPHA") {
                             build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                     }
                     if ( build_type == "BETA") {
-                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            echo "hepp"
+                            //build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                     }
                     if ( build_type == "RC") {
                             build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
