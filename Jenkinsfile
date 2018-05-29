@@ -163,6 +163,7 @@ node(execute_on_node){
 }
 
 def access_level = ""
+echo "1. access_level_$access_level"
 /********************************************************************************/
 /*                                 helper functions                             */
 /********************************************************************************/
@@ -301,8 +302,10 @@ def our_stages(boards){
 
 			access_level = sh (script: 'git remote -v | grep -q http && echo public || \
 				echo private', returnStdout: true).trim()
-
-			filename = board.toUpperCase()
+                        
+                        echo "2. access_level_$access_level"
+			
+                        filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 
 			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
@@ -396,12 +399,17 @@ def our_stages(boards){
 			done'
 		   	}
 
+                        echo "3. access_level_$access_level"
 			echo "Done"
 		}
+                        echo "4. access_level_$access_level"
 	}
+                        echo "5. access_level_$access_level"
 }
+                        echo "6. access_level_$access_level"
 
 	stage ('Test') {
+                        echo "7. access_level_$access_level"
 //                def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
 // 				echo private', returnStdout: true).trim()
 
