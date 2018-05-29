@@ -132,7 +132,7 @@ echo "Parameter execute_on_node set to [${execute_on_node}]"
 
 //node('buildserver_17'){
 node(execute_on_node){
-        def access_level = ""
+        def access_level=""
         echo "1. access_level_$access_level"
 
 	// find out how many parallel jobs to run on node.
@@ -408,7 +408,7 @@ def our_stages(boards){
                         echo "5. access_level_$access_level"
 }
 
-test_stages() {
+def test_stages() {
 	stage ('Test') {
                 echo "6. access_level_$access_level"
                 echo "starting test"
