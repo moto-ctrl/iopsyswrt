@@ -401,7 +401,7 @@ def our_stages(boards){
 }
 
 	stage ('Test') {
-               def access_level = sh (script: 'git remote -v | grep -q http && echo public || \echo private', returnStdout: true).trim()
+               def access_level = sh (script: 'git remote -v | grep -q http && echo public || \ echo private', returnStdout: true).trim()
 //             
 //                def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 // 				head -c 1', returnStdout: true).trim()
