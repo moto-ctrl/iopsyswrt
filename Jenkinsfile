@@ -400,21 +400,37 @@ def our_stages(boards){
 // 	}
 }
 
-        echo "here we shall trigger test depending on build_type"
 	stage ('Test') {
-		echo "starting test"
-                if ( build_type == "ALPHA")
-                        echo "build_type=$build_type : start testjob here"
-                if ( build_type == "BETA")
-                        echo "build_type=$build_type : start testjob here"
-                        //build job: 'test_01_updateALLsimple_IOP4_brcm_stage', parameters: ['wait' , value: false]
-                        build job: 'test_03_InternetConnections_IOP4_brcm_stage', wait : false
-                if ( build_type == "RC")
-                        echo "build_type=$build_type : start testjob here"
-                if ( build_type == "RELEASE")
-                        echo "build_type=$build_type : start testjob here"
-                if ( build_type == "NIGHTLY")
-                        echo "build_type=$build_type : start testjob here"
+               echo "starting test"
+               if ( access_level == "private" ) {
+                    
+                   // FIXME create testjobs with naming convention below
+                   //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
+                   // 
+                   echo "start test of $build_type"
+                   if ( build_type == "ALPHA") {
+                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                    }
+                    if ( build_type == "BETA") {
+                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                    }
+                    if ( build_type == "RC") {
+                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                    }
+                    if ( build_type == "RELEASE") {
+                            build job: ' test_01_updateALLsimple', wait : false
+                    }
+                    if ( build_type == "NIGHTLY") {
+                            build job: 'test_01_updateALLsimple_IOP4_nightly_brcm', wait : false
+                    }
+               } //access_level == private
+               
+               if ( access_level == "public" ) {
+                   // FIXME create testjobs for openSDK
+                   //build job: ' test_01_OpenSDK_IOP"$iopsys_version"_"$build_type", wait : false
+                   echo "start test OpenSDK"
+            } //access_level == public
+
 	}
 
 /* Takes a list of boolean parameters and return the ones that is true in a new list */
