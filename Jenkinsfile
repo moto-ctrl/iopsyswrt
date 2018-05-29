@@ -170,6 +170,8 @@ node(execute_on_node){
 		echo "single thread"
 	}
 
+	echo "The build will be using ${node_cpus} parallel jobs"
+
 	// Do all the build stuff in stages.
 	try{
 		our_stages(boards)
