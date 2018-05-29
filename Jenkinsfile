@@ -223,181 +223,181 @@ def our_stages(boards){
             
         }
 
-// 	for (String board : boards) {
-// 
-// 		stage (" ${board} genconfig") {
-// 			echo "genconfig ${board}"
-// 			sh "./iop genconfig -c ${board}"
-// 		}
-// 
-// 		/*
-// 		  If this is not the same broadcom profile as last compile we have to clean the
-// 		  bcmkernel package, if there is no bcmkernel package just ignore the error.
-// 		*/
-// 		def current_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
-// 
-// 		if (brcm_last_profile.length() > 0 ){
-// 			if (brcm_last_profile != current_profile ){
-// 				echo "Doing bcmkernel clean as brcm_last_profile=${brcm_last_profile} and current_profile=${current_profile}"
-// 				try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
-// 			}
-// 		}
-// 		brcm_last_profile = current_profile
-// 
-// 		/* Also do a "make clean" if the arch is different from previous compile */
-// 		def current_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
-// 
-// 		if (last_arch.length() > 0 ){
-// 			if (last_arch != current_arch ){
-// 				echo "Doing clean as last_arch=${last_arch} and current_arch=${current_arch}"
-// 				sh 'make clean'
-// 			}
-// 		}
-// 		last_arch = current_arch
-// 
-// 
-// 
-// 		stage (" ${board} Download") {
-// 			echo "make download"
-// 			sh 'make download V=s'
-// 		}
-// 
-// 		stage ("${board} Tools") {
-// 			echo "make tools"
-// 			sh "make -j $node_cpus tools/install"
-// 		}
-// 
-// 		stage ("${board} Toolchain") {
-// 			echo "make toolchain"
-// 			sh "make -j $node_cpus toolchain/install"
-// 		}
-// 
-// 		stage ("${board} Build") {
-// 			echo "make "
-// 
-// 			if ( params.Clean_Method == "Clean" ){
-// 				echo "Doing a make clean"
-// 				sh "make clean"
-// 			}
-// 
-// 			try {
-// 				if ( Verbose_build ){
-// 					sh "make -j$node_cpus V=s"
-// 				}else{
-// 					sh "make -j$node_cpus"
-// 				}
-// 			} /* if build fail rebuild non parallel and with verbose output */
-// 			catch(error){
-// 				sh 'make -j1 V=s'
-// 			}
-// 		}
-// 
-// 		stage ("${board} Result") {
-// 			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
-// 
-// 			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
-// 				head -c 1', returnStdout: true).trim()
-// 
-// 			def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
-// 				echo private', returnStdout: true).trim()
-// 
-// 			filename = board.toUpperCase()
-// 			dirname =  board.toUpperCase()
-// 
-// 			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
-// 			def sw_host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
-// 			def sw_path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
-// 
-// 			def pkg_user = PACKAGE_UPLOAD_PATH.split("@")[0]
-// 			def pkg_host = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[0]
-// 			def pkg_path = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[1]
-// 
-// 			/* If a private build copy images to software repository */
-// 			if ( access_level == "private" ) {
-// 
-// 				echo "Create the folder for the new image(s)"
-// 				echo "sh ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
-// 
-// 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
-// 				/* firmware file */
-// 				echo "Uploading the image(s) to ${img_upload_path}"
-// 				if ( iopsys_version == "4" ) {
-// 					echo "sh scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
-// 				} else if ( iopsys_version == "3" ) {
-// 					echo "sh scp ./bin/${target}/${filename}* ${img_upload_path}"
-// 				}
-// 
-// 				/* packages if type is alpha || beta || rc || release */
-// 				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
-// 
-// 					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
-// 					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
-// 							returnStdout: true).trim()
-// 
-// 					echo "Create folder to upload packages to"
-// 					echo "sh ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
-// 
-// 					echo "Upload packages"
-// 
-// 					if ( iopsys_version == "4" ) {
-// 						def package_arch = sh (
-// 							script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
-// 							returnStdout: true
-// 						).trim()
-//                                                 
-// 						/* upload generic packages */
-// 						echo "sh scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
-// 
-// 						/* upload target-specific packages */
-// 						echo "sh scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
-// 
-// 					} else if ( iopsys_version == "3" ) {
-// 						echo "sh scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
-// 					}
-// 				}
-// 
-// 			} else {
-// 				/* This are for testing only it's images built from OpenSDK */
-// 				
-//                                 echo "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
-// 				echo "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
-// 			}
-// 
-// 			/* Generate tarballs. this should only be done on private NIGTHLY builds */
-// 			if ( build_type == "NIGHTLY"){
-// 				if ( access_level == "private" ) {
-// 					echo "Generating tarballs to public mirror"
-// 					switch( board.toString() ) {
-// 						/* mediatek board */
-// 						case ['ex400', 'sdx_500ap']:
-// 							sh "./iop generate_tarballs -t mediatek"
-// 							sh "make clean"
-// 							break
-// 						/* broadcom board */
-// 						case ['eg300', 'dg301', 'dg301al', 'vg50', 'eg200', 'dg200', 'dg200al', 'dg150', 'dg150v2', 'dg150alv2', 'dg400', 'eg400', 'f104w', 'dg400prime', 'sdx810_rg']:
-// 							sh "./iop generate_tarballs -t broadcom"
-// 							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
-// 							break
-// 						/* unknown board */
-// 						default:
-// 							break
-// 					}
-// 				}
-// 			}
-// 
-// 			if ( access_level == "public" ) {
-// 			   echo "Copying tarballs to public mirror"
-// 			   /* Copy tar files to mirror but skip tar files with a git commit id. */
-// 		  	   sh 'for file in dl/*; do \
-// 		  	   	  if [ ! $(echo $file | sed -nr \'/-[0-9a-f]{40}.tar.gz/p\') ]; then \
-// 		  	 	  scp -r $file inteno@mirror.inteno.se:/var/www/mirror/; \
-// 			   fi; \
-// 			done'
-// 		   	}
-// 
-// 			echo "Done"
-// 		}
-// 	}
+	for (String board : boards) {
+
+		stage (" ${board} genconfig") {
+			echo "genconfig ${board}"
+			sh "./iop genconfig -c ${board}"
+		}
+
+		/*
+		  If this is not the same broadcom profile as last compile we have to clean the
+		  bcmkernel package, if there is no bcmkernel package just ignore the error.
+		*/
+		def current_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+
+		if (brcm_last_profile.length() > 0 ){
+			if (brcm_last_profile != current_profile ){
+				echo "Doing bcmkernel clean as brcm_last_profile=${brcm_last_profile} and current_profile=${current_profile}"
+				try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
+			}
+		}
+		brcm_last_profile = current_profile
+
+		/* Also do a "make clean" if the arch is different from previous compile */
+		def current_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
+
+		if (last_arch.length() > 0 ){
+			if (last_arch != current_arch ){
+				echo "Doing clean as last_arch=${last_arch} and current_arch=${current_arch}"
+				sh 'make clean'
+			}
+		}
+		last_arch = current_arch
+
+
+
+		stage (" ${board} Download") {
+			echo "make download"
+			sh 'make download V=s'
+		}
+
+		stage ("${board} Tools") {
+			echo "make tools"
+			sh "make -j $node_cpus tools/install"
+		}
+
+		stage ("${board} Toolchain") {
+			echo "make toolchain"
+			sh "make -j $node_cpus toolchain/install"
+		}
+
+		stage ("${board} Build") {
+			echo "make "
+
+			if ( params.Clean_Method == "Clean" ){
+				echo "Doing a make clean"
+				sh "make clean"
+			}
+
+			try {
+				if ( Verbose_build ){
+					sh "make -j$node_cpus V=s"
+				}else{
+					sh "make -j$node_cpus"
+				}
+			} /* if build fail rebuild non parallel and with verbose output */
+			catch(error){
+				sh 'make -j1 V=s'
+			}
+		}
+
+		stage ("${board} Result") {
+			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
+
+			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
+				head -c 1', returnStdout: true).trim()
+
+			def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
+				echo private', returnStdout: true).trim()
+
+			filename = board.toUpperCase()
+			dirname =  board.toUpperCase()
+
+			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
+			def sw_host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def sw_path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+
+			def pkg_user = PACKAGE_UPLOAD_PATH.split("@")[0]
+			def pkg_host = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[0]
+			def pkg_path = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[1]
+
+			/* If a private build copy images to software repository */
+			if ( access_level == "private" ) {
+
+				echo "Create the folder for the new image(s)"
+				echo "sh ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
+
+				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				/* firmware file */
+				echo "Uploading the image(s) to ${img_upload_path}"
+				if ( iopsys_version == "4" ) {
+					echo "sh scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+				} else if ( iopsys_version == "3" ) {
+					echo "sh scp ./bin/${target}/${filename}* ${img_upload_path}"
+				}
+
+				/* packages if type is alpha || beta || rc || release */
+				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
+
+					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
+					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+							returnStdout: true).trim()
+
+					echo "Create folder to upload packages to"
+					echo "sh ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
+
+					echo "Upload packages"
+
+					if ( iopsys_version == "4" ) {
+						def package_arch = sh (
+							script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
+							returnStdout: true
+						).trim()
+                                                
+						/* upload generic packages */
+						echo "sh scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+
+						/* upload target-specific packages */
+						echo "sh scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+
+					} else if ( iopsys_version == "3" ) {
+						echo "sh scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+					}
+				}
+
+			} else {
+				/* This are for testing only it's images built from OpenSDK */
+				
+                                echo "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+				echo "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
+			}
+
+			/* Generate tarballs. this should only be done on private NIGTHLY builds */
+			if ( build_type == "NIGHTLY"){
+				if ( access_level == "private" ) {
+					echo "Generating tarballs to public mirror"
+					switch( board.toString() ) {
+						/* mediatek board */
+						case ['ex400', 'sdx_500ap']:
+							sh "./iop generate_tarballs -t mediatek"
+							sh "make clean"
+							break
+						/* broadcom board */
+						case ['eg300', 'dg301', 'dg301al', 'vg50', 'eg200', 'dg200', 'dg200al', 'dg150', 'dg150v2', 'dg150alv2', 'dg400', 'eg400', 'f104w', 'dg400prime', 'sdx810_rg']:
+							sh "./iop generate_tarballs -t broadcom"
+							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+							break
+						/* unknown board */
+						default:
+							break
+					}
+				}
+			}
+
+			if ( access_level == "public" ) {
+			   echo "Copying tarballs to public mirror"
+			   /* Copy tar files to mirror but skip tar files with a git commit id. */
+		  	   sh 'for file in dl/*; do \
+		  	   	  if [ ! $(echo $file | sed -nr \'/-[0-9a-f]{40}.tar.gz/p\') ]; then \
+		  	 	  scp -r $file inteno@mirror.inteno.se:/var/www/mirror/; \
+			   fi; \
+			done'
+		   	}
+
+			echo "Done"
+		}
+	}
 }
 
 	stage ('Test') {
@@ -407,7 +407,7 @@ def our_stages(boards){
                    // FIXME create testjobs with naming convention below
                    //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
                    // 
-                   echo "start test of $build_type"
+                   echo "start test of $build_type, IOP$iopsys_version"
                    if ( build_type == "ALPHA") {
                             build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                     }
