@@ -32,6 +32,10 @@
 
 		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
 
+		customer	string	def	""
+
+		email		string	def	"dev_se@inteno.se"
+
 
          Boards:
 		eg300
@@ -100,6 +104,11 @@ for (String param_check : params_check) {
 /* Make sure that bolean parameters are actually bolean and not strings */
 /* variables to check: Parallel_build , Verbose_build */
 
+if (params.email == null)
+	email = "dev_se@inteno.se";
+
+echo "On error an email will be sent to [${email}]"
+
 if (params.customer == null)
 	customer = "";
 
@@ -159,7 +168,7 @@ node(execute_on_node){
 
 		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
 		      body: "Build URL: ${env.BUILD_URL}.\n\n",
-		      to :"dev_se@inteno.se"
+		      to :"${email}"
 		      //to :"kenneth.johansson@inteno.se"
 			)
 		throw error
