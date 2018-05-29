@@ -401,19 +401,19 @@ def our_stages(boards){
 }
 
 	stage ('Test') {
-               def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
-				echo private', returnStdout: true).trim()
-
-               def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
-				head -c 1', returnStdout: true).trim()
+//                def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
+// 				echo private', returnStdout: true).trim()
+// 
+//                def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
+// 				head -c 1', returnStdout: true).trim()
 
                echo "starting test"
-               if ( access_level == "private" ) {
+   //            if ( access_level == "private" ) {
                     
                    // FIXME create testjobs with naming convention below
                    //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
                    // 
-                   echo "start test of $build_type, IOP$iopsys_version"
+                   echo "start test of $build_type"
                    if ( build_type == "ALPHA") {
                             build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                     }
@@ -431,11 +431,11 @@ def our_stages(boards){
                     }
                } //access_level == private
                
-               if ( access_level == "public" ) {
+//               if ( access_level == "public" ) {
                    // FIXME create testjobs for openSDK
                    //build job: ' test_01_OpenSDK_IOP"$iopsys_version"_"$build_type", wait : false
                    echo "start test OpenSDK"
-            } //access_level == public
+ //           } //access_level == public
 
 	}
 
