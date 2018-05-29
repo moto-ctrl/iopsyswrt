@@ -132,6 +132,8 @@ echo "Parameter execute_on_node set to [${execute_on_node}]"
 
 //node('buildserver_17'){
 node(execute_on_node){
+        def access_level = ""
+        echo "1. access_level_$access_level"
 
 	// find out how many parallel jobs to run on node.
 	// For now just read out how many cpus the node has
@@ -147,6 +149,7 @@ node(execute_on_node){
 	// Do all the build stuff in stages.
 	try{
 		our_stages(boards)
+                test_stages()
 
 	} catch(error){
 		echo "Got error"
@@ -162,8 +165,6 @@ node(execute_on_node){
 	}
 }
 
-def access_level = ""
-echo "1. access_level_$access_level"
 /********************************************************************************/
 /*                                 helper functions                             */
 /********************************************************************************/
@@ -406,17 +407,11 @@ def our_stages(boards){
 	}
                         echo "5. access_level_$access_level"
 }
-                        echo "6. access_level_$access_level"
 
+test_stages() {
 	stage ('Test') {
-                        echo "7. access_level_$access_level"
-//                def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
-// 				echo private', returnStdout: true).trim()
-
-//                def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
-// 				head -c 1', returnStdout: true).trim()
-
-               echo "starting test"
+                echo "6. access_level_$access_level"
+                echo "starting test"
    //            if ( access_level == "private" ) {
                     
                    // FIXME create testjobs with naming convention below
@@ -447,7 +442,8 @@ def our_stages(boards){
                    echo "start test OpenSDK"
  //           } //access_level == public
 
-	}
+	} //stage
+} //test_stages()
 
 /* Takes a list of boolean parameters and return the ones that is true in a new list */
 /* speacial name stage_* is not checked and just copied over */
