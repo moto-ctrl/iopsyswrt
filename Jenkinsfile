@@ -133,6 +133,7 @@ echo "Parameter execute_on_node set to [${execute_on_node}]"
 //node('buildserver_17'){
 node(execute_on_node){
         def access_level=""
+        def iopsys_version=""
         echo "1. access_level_$access_level"
 
 	// find out how many parallel jobs to run on node.
@@ -298,7 +299,8 @@ def our_stages(boards){
 		stage ("${board} Result") {
 			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
 
-			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
+			
+                        iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
 
 			access_level = sh (script: 'git remote -v | grep -q http && echo public || \
@@ -417,13 +419,13 @@ def test_stages() {
                    // FIXME create testjobs with naming convention below
                    //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
                    // 
-                   echo "start test of $build_type, $access_level"
+                   echo "start test of $build_type, IOP$iopsys_version $access_level"
                    if ( build_type == "ALPHA") {
                             build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                     }
                     if ( build_type == "BETA") {
                             echo "hepp"
-                            //build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                     }
                     if ( build_type == "RC") {
                             build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
