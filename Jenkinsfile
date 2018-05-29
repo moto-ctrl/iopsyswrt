@@ -28,8 +28,6 @@
 
 		Parallel_build	bolean
 
-		num_cores	Number	def	4
-
 		Verbose_build	bolean
 
 		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
@@ -177,16 +175,7 @@ node(execute_on_node){
 
 	if (Parallel_build) {
 		echo "parallel"
-		if (params.num_cores == null)
-			node_cpus = 4;
-		else {
-			try {
-				node_cpus = num_cores as Integer;
-			} catch(e) {
-				echo "Error converting num_cores to integer [${e}]"
-				node_cpus = 4;
-			}
-		}
+		node_cpus = sh(script: "nproc", returnStdout : true).trim() as Integer
 	}else{
 		node_cpus = 1
 		echo "single thread"
