@@ -161,7 +161,7 @@ node(execute_on_node){
 			try {
 				node_cpus = num_cores as Integer;
 			} catch(e) {
-				echo "Error converting num_cores to integer ${e}"
+				echo "Error converting num_cores to integer [${e}]"
 				node_cpus = 4;
 			}
 		}
@@ -342,13 +342,13 @@ def our_stages(boards){
 
 				def mkdir_path = "${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
 				if ( customer != "" )
-					mkdir_path = "${sw_path}/CUSTOMER/${customer}"
+					mkdir_path = "${sw_path}/CUSTOMER/${customer}/${dirname}"
 
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 				if ( customer != "" ) {
-					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${customer}/"
+					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${customer}/${dirname}/"
 				}
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
