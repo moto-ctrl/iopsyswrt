@@ -169,6 +169,8 @@ echo "Parameter execute_on_node set to [${execute_on_node}]"
 
 //node('buildserver_17'){
 node(execute_on_node){
+        def access_level=""
+        def iopsys_version=""
 
 	// find out how many parallel jobs to run on node.
 	// For now just read out how many cpus the node has
@@ -195,6 +197,7 @@ node(execute_on_node){
 	// Do all the build stuff in stages.
 	try{
 		our_stages(boards)
+                test_stages()
 
 	} catch(error){
 		echo "Got error"
@@ -338,10 +341,11 @@ def our_stages(boards){
 		stage ("${board} Result") {
 			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
 
-			def iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
+			
+                        iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
 
-			def access_level = sh (script: 'git remote -v | grep -q http && echo public || \
+			access_level = sh (script: 'git remote -v | grep -q http && echo public || \
 				echo private', returnStdout: true).trim()
 
 			filename = board.toUpperCase()
@@ -450,6 +454,41 @@ def our_stages(boards){
 	}
 }
 
+def test_stages() {
+	stage ('Test') {
+                echo "starting test"
+                if ( access_level == "private" ) {
+                    
+                   // FIXME create testjobs with naming convention below
+                   //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
+                   // 
+                   echo "start test of $build_type, IOP$iopsys_version access_level_$access_level"
+                   if ( build_type == "ALPHA") {
+                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                    }
+                    if ( build_type == "BETA") {
+                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                    }
+                    if ( build_type == "RC") {
+                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                    }
+                    if ( build_type == "RELEASE") {
+                            build job: ' test_01_updateALLsimple', wait : false
+                    }
+                    if ( build_type == "NIGHTLY") {
+                            build job: 'test_01_updateALLsimple_IOP4_nightly_brcm', wait : false
+                    }
+               } //access_level == private
+               
+             if ( access_level == "public" ) {
+                   // FIXME create testjobs for openSDK
+                   //build job: ' test_01_OpenSDK_IOP"$iopsys_version"_"$build_type", wait : false
+                   echo "start test OpenSDK"
+                } //access_level == public
+
+	} //stage
+	echo "Done testing"
+} //test_stages()
 
 /* Takes a list of boolean parameters and return the ones that is true in a new list */
 /* speacial name stage_* is not checked and just copied over */
