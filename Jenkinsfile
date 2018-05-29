@@ -16,6 +16,7 @@
 						BETA
 						RC
 						RELEASE
+						CUSTOMER
 
 
 		Clean_Method:	choice.		deleteDir	// "rm -rf ." before git clone
@@ -27,9 +28,15 @@
 
 		Parallel_build	bolean
 
+		num_cores	Number	def	4
+
 		Verbose_build	bolean
 
 		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
+
+		customer	string	def	""
+
+		email		string	def	"dev_se@inteno.se"
 
 
          Boards:
@@ -84,17 +91,48 @@ def boards = get_enabled(all_boards)
 
 echo "enabled boards is $boards"
 
+/********************************************************************************/
+/*                                 sanity check input parameters		*/
+/********************************************************************************/
+
 /* Sanity check on mandatory parameters, to fail fast */
 def params_check = [ "gitrepo", "gitbranch", "build_type" ]
 for (String param_check : params_check) {
 
-	if (params."$param_check" == null){
+	if (params["$param_check"] == null || params["$param_check"] == ""){
 		error "Pararameter \"$param_check\" needs to be set";
 	}else{
-		def res=params."$param_check"
+		def res=params["$param_check"];
 		echo "Parameter $param_check set to [${res}]"
 	}
 }
+
+/* make sure that no release/alpha/beta/rc/ is built with a tag containing the wrong name */
+
+switch (build_type) {
+	case ["ALPHA", "BETA", "RC"]:
+		if ( !(gitbranch.contains(build_type)) )
+			error "Invalid git branch [$gitbranch]. Only tags containing $build_type is allowed"
+		break;
+	case "RELEASE":
+		if ( !( gitbranch ==~ /^\d+\.\d+\.\d+$/ ) )
+			error "Invalid git branch [$gitbranch]. RELEASE must be built from tag on the form Major.Minor.Maintenance release"
+		break;
+	default:
+		echo "No validation done for build_type $build_type"
+		break;
+}
+
+/* set default value for email and customer if not set */
+if (params.email == null)
+	email = "dev_se@inteno.se";
+
+echo "On error an email will be sent to [${email}]"
+
+if (params.customer == null)
+	customer = "";
+
+echo "Parameter customer set to [${customer}]"
 
 /* Make sure that bolean parameters are actually bolean and not strings */
 /* variables to check: Parallel_build , Verbose_build */
@@ -129,23 +167,32 @@ if (params.execute_on_node == null){
 }
 echo "Parameter execute_on_node set to [${execute_on_node}]"
 
-
 //node('buildserver_17'){
 node(execute_on_node){
         def access_level=""
         def iopsys_version=""
-        echo "1. access_level_$access_level"
 
 	// find out how many parallel jobs to run on node.
 	// For now just read out how many cpus the node has
 
 	if (Parallel_build) {
 		echo "parallel"
-		node_cpus = sh(script: "nproc", returnStdout : true).trim() as Integer
+		if (params.num_cores == null)
+			node_cpus = 4;
+		else {
+			try {
+				node_cpus = num_cores as Integer;
+			} catch(e) {
+				echo "Error converting num_cores to integer [${e}]"
+				node_cpus = 4;
+			}
+		}
 	}else{
 		node_cpus = 1
 		echo "single thread"
 	}
+
+	echo "The build will be using ${node_cpus} parallel jobs"
 
 	// Do all the build stuff in stages.
 	try{
@@ -160,8 +207,7 @@ node(execute_on_node){
 		      //to :"dev_se@inteno.se"
 		      to :"jens.eriksson@inteno.se"
 			)
-
-                throw error
+		throw error
 	}finally {
 	}
 }
@@ -230,8 +276,8 @@ def our_stages(boards){
 	for (String board : boards) {
 
 		stage (" ${board} genconfig") {
-			echo "genconfig ${board}"
-			sh "./iop genconfig -c ${board}"
+			echo "genconfig ${board} ${customer}"
+			sh "./iop genconfig -c ${board} ${customer}"
 		}
 
 		/*
@@ -305,10 +351,8 @@ def our_stages(boards){
 
 			access_level = sh (script: 'git remote -v | grep -q http && echo public || \
 				echo private', returnStdout: true).trim()
-                        
-                        echo "2. access_level_$access_level"
-			
-                        filename = board.toUpperCase()
+
+			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 
 			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
@@ -323,9 +367,17 @@ def our_stages(boards){
 			if ( access_level == "private" ) {
 
 				echo "Create the folder for the new image(s)"
-				echo "sh ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
+
+				def mkdir_path = "${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
+				if ( customer != "" )
+					mkdir_path = "${sw_path}/CUSTOMER/${customer}/${dirname}"
+
+				echo  "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				if ( customer != "" ) {
+					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${customer}/${dirname}/"
+				}
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
@@ -351,7 +403,7 @@ def our_stages(boards){
 							script: 'grep CONFIG_TARGET_ARCH_PACKAGES= .config | cut -d \'=\' -f2 | tr -d \'"\'',
 							returnStdout: true
 						).trim()
-                                                
+
 						/* upload generic packages */
 						echo "sh scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 
