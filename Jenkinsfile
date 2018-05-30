@@ -368,7 +368,7 @@ def our_stages(boards){
 				if ( iopsys_version == "4" ) {
 					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
 				} else if ( iopsys_version == "3" ) {
-					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
+					echo  "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
 
 				/* packages if type is alpha || beta || rc || release */
@@ -396,7 +396,7 @@ def our_stages(boards){
 						sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 
 					} else if ( iopsys_version == "3" ) {
-						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						echo  "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 					}
 				}
 
