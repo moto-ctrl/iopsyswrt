@@ -28,8 +28,6 @@
 
 		Parallel_build	bolean
 
-		num_cores	Number	def	4
-
 		Verbose_build	bolean
 
 		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
@@ -177,16 +175,7 @@ node(execute_on_node){
 
 	if (Parallel_build) {
 		echo "parallel"
-		if (params.num_cores == null)
-			node_cpus = 4;
-		else {
-			try {
-				node_cpus = num_cores as Integer;
-			} catch(e) {
-				echo "Error converting num_cores to integer [${e}]"
-				node_cpus = 4;
-			}
-		}
+		node_cpus = sh(script: "nproc", returnStdout : true).trim() as Integer
 	}else{
 		node_cpus = 1
 		echo "single thread"
@@ -260,18 +249,14 @@ def our_stages(boards){
 	}
 
 	stage ('Bootstrap') {
-/*		echo "bootstrap"
+		echo "bootstrap"
 		sh './iop bootstrap'
-*/
-            
-        }
+	}
 
 	stage ('Feeds') {
-/*		echo "feeds"
+		echo "feeds"
 		sh './iop feeds_update'
-*/
-            
-        }
+	}
 
 	for (String board : boards) {
 
@@ -372,7 +357,7 @@ def our_stages(boards){
 				if ( customer != "" )
 					mkdir_path = "${sw_path}/CUSTOMER/${customer}/${dirname}"
 
-				echo  "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 				if ( customer != "" ) {
@@ -381,20 +366,20 @@ def our_stages(boards){
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
-					echo "sh scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
 				} else if ( iopsys_version == "3" ) {
-					echo "sh scp ./bin/${target}/${filename}* ${img_upload_path}"
+					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
 
 				/* packages if type is alpha || beta || rc || release */
-				if ( build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) {
+				if ( customer == "" && (build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) ) {
 
 					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
 					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
 							returnStdout: true).trim()
 
 					echo "Create folder to upload packages to"
-					echo "sh ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
+					sh "ssh ${pkg_user}@${pkg_host} mkdir -p ${pkg_path}/${target}/${folder_name}/"
 
 					echo "Upload packages"
 
@@ -405,21 +390,20 @@ def our_stages(boards){
 						).trim()
 
 						/* upload generic packages */
-						echo "sh scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 
 						/* upload target-specific packages */
-						echo "sh scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 
 					} else if ( iopsys_version == "3" ) {
-						echo "sh scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
 					}
 				}
 
 			} else {
 				/* This are for testing only it's images built from OpenSDK */
-				
-                                echo "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
-				echo "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 			}
 
 			/* Generate tarballs. this should only be done on private NIGTHLY builds */
@@ -469,19 +453,40 @@ def test_stages() {
                    // 
                    echo "start test of $build_type, IOP$iopsys_version access_level_$access_level"
                    if ( build_type == "ALPHA") {
-                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
-                    }
+                            if ( $iopsys_version == "3" ){  
+                                build job: 'test_01_updateALLsimple_stage', wait : false
+                            }
+                            if ( $iopsys_version == "4" ){  
+                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            }                    }
                     if ( build_type == "BETA") {
-                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            if ( $iopsys_version == "3" ){  
+                                build job: 'test_01_updateALLsimple_stage', wait : false
+                            }
+                            if ( $iopsys_version == "4" ){  
+                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            }                    }
                     }
                     if ( build_type == "RC") {
-                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            if ( $iopsys_version == "3" ){  
+                                build job: 'test_01_updateALLsimple_stage', wait : false
+                            }
+                            if ( $iopsys_version == "4" ){  
+                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            }                    }
                     }
                     if ( build_type == "RELEASE") {
-                            build job: ' test_01_updateALLsimple', wait : false
+                            if ( $iopsys_version == "3" ){  
+                                build job: ' test_01_updateALLsimple', wait : false
+                            }
+                            if ( $iopsys_version == "4" ){  
+                                echo "IOP4 release test need to be defined"
+                                //build job: ' test_01_updateALLsimple', wait : false
+                            }
                     }
                     if ( build_type == "NIGHTLY") {
-                            build job: 'test_01_updateALLsimple_IOP4_nightly_brcm', wait : false
+                        
+                        echo "NIGHTLY test jobs triggered from each project"
                     }
                } //access_level == private
                
