@@ -458,22 +458,24 @@ def test_stages() {
                             }
                             if ( $iopsys_version == "4" ){  
                                 build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
-                            }                    }
+                            }                    
+                    }
                     if ( build_type == "BETA") {
                             if ( $iopsys_version == "3" ){  
                                 build job: 'test_01_updateALLsimple_stage', wait : false
                             }
                             if ( $iopsys_version == "4" ){  
                                 build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
-                            }                    }
+                            }                                            
                     }
+                    
                     if ( build_type == "RC") {
                             if ( $iopsys_version == "3" ){  
                                 build job: 'test_01_updateALLsimple_stage', wait : false
                             }
                             if ( $iopsys_version == "4" ){  
                                 build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
-                            }                    }
+                            }                    
                     }
                     if ( build_type == "RELEASE") {
                             if ( $iopsys_version == "3" ){  
