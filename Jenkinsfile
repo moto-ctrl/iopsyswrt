@@ -453,19 +453,40 @@ def test_stages() {
                    // 
                    echo "start test of $build_type, IOP$iopsys_version access_level_$access_level"
                    if ( build_type == "ALPHA") {
-                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
-                    }
+                            if ( $iopsys_version == "3" ){  
+                                build job: 'test_01_updateALLsimple_stage', wait : false
+                            }
+                            if ( $iopsys_version == "4" ){  
+                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            }                    }
                     if ( build_type == "BETA") {
-                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            if ( $iopsys_version == "3" ){  
+                                build job: 'test_01_updateALLsimple_stage', wait : false
+                            }
+                            if ( $iopsys_version == "4" ){  
+                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            }                    }
                     }
                     if ( build_type == "RC") {
-                            build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            if ( $iopsys_version == "3" ){  
+                                build job: 'test_01_updateALLsimple_stage', wait : false
+                            }
+                            if ( $iopsys_version == "4" ){  
+                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                            }                    }
                     }
                     if ( build_type == "RELEASE") {
-                            build job: ' test_01_updateALLsimple', wait : false
+                            if ( $iopsys_version == "3" ){  
+                                build job: ' test_01_updateALLsimple', wait : false
+                            }
+                            if ( $iopsys_version == "4" ){  
+                                echo "IOP4 release test need to be defined"
+                                //build job: ' test_01_updateALLsimple', wait : false
+                            }
                     }
                     if ( build_type == "NIGHTLY") {
-                            build job: 'test_01_updateALLsimple_IOP4_nightly_brcm', wait : false
+                        
+                        echo "NIGHTLY test jobs triggered from each project"
                     }
                } //access_level == private
                
