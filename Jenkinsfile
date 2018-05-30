@@ -455,32 +455,28 @@ def test_stages() {
                    if ( build_type == "ALPHA") {
                             if ( iopsys_version == "3" ){  
                                 build job: 'test_01_updateALLsimple_stage', wait : false
-                            }
-                            if ( iopsys_version == "4" ){  
+                            }else if ( iopsys_version == "4" ){  
                                 build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                             }                    
                     }
                     if ( build_type == "BETA") {
                             if ( iopsys_version == "3" ){  
                                 build job: 'test_01_updateALLsimple_stage', wait : false
-                            }
-                            if ( iopsys_version == "4" ){  
+                            }else if ( iopsys_version == "4" ){  
                                 build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                             }                                            
                     }
                     if ( build_type == "RC") {
                             if ( iopsys_version == "3" ){  
                                 build job: 'test_01_updateALLsimple_stage', wait : false
-                            }
-                            if ( iopsys_version == "4" ){  
+                            }else if ( iopsys_version == "4" ){  
                                 build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
                             }                    
                     }
                     if ( build_type == "RELEASE") {
                             if ( iopsys_version == "3" ){  
                                 build job: 'test_01_updateALLsimple', wait : false
-                            }
-                            if ( iopsys_version == "4" ){  
+                            }else if ( iopsys_version == "4" ){  
                                 echo "IOP4 release test need to be defined"
                                 //build job: ' test_01_updateALLsimple', wait : false
                             }
