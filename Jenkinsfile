@@ -59,7 +59,7 @@
 		sdx810_rg
 
 		ex400
-		sdx_500ap
+		sdx810_ap
 
 */
 
@@ -82,7 +82,7 @@ def all_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
 
 		   "dg400","eg400","sdx810_rg","dg400prime","f104w",
 
-		   "ex400","sdx_500ap"]
+		   "ex400","sdx810_ap"]
 
 /* boards to build */
 def boards = get_enabled(all_boards)
@@ -412,7 +412,7 @@ def our_stages(boards){
 					echo "Generating tarballs to public mirror"
 					switch( board.toString() ) {
 						/* mediatek board */
-						case ['ex400', 'sdx_500ap']:
+						case ['ex400', 'sdx810_ap']:
 							sh "./iop generate_tarballs -t mediatek"
 							sh "make clean"
 							break
