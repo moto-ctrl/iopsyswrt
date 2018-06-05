@@ -1,0 +1,162 @@
+Release notes for Iopsys Software version 3.14.1 
+================================================
+Inteno Broadband Technology AB
+
+TBD
+
+Release notes for Iopsys Software version 3.14.0 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 8634:  Bugg> Multicast does not work when wan interface is bridged with a lan port
+    Fixed multicast issue when wan interface is bridged with lan port
+
+#Refs 10133:  Feature request> LAN loop protection
+    LAN port loop protection added
+
+#Refs 11972:  Bugg> Restart of voice_client gives failure output on cli
+    RMA: cleanup output from voice_client script
+
+#Refs 12337:  Feature request> JUCI: Client connection counter in overview
+    JUCI: Add client connection counter in overview
+
+#Refs 12710:  Software Development> Apply CVE patches from 4.16L.05_DSL_Patch4
+    Applied CVE patches:
+CVE-2015-8964
+CVE-2016-7910
+CVE-2016-7911
+CVE-2016-7916
+CVE-2016-8646
+
+#Refs 12715:  Support> DT: Check Kernel CVE from 2015
+    Applied CVE patches:
+CVE-2013-1059
+CVE-2014-3673
+
+#Refs 12806:  Bugg> EG400 crashing
+    EG400: improved stability.
+
+#Refs 12822:  Software Development> BRCM WIFI Driver 7.14.164.20
+    Wireless driver updated to 7.14.164.20
+
+#Refs 12870:  Bugg> WL0 goes "bad" client cant connect
+    EG400: wireless improved with new driver version 7.14.164.20.
+
+#Refs 13042:  Software Development> BRCM Patch WIFI: rb120825.patch
+    Reprobe if the pkt is freed in the middle of fifo flush
+
+#Refs 13075:  Bugg> DFS / option dfsc '0' still use DFS channels
+    DFS channels being selected even if it is disabled in config issue is fixed.
+
+#Refs 13172:  Bugg> JUCI: It is not possible to add port forwarding with subnet as source ip
+    * It is now possible to use CIDR notation to define ranges in Source IP Address in Port Forwarding
+
+#Refs 13198:  Bugg> Error in GUI when changin Advanced SIP register interval
+    GUI: SIP registration, fix for setting Register Interval time (Voice -> Advanced SIP Settings -> Register Interval ->)
+
+#Refs 13279:  Feature request> GUI improvment suggestion for IOPSYS, Port Forwarding
+    Add quick toggle for port forwarding rules
+
+#Refs 13314:  Bugg> DDNS is not working for non resolvable domains
+    DDNS fixed for non resolvable domains
+
+#Refs 13362:  Feature request> Portal: Extender setup wizard blocking due to missing signal strength in bridged mode
+    Support for RSSI information in master of clients connected to a repeater.
+
+#Refs 13375:  Feature request> TR069 toggle for soft reset
+    TR069: support for soft reset.
+
+#Refs 13429:  Bugg> GUI : Responsive design bug - EX400
+    Optimize JUCI Web GUI for mobile devices
+
+#Refs 13444:  Feature request> WebGUI: show RSSI of stations behind an extender/repeater and color it accordingly
+    add signal strength coloring to repeated client icons
+
+#Refs 13456:  Bugg> Port forwarding with protocol 'All' keeps device offline
+    Remove invalid value for selection in Port Forwarding / Protocol
+
+#Refs 13485:  Bugg> Connected radio client not shown in Graphical overview
+    GUI: Fix missing clients in network overview if the 5GHz radio was disabled.
+
+#Refs 13493:  Software Development> Hardware Identification in GUI
+    GUI: Hardware revision is shown i GUI status page when is available in nvram.
+
+#Refs 13510:  Change request> Broadcom BandSteer, BSD, Improved setting for RSSI steer (Make it not crash!!)
+    Bandsteering improved settings for RSSI
+
+#Refs 13518:  Bugg> Infinite file descriptors 
+    fix bug where questd creates a new socket (file descriptors) every 5 seconds.
+
+
+#Refs 13526:  Bugg> DG400 Prime not assigned Inteno MAC for radio interfaces
+    DG400PRIME: fixed MAC unique MAC-addresses for 2.4G and 5G radio interfaces.
+
+#Refs 13547:  Bugg> Speedtest fails "user.notice syslog Test failed. Failcode:2002 Ioerror:0". ( CPU load goto 100% in one core until until restarted)
+    Speedtest non workning servers removed from default configuration
+
+#Refs 13596:  Bugg> DG400 Prime wifi not possible to connect to
+    DG400PRIME: with the fix for unique MAC-address, 'authentication error' issue is removed. 
+
+#Refs 13603:  Change request> Real Time Graph text
+    Downstream/Upstream maps TX/RX to Downstream/Upstream correctly depending on the direction of the interface.
+
+#Refs 13614:  Change request> DG400 Prime: WIFI Country Code = E0/788 (WIFI driver in 3.14D only)
+    DG400PRIME: WiFi country code changed to E0/788
+
+#Refs 13632:  Bugg> Bridge sometimes broken i EG300
+    VLANs disappearing from bridge issue is fixed.
+
+#Refs 13663:  Bugg> WIFI refuse to accept client (MAIN ticket for 5G cannot connect)
+    Wifi driver fixed so 5G clients accept to connect.
+
+#Refs 13669:  Bugg> Speed test server list need update, tptest.bredband.net offline 
+    GUI: Speedtest: non working server tptest.bredband.net removed from list of servers.
+
+#Refs 13672:  Software Development> ICE Client 3.14.0
+    ice-client 5.0.2
+-Minor/Major API version number for App support
+-Script execution requests can be queued now
+-fixed file descriptor leak
+-DSL parameter support
+-ETH sync rate supported
+-preregistration to also support app
+-environment set/get of executed scripts
+Fix for leaking file descriptors
+Fix for reboot counter
+Fix for memory leak when shared libraries are reloaded
+
+#Refs 13700:  Bugg> EG300: Realtime Graph shows SFP when copper is used
+    JUCI:Realtime Graphs shows 'WAN' when using either copper or fiber
+
+#Refs 13710:  Bugg> Realtime Graphs lock zoom
+    JUCI: fixed bug when zooming in Realtime Graphs
+
+#Refs 13716:  Bugg> CVE-2017-17867: Remote Code Execution vulnerability in Inteno's Iopsys (BCM)
+    CVE-2017-17867 fixed
+
+#Refs 13791:  Feature request> QoS rules list edit
+    JUCI: QoS rules list priorities
+
+#Refs 13910:  Bugg> 3.14.0 BRCM patch( rb117740_dsl.patch)
+    DSL patch rb117740 applied
+
+#Refs 13915:  Feature request> GUI: system_report
+    JUCI: System report added and replacing Event log. Event log part of system report.
+
+#Refs 13938:  Bugg> BRCM WIFI - rb126845.patch (BCM43602)
+    rb126845.patch added
+
+#Refs 13987:  Bugg> No warning if editing existing SSID to match other same named SSID in same radio
+    Add warning if setting the same SSID twice on the same radio.
+
+#Refs 13999:  Bugg> Bandsteer not deactivate if 2.4G or 5G radio is disabled
+    Bandsteering deactived if 2.4G or 5G radio disabled.
+
+#Refs 14000:  Bugg> GUI: conneted client faulty
+    JUCI: Status, connected clients only show active devices.
+
+#Refs 14001:  Software Development> JUCI: show USB firmware upgrade only if the device has USB port
+    JUCI: USB firmware upgrade available if the device has USB port
+
+
+Copyright (C) 2012-2018 Inteno Broadband Technology AB. All rights reserved.
