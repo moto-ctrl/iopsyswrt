@@ -113,7 +113,7 @@ switch (build_type) {
 			error "Invalid git branch [$gitbranch]. Only tags containing $build_type is allowed"
 		break;
 	case "RELEASE":
-		if ( !( gitbranch ==~ /^\d+\.\d+\.\d+$/ ) )
+		if ( !( gitbranch ==~ /^\d+\.\d+\.\d+[A-Z]?$/ ) )
 			error "Invalid git branch [$gitbranch]. RELEASE must be built from tag on the form Major.Minor.Maintenance release"
 		break;
 	default:
