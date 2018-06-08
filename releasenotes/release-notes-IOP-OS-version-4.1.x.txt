@@ -84,7 +84,7 @@ Inteno Broadband Technology AB
     Fix an issue when changing the SSID on 2.4 GHz only, on 5GHz only, or on both 2.4 and 5GHz but with different SSIDs would result in the repeater continuosly connecting to the master, receiving the credentials, applying them and then reinitiating the connection process to the master.
 
 
-#Refs 14922:  Bugg> TP test  (BRCM ADTRAN) Master change channels for no apparent reason
+#Refs 14922:  Bugg> TP test Master change channels for no apparent reason
 
     Changing channel triggered by heavy traffic issue is fixed.
 
