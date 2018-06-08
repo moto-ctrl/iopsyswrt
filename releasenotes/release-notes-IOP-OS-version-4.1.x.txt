@@ -1,3 +1,22 @@
+Release notes for Iopsys Software version 4.1.0A 
+=================================================
+Inteno Broadband Technology AB
+
+#Refs 15066:  Bugg> EX400 SSL error - missing some files in the /etc/ssl/certs/ca-certificates.crt
+    Fix bug where ICWMP is started multiple times.
+
+#Refs 15092:  Feature request> NTPD: pool support
+    Add support for NTP pool in config (not in JUCI).
+
+#Refs 15132:  Bugg> EX400: revert cURL version 7.56.1 
+    EX400: curl downgraded to 7.53.1
+
+#Refs 15163:  Bugg> EX400: hotplug script 90-icwmp is missing
+    Hotplug script 90-icwmp is added to the build
+
+#Refs 15198:  Bugg> NTPD: incorrect config generation (multiple servers)
+    Fix bug that broke NTP servers when more than one was added.
+
 Release notes for Iopsys Software version 4.1.0 (MTK) 
 ====================================================
 Inteno Broadband Technology AB
@@ -114,10 +133,14 @@ Inteno Broadband Technology AB
 #Refs 14902:  Bugg> EX400 becomes unstable after changing WiFi parameters
     EX400: Fix a issue in timing of wifi driver after zero touch.
 
-#Refs 15132:  Bugg> EX400: revert cURL version 7.56.1 
-    EX400: curl downgraded to 7.53.1
+#Refs 15132:  Bugg> EX400: revert cURL version 7.56.1 
 
-#Refs 15163:  Bugg> EX400: hotplug script 90-icwmp is missing
-    Hotplug script 90-icwmp is added to the build
+    EX400: curl downgraded to 7.53.1
+
+
+#Refs 15163:  Bugg> EX400: hotplug script 90-icwmp is missing
+
+    Hotplug script 90-icwmp is added to the build
+
 
 Copyright (C) 2012-2018 Inteno Broadband Technology AB. All rights reserved.
