@@ -471,12 +471,10 @@ def test_stages() {
                    echo "start test of $build_type, IOP$iopsys_version access_level_$access_level"
                    if ( build_type == "ALPHA") {
                             if ( iopsys_version == "3" ){  
-                                echo "IOP3 ALPHA test need to be defined"
-                                //build job: 'test_01_updateALLsimple_alpha', wait : false
+                                build job: 'test_01_updateALLsimple_IOP3_alpha', wait : false
                             }
                             if ( iopsys_version == "4" ){  
-                                echo "IOP4 ALPHA test need to be defined"
-                                //build job: 'test_01_updateALLsimple_IOP4_brcm_alpha', wait : false
+                                build job: 'test_01_updateALLsimple_IOP4_alpha', wait : false
                             }                    
                     }
                     if ( build_type == "BETA") {
