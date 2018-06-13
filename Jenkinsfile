@@ -407,8 +407,19 @@ def our_stages(boards){
 
 			} else {
 				/* This are for testing only it's images built from OpenSDK */
-				sh "ssh ${sw_user}@${sw_host} mkdir -p ${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
-				sh "scp ./bin/targets/${target}/generic/${filename}* ${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
+
+				def mkdir_path = "${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
+				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
+
+				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
+
+				/* firmware file */
+				echo "Uploading the image(s) to ${img_upload_path}"
+				if ( iopsys_version == "4" ) {
+					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+				} else if ( iopsys_version == "3" ) {
+					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
+				}
 			}
 
 			/* Generate tarballs. this should only be done on private NIGTHLY builds */
