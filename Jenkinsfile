@@ -471,10 +471,12 @@ def test_stages() {
                    echo "start test of $build_type, IOP$iopsys_version access_level_$access_level"
                    if ( build_type == "ALPHA") {
                             if ( iopsys_version == "3" ){  
-                                build job: 'test_01_updateALLsimple_stage', wait : false
+                                echo "IOP3 ALPHA test need to be defined"
+                                //build job: 'test_01_updateALLsimple_alpha', wait : false
                             }
                             if ( iopsys_version == "4" ){  
-                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                                echo "IOP4 ALPHA test need to be defined"
+                                //build job: 'test_01_updateALLsimple_IOP4_brcm_alpha', wait : false
                             }                    
                     }
                     if ( build_type == "BETA") {
@@ -498,8 +500,7 @@ def test_stages() {
                                 build job: 'test_01_updateALLsimple', wait : false
                             }
                             if ( iopsys_version == "4" ){  
-                                echo "IOP4 release test need to be defined"
-                                //build job: ' test_01_updateALLsimple', wait : false
+                                build job: 'test_01_updateALLsimple_IOP4_release', wait : false
                             }
                     }
                     if ( build_type == "NIGHTLY") {
