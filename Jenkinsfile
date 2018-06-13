@@ -75,7 +75,7 @@
    ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
 */
 
-def broadcom_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
+broadcom_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
 		   "eg200", "dg200", "dg200al",
 		   "dg150",
 		   "dg150v2",
@@ -84,7 +84,7 @@ def broadcom_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
 		   "dg400","eg400","sdx810_rg","dg400prime","f104w",
 ]
 
-def mediatek_boards = [ "ex400","sdx810_ap"]
+mediatek_boards = [ "ex400","sdx810_ap"]
 
 def all_boards = broadcom_boards + mediatek_boards
 
