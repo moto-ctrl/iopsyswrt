@@ -74,18 +74,23 @@
    special boards named stage_XXXX is used to trigger specail handlings.
    ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
 */
-def all_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
+
+def broadcom_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
 		   "eg200", "dg200", "dg200al",
 		   "dg150",
 		   "dg150v2",
 		   "dg150alv2",
 
 		   "dg400","eg400","sdx810_rg","dg400prime","f104w",
+]
 
-		   "ex400","sdx810_ap"]
+def mediatek_boards = [ "ex400","sdx810_ap"]
+
+def all_boards = broadcom_boards + mediatek_boards
 
 /* boards to build */
 def boards = get_enabled(all_boards)
+
 
 echo "enabled boards is $boards"
 
@@ -412,18 +417,18 @@ def our_stages(boards){
 					echo "Generating tarballs to public mirror"
 					switch( board.toString() ) {
 						/* mediatek board */
-						case ['ex400', 'sdx810_ap']:
+						case mediatek_boards:
 							sh "./iop generate_tarballs -t mediatek"
 							sh "make clean"
 							break
 						/* broadcom board */
-						case ['cg300','cg301','eg300', 'dg301', 'dg301al', 'vg50', 'eg200', 'dg200', 'dg200al', 'dg150', 'dg150v2', 'dg150alv2', 'dg400', 'eg400', 'f104w','f104', 'dg400prime', 'sdx810_rg']:
+						case broadcom_boards:
 							sh "./iop generate_tarballs -t broadcom"
 							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
 							break
 						/* unknown board */
 						default:
-							echo "Generating tarballs default case: ${board}"
+							echo "$board is not a valid board no tarballs are Generated"
 							break
 					}
 				}
