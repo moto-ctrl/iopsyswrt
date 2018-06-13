@@ -99,6 +99,13 @@ Inteno Broadband Technology AB
     JUCI DHCP Classification now does not require Networkid.
 
 
+Release notes for Iopsys Software version 4.1.0B 
+=================================================
+Inteno Broadband Technology AB
+
+#Refs 15267:  Bugg> EX400: WET interface is active even if the EX400 is connected as a extender
+    Fix bug where EX400 in extender mode had uplink WiFi interface enabled.
+
 Release notes for Iopsys Software version 4.1.0A 
 ================================================
 Inteno Broadband Technology AB
