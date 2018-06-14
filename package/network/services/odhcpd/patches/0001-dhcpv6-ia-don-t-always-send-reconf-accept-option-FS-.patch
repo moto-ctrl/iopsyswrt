@@ -1,0 +1,31 @@
+From 18b859feab1621c607d6fb504f255745efc97433 Mon Sep 17 00:00:00 2001
+From: Hans Dedecker <dedeckeh@gmail.com>
+Date: Tue, 20 Feb 2018 11:23:25 +0100
+Subject: [PATCH] dhcpv6-ia: don't always send reconf accept option (FS#1377)
+
+Send reconfigure accept and reconfigure key authentication protocol options
+only if the client indicates it supports reconfigure accept as descibed
+in RFC3315 paragraph 21.5.
+
+Signed-off-by: Hans Dedecker <dedeckeh@gmail.com>
+---
+ src/dhcpv6-ia.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/dhcpv6-ia.c b/src/dhcpv6-ia.c
+index 9b8c479..a0e6940 100644
+--- a/src/dhcpv6-ia.c
++++ b/src/dhcpv6-ia.c
+@@ -1074,7 +1074,8 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
+ 
+ 			if (!assigned || iface->ia_addr_len == 0) { // Set error status
+ 				status = (is_pd) ? DHCPV6_STATUS_NOPREFIXAVAIL : DHCPV6_STATUS_NOADDRSAVAIL;
+-			} else if (assigned && !first) { //
++			} else if (accept_reconf && assigned && !first &&
++					hdr->msg_type != DHCPV6_MSG_REBIND) {
+ 				size_t handshake_len = 4;
+ 				buf[0] = 0;
+ 				buf[1] = DHCPV6_OPT_RECONF_ACCEPT;
+-- 
+2.7.4
+
