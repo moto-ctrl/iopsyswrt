@@ -422,8 +422,8 @@ def our_stages(boards){
 				}
 			}
 
-			/* Generate tarballs. this should only be done on private NIGTHLY builds */
-			if ( build_type == "NIGHTLY"){
+			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
+			if ( [ "NIGHTLY", "RELEASE", "ALPHA", "BETA", "RC" ].contains(build_type)){
 				if ( access_level == "private" ) {
 					echo "Generating tarballs to public mirror"
 					switch( board.toString() ) {
