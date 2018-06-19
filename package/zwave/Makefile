@@ -34,7 +34,6 @@ define Package/zwave/description
 endef
 
 define Package/zwave/install
-	$(CP) ./files/* $(1)/
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_BUILD_DIR)/libopenzwave.so* $(1)/usr/lib/
 	$(INSTALL_DIR) $(1)/usr/bin
