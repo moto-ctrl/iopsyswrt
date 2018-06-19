@@ -1,0 +1,46 @@
+include $(TOPDIR)/rules.mk
+include $(INCLUDE_DIR)/kernel.mk
+
+PKG_NAME:=zwave
+PKG_VERSION:=1.0.0
+
+PKG_SOURCE_VERSION:=1b37aca5cbe05fa10dbc9ea56abf64ed24f300cd
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL:=https://github.com/OpenZWave/open-zwave.git
+
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(PKG_SOURCE_VERSION).tar.gz
+PKG_SOURCE_SUBDIR:=$(PKG_NAME)-$(PKG_VERSION)
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
+
+include $(INCLUDE_DIR)/package.mk
+
+TARGET_CFLAGS += -I$(STAGING_DIR)/usr/include
+
+define Build/Compile
+	$(MAKE) -C $(PKG_BUILD_DIR) \
+		CROSS_COMPILE="$(TARGET_CROSS)" \
+		TARGET_CFLAGS="$(TARGET_CFLAGS)"
+endef
+
+define Package/zwave
+	CATEGORY:=Utilities
+	DEPENDS:=+libuci +libubox +ubus +libpthread +libudev-fbsd +libstdcpp
+	TITLE:=router info daemon
+endef
+
+define Package/zwave/description
+	zwave collects system and network information and presents
+	this information via ubus
+endef
+
+define Package/zwave/install
+	$(CP) ./files/* $(1)/
+	$(INSTALL_DIR) $(1)/usr/lib
+	$(CP) $(PKG_BUILD_DIR)/libopenzwave.so* $(1)/usr/lib/
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(CP) $(PKG_BUILD_DIR)/MinOZW $(1)/usr/bin/
+	$(INSTALL_DIR) $(1)/etc/openzwave
+	$(CP) $(PKG_BUILD_DIR)/config/* $(1)/etc/openzwave/
+endef
+
+$(eval $(call BuildPackage,zwave))
