@@ -22,6 +22,11 @@ define Build/Compile
 		TARGET_CFLAGS="$(TARGET_CFLAGS)"
 endef
 
+define Build/InstallDev
+	$(INSTALL_DIR) $(1)/usr/lib
+	$(CP) $(PKG_BUILD_DIR)/libopenzwave.* $(1)/usr/lib/
+endef
+
 define Package/zwave
 	CATEGORY:=Utilities
 	DEPENDS:=+libuci +libubox +ubus +libpthread +libudev-fbsd +libstdcpp
@@ -29,8 +34,7 @@ define Package/zwave
 endef
 
 define Package/zwave/description
-	zwave collects system and network information and presents
-	this information via ubus
+	zwave
 endef
 
 define Package/zwave/install
