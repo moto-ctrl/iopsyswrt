@@ -49,6 +49,7 @@ define Package/zwave/install
 	$(CP) $(PKG_BUILD_DIR)/MinOZW $(1)/usr/bin/zwavemngr
 	$(INSTALL_DIR) $(1)/etc/openzwave
 	$(CP) $(PKG_BUILD_DIR)/config/* $(1)/etc/openzwave/
+	$(INSTALL_DIR) $(1)/lib
 	$(CP) $(PKG_BUILD_DIR)/.lib/MinOZW $(1)/lib/
 endef
 
