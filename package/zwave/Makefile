@@ -23,6 +23,11 @@ define Build/Compile
 endef
 
 define Build/InstallDev
+	$(INSTALL_DIR) $(1)/usr/include/openzwave
+	$(CP) $(PKG_BUILD_DIR)/cpp/src/*.h $(1)/usr/include/openzwave/
+	$(CP) $(PKG_BUILD_DIR)/cpp/src/platform $(1)/usr/include/openzwave/
+	$(CP) $(PKG_BUILD_DIR)/cpp/src/command_classes $(1)/usr/include/openzwave/
+	$(CP) $(PKG_BUILD_DIR)/cpp/src/value_classes $(1)/usr/include/openzwave/
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_BUILD_DIR)/libopenzwave.* $(1)/usr/lib/
 endef
@@ -41,9 +46,10 @@ define Package/zwave/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_BUILD_DIR)/libopenzwave.so* $(1)/usr/lib/
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(CP) $(PKG_BUILD_DIR)/MinOZW $(1)/usr/bin/
+	$(CP) $(PKG_BUILD_DIR)/MinOZW $(1)/usr/bin/zwavemngr
 	$(INSTALL_DIR) $(1)/etc/openzwave
 	$(CP) $(PKG_BUILD_DIR)/config/* $(1)/etc/openzwave/
+	$(CP) $(PKG_BUILD_DIR)/.lib/MinOZW $(1)/lib/
 endef
 
 $(eval $(call BuildPackage,zwave))
