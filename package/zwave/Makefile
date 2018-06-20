@@ -20,7 +20,8 @@ define Build/Compile
 	$(CP) ./src/Main.cpp $(PKG_BUILD_DIR)/cpp/examples/MinOZW/Main.cpp
 	$(MAKE) -C $(PKG_BUILD_DIR) \
 		CROSS_COMPILE="$(TARGET_CROSS)" \
-		TARGET_CFLAGS="$(TARGET_CFLAGS)"
+		TARGET_CFLAGS="$(TARGET_CFLAGS)" \
+		UBUSFLAGS="-lubus -lubox -lblobmsg_json"
 endef
 
 define Build/InstallDev
@@ -35,7 +36,7 @@ endef
 
 define Package/zwave
 	CATEGORY:=Utilities
-	DEPENDS:=+libuci +libubox +ubus +libpthread +libudev-fbsd +libstdcpp
+	DEPENDS:=+libuci +libubox +ubus +libpthread +libudev-fbsd +libstdcpp +libubox +ubus
 	TITLE:=router info daemon
 endef
 

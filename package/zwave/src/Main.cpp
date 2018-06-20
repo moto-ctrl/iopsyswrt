@@ -1,6 +1,3 @@
-#include <stdlib.h>
-#include <unistd.h>
-#include <pthread.h>
 #include "Manager.h"
 #include "Options.h"
 #include "platform/Log.h"
@@ -13,7 +10,28 @@
 #include "value_classes/ValueBool.h"
 #include "Defs.h"
 
-#define LOG_FILE "Console.txt"
+extern "C"
+{
+#include <stdlib.h>
+#include <unistd.h>
+#include <pthread.h>
+
+#include <libubox/blobmsg.h>
+#include <libubox/blobmsg_json.h>
+#include <libubox/uloop.h>
+#include <libubox/ustream.h>
+#include <libubox/utils.h>
+#include <libubus.h>
+}
+
+static struct ubus_context *ctx = NULL;
+static struct blob_buf bb;;
+static struct ubus_method *jobj_methods;
+static struct ubus_object_type jobj_type;
+static struct ubus_object *jobj;
+
+
+#define LOG_FILE "/tmp/zwaveConsole.txt"
 
 using namespace OpenZWave;
 
@@ -28,8 +46,6 @@ static list<NodeInfo*> g_nodes;
 static pthread_mutex_t g_criticalSection;
 static pthread_cond_t  initCond  = PTHREAD_COND_INITIALIZER;
 static pthread_mutex_t initMutex = PTHREAD_MUTEX_INITIALIZER;
-
-
 
 void _Log(const char *format, ...) {
    va_list args;
@@ -140,13 +156,14 @@ void displayNodeDetails() {
 }
 
 // UBUS: GetData()
-void getHumidity() {
-  _Log("\n--- Getting Humidity\n"); 
+int getHumidity() {
+  //_Log("\n--- Getting Humidity\n"); 
   try {
     ValueID v=GetValueID(GetNodeInfo(g_homeId,02),0x31,5);
-    string label=Manager::Get()->GetValueLabel(v);
-    _Log(">>> %s %s\n",label.c_str(),getValue(v).c_str());
-  } catch( const std::invalid_argument& e ) { _Log("Value not yet initialized\n"); }
+   string label=Manager::Get()->GetValueLabel(v);
+   // _Log(">>> %s %s\n",label.c_str(),getValue(v).c_str());
+	return atoi(getValue(v).c_str());
+  } catch( const std::invalid_argument& e ) { _Log("Value not yet initialized\n"); return 0;}
 }
 
 void OnNotification(Notification const* _notification,void *_context) {
@@ -183,7 +200,12 @@ void OnNotification(Notification const* _notification,void *_context) {
       break;
 
     case Notification::Type_ValueChanged: {
-      // UBUS / Send event
+	// UBUS Event
+	if(v.GetCommandClassId() == 0x31 && v.GetIndex() == 5) {
+		char data[128];
+		sprintf(data, "ubus send zwave '{ \"humidity\" : %d }'", getHumidity());
+		system(data);
+	}
       if (NodeInfo* nodeInfo=GetNodeInfo( _notification ))
         nodeInfo = nodeInfo;
 
@@ -261,8 +283,82 @@ void OnNotification(Notification const* _notification,void *_context) {
 
 }
 
-int main(int argc, char* argv[]) {
+int
+zwave_get_data(struct ubus_context *ctx, struct ubus_object *obj,
+		  struct ubus_request_data *req, const char *method,
+		  struct blob_attr *msg)
+{
+	int hum;
 
+	hum = getHumidity();
+
+	blob_buf_init(&bb, 0);
+	blobmsg_add_u32(&bb, "temperature", 60);
+	blobmsg_add_u32(&bb, "humidity", hum);
+
+	ubus_send_reply(ctx, req, bb.head);
+	return 0;
+}
+
+//static int zwave_ubus_event(struct ubus_context *ctx, char *message)
+//{
+//	static struct blob_buf b;
+//	char event[32];
+//	char data[128];
+//	printf("SEND EVENT %s\n", message);
+
+//	sscanf(message, "%s '%[^\n]s'", event, data);
+
+//	blob_buf_init(&b, 0);
+
+//	if (!blobmsg_add_json_from_string(&b, data)) {
+//		fprintf(stderr, "Failed to parse message data: %s\n", data);
+//		return -1;
+//	}
+
+//	return ubus_send_event(ctx, event, b.head);
+//}
+
+static void ubus_init()
+{
+// UBUS Variables
+	uloop_init();
+	ctx = ubus_connect(NULL);
+	if (!ctx) {
+		fprintf(stderr, "Failed to connect to ubus\n");
+		return;
+	}
+
+	ubus_add_uloop(ctx);
+
+	jobj = (struct ubus_object*)malloc(sizeof(struct ubus_object));
+	jobj_methods = (struct ubus_method*)malloc(sizeof(struct ubus_method));
+
+	jobj_methods[0].name = "status";
+	jobj_methods[0].handler = zwave_get_data;
+
+	jobj_type.name = "zwave";
+	jobj_type.id = 0;
+	jobj_type.n_methods = 1;
+	jobj_type.methods = jobj_methods;
+
+	jobj->name      = "zwave";
+	jobj->methods	= jobj_methods;
+	jobj->n_methods = 1;
+	jobj->type = &jobj_type;
+
+	int ret = ubus_add_object(ctx, jobj);
+
+	printf("ADDOBJ as %08x\n", ctx->local_id);
+
+	if (ret != 0)
+		printf("Failed to publish object zwave: %s\n", ubus_strerror(ret));
+	else
+		printf("zwave object is added\n");
+}
+
+int main(int argc, char* argv[]) {
+	ubus_init();
   string port = "/dev/ttyACM0";
   pthread_mutexattr_t mutexattr;
 
@@ -295,9 +391,14 @@ int main(int argc, char* argv[]) {
   pthread_cond_wait( &initCond, &initMutex );
 
   // UBUS: uloop();
-  
 
   } catch(const std::invalid_argument& e) {}
+
+	printf("UBUS INIT\n");
+	uloop_run();
+	ubus_free(ctx);
+	printf("UBUS INIT DONE\n");
+
 
   _Log("\nStopping the stack...\n");
   Manager::Get()->RemoveDriver(port);
