@@ -17,6 +17,7 @@ include $(INCLUDE_DIR)/package.mk
 TARGET_CFLAGS += -I$(STAGING_DIR)/usr/include
 
 define Build/Compile
+	$(CP) ./src/Main.cpp $(PKG_BUILD_DIR)/cpp/examples/MinOZW/Main.cpp
 	$(MAKE) -C $(PKG_BUILD_DIR) \
 		CROSS_COMPILE="$(TARGET_CROSS)" \
 		TARGET_CFLAGS="$(TARGET_CFLAGS)"
