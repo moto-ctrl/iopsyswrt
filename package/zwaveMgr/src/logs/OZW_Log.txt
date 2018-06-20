@@ -1,0 +1,1011 @@
+2018-06-20 09:18:31.423 Always, OpenZwave Version 1.4.3052 Starting Up
+2018-06-20 09:18:31.423 Info, Setting Up Provided Network Key for Secure Communications
+2018-06-20 09:18:31.423 Warning, Failed - Network Key Not Set
+2018-06-20 09:18:31.423 Info, mgr,     Added driver for controller /dev/ttyACM0
+2018-06-20 09:18:31.423 Info,   Opening controller /dev/ttyACM0
+2018-06-20 09:18:31.423 Info, Trying to open serial port /dev/ttyACM0 (attempt 1)
+2018-06-20 09:18:31.432 Info, Serial port /dev/ttyACM0 opened (attempt 1)
+2018-06-20 09:18:31.433 Detail, contrlr, Queuing (Command) FUNC_ID_ZW_GET_VERSION: 0x01, 0x03, 0x00, 0x15, 0xe9
+2018-06-20 09:18:31.433 Detail, contrlr, Queuing (Command) FUNC_ID_ZW_MEMORY_GET_ID: 0x01, 0x03, 0x00, 0x20, 0xdc
+2018-06-20 09:18:31.433 Detail, contrlr, Queuing (Command) FUNC_ID_ZW_GET_CONTROLLER_CAPABILITIES: 0x01, 0x03, 0x00, 0x05, 0xf9
+2018-06-20 09:18:31.433 Detail, contrlr, Queuing (Command) FUNC_ID_SERIAL_API_GET_CAPABILITIES: 0x01, 0x03, 0x00, 0x07, 0xfb
+2018-06-20 09:18:31.433 Detail, contrlr, Queuing (Command) FUNC_ID_ZW_GET_SUC_NODE_ID: 0x01, 0x03, 0x00, 0x56, 0xaa
+2018-06-20 09:18:31.433 Detail, 
+2018-06-20 09:18:31.433 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x15) - FUNC_ID_ZW_GET_VERSION: 0x01, 0x03, 0x00, 0x15, 0xe9
+2018-06-20 09:18:31.438 Detail, contrlr,   Received: 0x01, 0x10, 0x01, 0x15, 0x5a, 0x2d, 0x57, 0x61, 0x76, 0x65, 0x20, 0x33, 0x2e, 0x39, 0x35, 0x00, 0x01, 0x99
+2018-06-20 09:18:31.438 Detail, 
+2018-06-20 09:18:31.438 Info, contrlr, Received reply to FUNC_ID_ZW_GET_VERSION:
+2018-06-20 09:18:31.438 Info, contrlr,     Static Controller library, version Z-Wave 3.95
+2018-06-20 09:18:31.438 Detail, Node045,   Expected reply was received
+2018-06-20 09:18:31.438 Detail, Node045,   Message transaction complete
+2018-06-20 09:18:31.438 Detail, 
+2018-06-20 09:18:31.438 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.438 Detail, 
+2018-06-20 09:18:31.438 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x20) - FUNC_ID_ZW_MEMORY_GET_ID: 0x01, 0x03, 0x00, 0x20, 0xdc
+2018-06-20 09:18:31.445 Detail, contrlr,   Received: 0x01, 0x08, 0x01, 0x20, 0xd6, 0x45, 0x47, 0x44, 0x01, 0x47
+2018-06-20 09:18:31.445 Detail, 
+2018-06-20 09:18:31.445 Info, contrlr, Received reply to FUNC_ID_ZW_MEMORY_GET_ID. Home ID = 0xd6454744.  Our node ID = 1
+2018-06-20 09:18:31.445 Detail, Node069,   Expected reply was received
+2018-06-20 09:18:31.445 Detail, Node069,   Message transaction complete
+2018-06-20 09:18:31.445 Detail, 
+2018-06-20 09:18:31.445 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.445 Detail, 
+2018-06-20 09:18:31.445 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x05) - FUNC_ID_ZW_GET_CONTROLLER_CAPABILITIES: 0x01, 0x03, 0x00, 0x05, 0xf9
+2018-06-20 09:18:31.450 Detail, contrlr,   Received: 0x01, 0x04, 0x01, 0x05, 0x08, 0xf7
+2018-06-20 09:18:31.450 Detail, 
+2018-06-20 09:18:31.450 Info, contrlr, Received reply to FUNC_ID_ZW_GET_CONTROLLER_CAPABILITIES:
+2018-06-20 09:18:31.450 Info, contrlr,     There is no SUC ID Server (SIS) in this network.
+2018-06-20 09:18:31.450 Info, contrlr,     The PC controller is a primary controller.
+2018-06-20 09:18:31.450 Detail, Node247,   Expected reply was received
+2018-06-20 09:18:31.450 Detail, Node247,   Message transaction complete
+2018-06-20 09:18:31.450 Detail, 
+2018-06-20 09:18:31.450 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.450 Detail, 
+2018-06-20 09:18:31.450 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x07) - FUNC_ID_SERIAL_API_GET_CAPABILITIES: 0x01, 0x03, 0x00, 0x07, 0xfb
+2018-06-20 09:18:31.456 Detail, contrlr,   Received: 0x01, 0x2b, 0x01, 0x07, 0x01, 0x00, 0x00, 0x86, 0x00, 0x01, 0x00, 0x5a, 0xfe, 0x81, 0xff, 0x88, 0x4f, 0x1f, 0x00, 0x00, 0xfb, 0x9f, 0x7d, 0xa0, 0x67, 0x00, 0x00, 0x80, 0x00, 0x80, 0x86, 0x00, 0x00, 0x00, 0xe8, 0x73, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x60, 0x00, 0x00, 0xfb
+2018-06-20 09:18:31.456 Detail, 
+2018-06-20 09:18:31.456 Info, contrlr,  Received reply to FUNC_ID_SERIAL_API_GET_CAPABILITIES
+2018-06-20 09:18:31.456 Info, contrlr,     Serial API Version:   1.0
+2018-06-20 09:18:31.456 Info, contrlr,     Manufacturer ID:      0x0086
+2018-06-20 09:18:31.456 Info, contrlr,     Product Type:         0x0001
+2018-06-20 09:18:31.456 Info, contrlr,     Product ID:           0x005a
+2018-06-20 09:18:31.456 Detail, contrlr, Queuing (Command) FUNC_ID_ZW_GET_RANDOM: 0x01, 0x04, 0x00, 0x1c, 0x20, 0xc7
+2018-06-20 09:18:31.456 Detail, contrlr, Queuing (Command) FUNC_ID_SERIAL_API_GET_INIT_DATA: 0x01, 0x03, 0x00, 0x02, 0xfe
+2018-06-20 09:18:31.456 Detail, contrlr, Queuing (Command) FUNC_ID_SERIAL_API_SET_TIMEOUTS: 0x01, 0x05, 0x00, 0x06, 0x64, 0x0f, 0x97
+2018-06-20 09:18:31.456 Detail, contrlr, Queuing (Command) FUNC_ID_SERIAL_API_APPL_NODE_INFORMATION: 0x01, 0x07, 0x00, 0x03, 0x01, 0x02, 0x01, 0x00, 0xf9
+2018-06-20 09:18:31.456 Detail,   Expected reply was received
+2018-06-20 09:18:31.456 Detail,   Message transaction complete
+2018-06-20 09:18:31.456 Detail, 
+2018-06-20 09:18:31.456 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.456 Detail, 
+2018-06-20 09:18:31.456 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x56) - FUNC_ID_ZW_GET_SUC_NODE_ID: 0x01, 0x03, 0x00, 0x56, 0xaa
+2018-06-20 09:18:31.461 Detail, contrlr,   Received: 0x01, 0x04, 0x01, 0x56, 0x00, 0xac
+2018-06-20 09:18:31.461 Detail, 
+2018-06-20 09:18:31.461 Info, contrlr, Received reply to GET_SUC_NODE_ID.  Node ID = 0
+2018-06-20 09:18:31.461 Info, Controller Does not Support SUC - Cannot Setup Controller as SUC Node
+2018-06-20 09:18:31.461 Detail, Node172,   Expected reply was received
+2018-06-20 09:18:31.461 Detail, Node172,   Message transaction complete
+2018-06-20 09:18:31.461 Detail, 
+2018-06-20 09:18:31.461 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.461 Detail, 
+2018-06-20 09:18:31.461 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x1c) - FUNC_ID_ZW_GET_RANDOM: 0x01, 0x04, 0x00, 0x1c, 0x20, 0xc7
+2018-06-20 09:18:31.515 Detail, contrlr,   Received: 0x01, 0x25, 0x01, 0x1c, 0x01, 0x20, 0x2b, 0xc6, 0xba, 0x22, 0xb4, 0x45, 0xe5, 0x90, 0xfa, 0xdd, 0x7b, 0x57, 0x97, 0x8a, 0x93, 0xf1, 0x00, 0xd0, 0x6f, 0x7f, 0x0b, 0xbc, 0x94, 0x4b, 0x65, 0x9c, 0x7e, 0xe1, 0x1c, 0x30, 0x76, 0xc8, 0x3f
+2018-06-20 09:18:31.515 Detail, 
+2018-06-20 09:18:31.515 Info, contrlr, Received reply to FUNC_ID_ZW_GET_RANDOM: true
+2018-06-20 09:18:31.515 Detail, Node032,   Expected reply was received
+2018-06-20 09:18:31.515 Detail, Node032,   Message transaction complete
+2018-06-20 09:18:31.515 Detail, 
+2018-06-20 09:18:31.515 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.515 Detail, 
+2018-06-20 09:18:31.515 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x02) - FUNC_ID_SERIAL_API_GET_INIT_DATA: 0x01, 0x03, 0x00, 0x02, 0xfe
+2018-06-20 09:18:31.580 Detail, contrlr,   Received: 0x01, 0x25, 0x01, 0x02, 0x05, 0x00, 0x1d, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0xc7
+2018-06-20 09:18:31.580 Detail, 
+2018-06-20 09:18:31.580 Info, mgr,     Driver with Home ID of 0xd6454744 is now ready.
+2018-06-20 09:18:31.580 Info, 
+2018-06-20 09:18:31.580 Info, contrlr, Received reply to FUNC_ID_SERIAL_API_GET_INIT_DATA:
+2018-06-20 09:18:31.580 Info, contrlr,     Node 001 - New
+2018-06-20 09:18:31.581 Detail, Node001, AdvanceQueries queryPending=0 queryRetries=0 queryStage=None live=1
+2018-06-20 09:18:31.581 Detail, Node001, QueryStage_ProtocolInfo
+2018-06-20 09:18:31.581 Detail, Node001, Queuing (Query) Get Node Protocol Info (Node=1): 0x01, 0x04, 0x00, 0x41, 0x01, 0xbb
+2018-06-20 09:18:31.581 Detail, Node001, Queuing (Query) Query Stage Complete (ProtocolInfo)
+2018-06-20 09:18:31.581 Info, Node001, Initializing Node. New Node: false (false)
+2018-06-20 09:18:31.581 Info, contrlr,     Node 002 - New
+2018-06-20 09:18:31.581 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=None live=1
+2018-06-20 09:18:31.581 Detail, Node002, QueryStage_ProtocolInfo
+2018-06-20 09:18:31.581 Detail, Node002, Queuing (Query) Get Node Protocol Info (Node=2): 0x01, 0x04, 0x00, 0x41, 0x02, 0xb8
+2018-06-20 09:18:31.581 Detail, Node002, Queuing (Query) Query Stage Complete (ProtocolInfo)
+2018-06-20 09:18:31.581 Info, Node002, Initializing Node. New Node: false (false)
+2018-06-20 09:18:31.581 Detail,   Expected reply was received
+2018-06-20 09:18:31.581 Detail,   Message transaction complete
+2018-06-20 09:18:31.581 Detail, 
+2018-06-20 09:18:31.581 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.581 Detail, Node001, Notification: DriverReady
+2018-06-20 09:18:31.581 Detail, Node001, Notification: NodeNew
+2018-06-20 09:18:31.581 Detail, Node001, Notification: NodeAdded
+2018-06-20 09:18:31.581 Detail, Node002, Notification: NodeNew
+2018-06-20 09:18:31.581 Detail, Node002, Notification: NodeAdded
+2018-06-20 09:18:31.581 Error, mgr,     Manager::GetDriver failed - Home ID 0xe8001160 is unknown
+2018-06-20 09:18:31.581 Warning, Exception: Manager.cpp:373 - 100 - Invalid HomeId passed to GetDriver
+2018-06-20 09:18:31.581 Detail, 
+2018-06-20 09:18:31.581 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x06) - FUNC_ID_SERIAL_API_SET_TIMEOUTS: 0x01, 0x05, 0x00, 0x06, 0x64, 0x0f, 0x97
+2018-06-20 09:18:31.586 Detail, contrlr,   Received: 0x01, 0x05, 0x01, 0x06, 0x64, 0x0f, 0x96
+2018-06-20 09:18:31.586 Detail, 
+2018-06-20 09:18:31.586 Info, contrlr, Received reply to FUNC_ID_SERIAL_API_SET_TIMEOUTS
+2018-06-20 09:18:31.586 Detail, Node015,   Expected reply was received
+2018-06-20 09:18:31.586 Detail, Node015,   Message transaction complete
+2018-06-20 09:18:31.586 Detail, 
+2018-06-20 09:18:31.586 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.586 Detail, 
+2018-06-20 09:18:31.586 Info, contrlr, Sending (Command) message (Callback ID=0x00, Expected Reply=0x00) - FUNC_ID_SERIAL_API_APPL_NODE_INFORMATION: 0x01, 0x07, 0x00, 0x03, 0x01, 0x02, 0x01, 0x00, 0xf9
+2018-06-20 09:18:31.591 Detail, contrlr, Removing current message
+2018-06-20 09:18:31.591 Detail, 
+2018-06-20 09:18:31.591 Info, Node001, Sending (Query) message (Callback ID=0x00, Expected Reply=0x41) - Get Node Protocol Info (Node=1): 0x01, 0x04, 0x00, 0x41, 0x01, 0xbb
+2018-06-20 09:18:31.596 Detail, Node001,   Received: 0x01, 0x09, 0x01, 0x41, 0x93, 0x16, 0x01, 0x02, 0x02, 0x01, 0x33
+2018-06-20 09:18:31.596 Detail, 
+2018-06-20 09:18:31.596 Info, Node001, Received reply to FUNC_ID_ZW_GET_NODE_PROTOCOL_INFO
+2018-06-20 09:18:31.596 Info, Node001,   Protocol Info for Node 1:
+2018-06-20 09:18:31.596 Info, Node001,     Listening     = true
+2018-06-20 09:18:31.597 Info, Node001,     Beaming       = true
+2018-06-20 09:18:31.597 Info, Node001,     Routing       = false
+2018-06-20 09:18:31.597 Info, Node001,     Max Baud Rate = 40000
+2018-06-20 09:18:31.597 Info, Node001,     Version       = 4
+2018-06-20 09:18:31.597 Info, Node001,     Security      = false
+2018-06-20 09:18:31.597 Info, Node001,   Basic device class    (0x02) - Static Controller
+2018-06-20 09:18:31.597 Info, Node001,   Generic device Class  (0x02) - Static Controller
+2018-06-20 09:18:31.597 Info, Node001,   Specific device class (0x01) - Static PC Controller
+2018-06-20 09:18:31.597 Info, Node001,     COMMAND_CLASS_BASIC is not mapped
+2018-06-20 09:18:31.597 Info, Node001,   Mandatory Command Classes for Node 1:
+2018-06-20 09:18:31.597 Info, Node001,     None
+2018-06-20 09:18:31.597 Info, Node001,   Mandatory Command Classes controlled by Node 1:
+2018-06-20 09:18:31.597 Info, Node001,     COMMAND_CLASS_BASIC
+2018-06-20 09:18:31.597 Detail, Node022,   Expected reply was received
+2018-06-20 09:18:31.598 Detail, Node022,   Message transaction complete
+2018-06-20 09:18:31.598 Detail, 
+2018-06-20 09:18:31.598 Detail, Node001, Removing current message
+2018-06-20 09:18:31.598 Detail, Node001, Notification: NodeProtocolInfo
+2018-06-20 09:18:31.598 Detail, Node001, Notification: ValueAdded
+2018-06-20 09:18:31.598 Detail, Node001, Query Stage Complete (ProtocolInfo)
+2018-06-20 09:18:31.598 Detail, Node001, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Probe live=1
+2018-06-20 09:18:31.598 Detail, Node001, QueryStage_Probe
+2018-06-20 09:18:31.598 Detail, Node001, QueryStage_WakeUp
+2018-06-20 09:18:31.598 Detail, Node001, QueryStage_ManufacturerSpecific1
+2018-06-20 09:18:31.598 Detail, Node001, Load Controller Manufacturer Specific Config
+2018-06-20 09:18:31.601 Info, Product name collision: VRS15-1LZ Switch type 301 id 209 manufacturerid 1d, collides with VRS15-1LZ Binary Scene Switch, type 301 id 209 manufacturerid 1d
+2018-06-20 09:18:31.601 Info, Product name collision: VRF01-1LZ Multilevel Scene Switch - 1.5A Fan type 1001 id 209 manufacturerid 1d, collides with VRF01-1LZ Quiet Fan Speed Control, type 1001 id 209 manufacturerid 1d
+2018-06-20 09:18:31.602 Info, Node001,   Opening config param file /usr/local/etc/openzwave/aeotec/zw090.xml
+2018-06-20 09:18:31.602 Detail, Node001, QueryStage_NodePlusInfo
+2018-06-20 09:18:31.602 Detail, Node001, QueryStage_SecurityReport
+2018-06-20 09:18:31.602 Detail, Node001, QueryStage_ManufacturerSpecific2
+2018-06-20 09:18:31.602 Detail, Node001, QueryStage_Versions
+2018-06-20 09:18:31.602 Detail, Node001, QueryStage_Instances
+2018-06-20 09:18:31.602 Info, Node001, Essential node queries are complete
+2018-06-20 09:18:31.602 Detail, Node001, QueryStage_Static
+2018-06-20 09:18:31.602 Detail, Node001, QueryStage_Associations
+2018-06-20 09:18:31.602 Detail, Node001, QueryStage_Neighbors
+2018-06-20 09:18:31.602 Detail, Requesting routing info (neighbor list) for Node 1
+2018-06-20 09:18:31.602 Detail, Node001, Queuing (Command) Get Routing Info (Node=1): 0x01, 0x07, 0x00, 0x80, 0x01, 0x00, 0x00, 0x03, 0x7a
+2018-06-20 09:18:31.602 Detail, Node001, Queuing (Query) Query Stage Complete (Neighbors)
+2018-06-20 09:18:31.602 Detail, Node001, Notification: EssentialNodeQueriesComplete
+2018-06-20 09:18:31.602 Detail, 
+2018-06-20 09:18:31.602 Info, Node001, Sending (Command) message (Callback ID=0x00, Expected Reply=0x80) - Get Routing Info (Node=1): 0x01, 0x07, 0x00, 0x80, 0x01, 0x00, 0x00, 0x03, 0x7a
+2018-06-20 09:18:31.607 Detail, Node001,   Received: 0x01, 0x20, 0x01, 0x80, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x5c
+2018-06-20 09:18:31.607 Detail, 
+2018-06-20 09:18:31.607 Info, Node001, Received reply to FUNC_ID_ZW_GET_ROUTING_INFO
+2018-06-20 09:18:31.607 Info, Node001,     Neighbors of this node are:
+2018-06-20 09:18:31.607 Info, Node001,     Node 2
+2018-06-20 09:18:31.607 Detail,   Expected reply was received
+2018-06-20 09:18:31.607 Detail,   Message transaction complete
+2018-06-20 09:18:31.607 Detail, 
+2018-06-20 09:18:31.607 Detail, Node001, Removing current message
+2018-06-20 09:18:31.607 Detail, 
+2018-06-20 09:18:31.607 Info, Node002, Sending (Query) message (Callback ID=0x00, Expected Reply=0x41) - Get Node Protocol Info (Node=2): 0x01, 0x04, 0x00, 0x41, 0x02, 0xb8
+2018-06-20 09:18:31.611 Detail, Node002,   Received: 0x01, 0x09, 0x01, 0x41, 0x53, 0x9c, 0x01, 0x04, 0x21, 0x01, 0x5c
+2018-06-20 09:18:31.611 Detail, 
+2018-06-20 09:18:31.611 Info, Node002, Received reply to FUNC_ID_ZW_GET_NODE_PROTOCOL_INFO
+2018-06-20 09:18:31.611 Info, Node002,   Protocol Info for Node 2:
+2018-06-20 09:18:31.611 Info, Node002,     Listening     = false
+2018-06-20 09:18:31.611 Info, Node002,     Frequent      = false
+2018-06-20 09:18:31.611 Info, Node002,     Beaming       = true
+2018-06-20 09:18:31.611 Info, Node002,     Routing       = true
+2018-06-20 09:18:31.611 Info, Node002,     Max Baud Rate = 40000
+2018-06-20 09:18:31.611 Info, Node002,     Version       = 4
+2018-06-20 09:18:31.611 Info, Node002,     Security      = false
+2018-06-20 09:18:31.611 Info, Node002,   Basic device class    (0x04) - Routing Slave
+2018-06-20 09:18:31.611 Info, Node002,   Generic device Class  (0x21) - Multilevel Sensor
+2018-06-20 09:18:31.611 Info, Node002,   Specific device class (0x01) - Routing Multilevel Sensor
+2018-06-20 09:18:31.611 Info, Node002,     COMMAND_CLASS_BASIC will be mapped to COMMAND_CLASS_SENSOR_MULTILEVEL
+2018-06-20 09:18:31.611 Info, Node002,   Mandatory Command Classes for Node 2:
+2018-06-20 09:18:31.611 Info, Node002,     COMMAND_CLASS_SENSOR_MULTILEVEL
+2018-06-20 09:18:31.611 Info, Node002,     COMMAND_CLASS_WAKE_UP
+2018-06-20 09:18:31.611 Info, Node002,   Mandatory Command Classes controlled by Node 2:
+2018-06-20 09:18:31.611 Info, Node002,     COMMAND_CLASS_BASIC
+2018-06-20 09:18:31.611 Detail, Node156,   Expected reply was received
+2018-06-20 09:18:31.611 Detail, Node156,   Message transaction complete
+2018-06-20 09:18:31.611 Detail, 
+2018-06-20 09:18:31.611 Detail, Node002, Removing current message
+2018-06-20 09:18:31.611 Detail, Node002, Notification: NodeProtocolInfo
+2018-06-20 09:18:31.611 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:18:31.611 Detail, Node002, Query Stage Complete (ProtocolInfo)
+2018-06-20 09:18:31.611 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Probe live=1
+2018-06-20 09:18:31.611 Detail, Node002, QueryStage_Probe
+2018-06-20 09:18:31.611 Info, Node002, NoOperation::Set - Routing=true
+2018-06-20 09:18:31.611 Detail, Node002, Queuing (NoOp) NoOperation_Set (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x00, 0x00, 0x25, 0x0a, 0xca
+2018-06-20 09:18:31.611 Detail, Node002, Queuing (Query) Query Stage Complete (Probe)
+2018-06-20 09:18:31.612 Detail, 
+2018-06-20 09:18:31.612 Info, Node002, Sending (NoOp) message (Callback ID=0x0a, Expected Reply=0x13) - NoOperation_Set (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x00, 0x00, 0x25, 0x0a, 0xca
+2018-06-20 09:18:31.620 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:18:31.620 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:18:34.898 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x05, 0x42, 0x16, 0x83, 0x15
+2018-06-20 09:18:34.899 Detail, 
+2018-06-20 09:18:34.899 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Relative Humidity: value=57.63%
+2018-06-20 09:18:34.899 Detail, Node002, Initial read of value
+2018-06-20 09:18:34.899 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:18:34.899 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:18:35.881 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x0a, 0x01, 0x01, 0xaa, 0x4b
+2018-06-20 09:18:35.881 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x0a received (expected 0x0a)
+2018-06-20 09:18:35.881 Info, Node002, WARNING: ZW_SEND_DATA failed. No ACK received - device may be asleep.
+2018-06-20 09:18:35.881 Info, Node002,   Node 2 has been marked as asleep
+2018-06-20 09:18:35.881 Info, Node002, Node not responding - moving QueryStageComplete command to Wake-Up queue
+2018-06-20 09:18:35.881 Detail, Node002, Notification: Notification - NoOperation
+2018-06-20 09:18:35.881 Detail, Node002, Notification: Notification - Node Asleep
+2018-06-20 09:18:35.881 Detail, Node001, Query Stage Complete (Neighbors)
+2018-06-20 09:18:35.881 Detail, Node001, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Session live=1
+2018-06-20 09:18:35.881 Detail, Node001, QueryStage_Session
+2018-06-20 09:18:35.881 Detail, Node001, QueryStage_Dynamic
+2018-06-20 09:18:35.881 Detail, Node001, QueryStage_Configuration
+2018-06-20 09:18:35.881 Detail, Node001, QueryStage_Complete
+2018-06-20 09:18:35.881 Warning, CheckCompletedNodeQueries m_allNodesQueried=0 m_awakeNodesQueried=0
+2018-06-20 09:18:35.881 Warning, CheckCompletedNodeQueries all=0, deadFound=0 sleepingOnly=1
+2018-06-20 09:18:35.881 Info,          Node query processing complete except for sleeping nodes.
+2018-06-20 09:18:35.881 Detail, Node001, Notification: NodeQueriesComplete
+2018-06-20 09:18:35.881 Detail, contrlr, Notification: AwakeNodesQueried
+2018-06-20 09:18:35.881 Error, mgr,     Manager::GetDriver failed - Home ID 0xef21dc40 is unknown
+2018-06-20 09:18:35.881 Warning, Exception: Manager.cpp:373 - 100 - Invalid HomeId passed to GetDriver
+2018-06-20 09:18:35.881 Error, mgr,     Manager::GetDriver failed - Home ID 0xef21dc40 is unknown
+2018-06-20 09:18:35.881 Warning, Exception: Manager.cpp:373 - 100 - Invalid HomeId passed to GetDriver
+2018-06-20 09:18:55.322 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x05, 0x42, 0x14, 0x00, 0x94
+2018-06-20 09:18:55.322 Detail, 
+2018-06-20 09:18:55.322 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Relative Humidity: value=51.20%
+2018-06-20 09:18:55.322 Detail, Node002, Refreshed Value: old value=57.63, new value=51.20, type=decimal
+2018-06-20 09:18:55.322 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:18:55.322 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:00.191 Detail, Node002,   Received: 0x01, 0x0f, 0x00, 0x04, 0x00, 0x02, 0x09, 0x71, 0x05, 0x00, 0x00, 0x00, 0xff, 0x07, 0x03, 0x00, 0x70
+2018-06-20 09:19:00.191 Detail, 
+2018-06-20 09:19:00.191 Info, Node002, ApplicationCommandHandler - Unhandled Command Class 0x71
+2018-06-20 09:19:02.544 Detail, Node002,   Received: 0x01, 0x08, 0x00, 0x04, 0x00, 0x02, 0x02, 0x84, 0x07, 0x70
+2018-06-20 09:19:02.544 Detail, 
+2018-06-20 09:19:02.544 Info, Node002, Received Wakeup Notification from node 2
+2018-06-20 09:19:02.544 Info, Node002,   Node 2 has been marked as awake
+2018-06-20 09:19:02.544 Detail, Node002, Queuing (Query) Query Stage Complete (Probe)
+2018-06-20 09:19:02.544 Detail, Node002, Notification: Notification - Node Awake
+2018-06-20 09:19:02.544 Detail, Node002, Query Stage Complete (Probe)
+2018-06-20 09:19:02.544 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=WakeUp live=1
+2018-06-20 09:19:02.544 Detail, Node002, QueryStage_WakeUp
+2018-06-20 09:19:02.544 Detail, Node002, Queuing (WakeUp) WakeUpCmd_IntervalGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x05, 0x25, 0x0b, 0x4a
+2018-06-20 09:19:02.544 Detail, Node002, Queuing (Query) Query Stage Complete (WakeUp)
+2018-06-20 09:19:02.544 Detail, 
+2018-06-20 09:19:02.544 Info, Node002, Sending (WakeUp) message (Callback ID=0x0b, Expected Reply=0x04) - WakeUpCmd_IntervalGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x05, 0x25, 0x0b, 0x4a
+2018-06-20 09:19:02.553 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.553 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.567 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x0b, 0x00, 0x00, 0x02, 0xe2
+2018-06-20 09:19:02.567 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x0b received (expected 0x0b)
+2018-06-20 09:19:02.567 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:02.567 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.577 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x84, 0x06, 0x00, 0x07, 0x08, 0x01, 0x7f
+2018-06-20 09:19:02.577 Detail, 
+2018-06-20 09:19:02.577 Info, Node002, Response RTT 33 Average Response RTT 33
+2018-06-20 09:19:02.577 Info, Node002, Received Wakeup Interval report from node 2: Interval=1800, Target Node=1
+2018-06-20 09:19:02.577 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.577 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.577 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.577 Detail, 
+2018-06-20 09:19:02.577 Detail, Node002, Removing current message
+2018-06-20 09:19:02.577 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.577 Detail, Node002, Query Stage Complete (WakeUp)
+2018-06-20 09:19:02.577 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=ManufacturerSpecific1 live=1
+2018-06-20 09:19:02.577 Detail, Node002, QueryStage_ManufacturerSpecific1
+2018-06-20 09:19:02.577 Detail, Node002, Checking for ManufacturerSpecific CC and Requesting values if present on this node
+2018-06-20 09:19:02.577 Detail, Node002, QueryStage_NodeInfo
+2018-06-20 09:19:02.577 Detail, Node002, Queuing (Query) Request Node Info (Node=2): 0x01, 0x04, 0x00, 0x60, 0x02, 0x99
+2018-06-20 09:19:02.577 Detail, Node002, Queuing (Query) Query Stage Complete (NodeInfo)
+2018-06-20 09:19:02.577 Detail, 
+2018-06-20 09:19:02.577 Info, Node002, Sending (Query) message (Callback ID=0x00, Expected Reply=0x49) - Request Node Info (Node=2): 0x01, 0x04, 0x00, 0x60, 0x02, 0x99
+2018-06-20 09:19:02.585 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x60, 0x01, 0x9b
+2018-06-20 09:19:02.585 Detail, 
+2018-06-20 09:19:02.585 Info, Node155, FUNC_ID_ZW_REQUEST_NODE_INFO Request successful.
+2018-06-20 09:19:02.612 Detail, Node002,   Received: 0x01, 0x19, 0x00, 0x49, 0x84, 0x02, 0x13, 0x04, 0x21, 0x01, 0x5e, 0x80, 0x71, 0x85, 0x70, 0x72, 0x86, 0x30, 0x31, 0x84, 0x59, 0x73, 0x5a, 0x8f, 0x98, 0x7a, 0x28
+2018-06-20 09:19:02.612 Detail, 
+2018-06-20 09:19:02.612 Info, Node002, UPDATE_STATE_NODE_INFO_RECEIVED from node 2
+2018-06-20 09:19:02.612 Info, Node002,   Optional command classes for node 2:
+2018-06-20 09:19:02.612 Info, Node002,     COMMAND_CLASS_ZWAVE_PLUS_INFO
+2018-06-20 09:19:02.612 Info, Node002,     COMMAND_CLASS_BATTERY
+2018-06-20 09:19:02.612 Info, Node002,     COMMAND_CLASS_ALARM
+2018-06-20 09:19:02.612 Info, Node002,     COMMAND_CLASS_ASSOCIATION
+2018-06-20 09:19:02.612 Info, Node002,     COMMAND_CLASS_CONFIGURATION
+2018-06-20 09:19:02.612 Info, Node002,     COMMAND_CLASS_MANUFACTURER_SPECIFIC
+2018-06-20 09:19:02.612 Info, Node002,     COMMAND_CLASS_VERSION
+2018-06-20 09:19:02.612 Info, Node002,     COMMAND_CLASS_SENSOR_BINARY
+2018-06-20 09:19:02.613 Info, Node002,     COMMAND_CLASS_SENSOR_MULTILEVEL (Existing)
+2018-06-20 09:19:02.613 Info, Node002,     COMMAND_CLASS_WAKE_UP (Existing)
+2018-06-20 09:19:02.613 Info, Node002,   CommandClass 0x59 - NOT REQUIRED
+2018-06-20 09:19:02.613 Info, Node002,     COMMAND_CLASS_POWERLEVEL
+2018-06-20 09:19:02.613 Info, Node002,     COMMAND_CLASS_DEVICE_RESET_LOCALLY
+2018-06-20 09:19:02.613 Info, Node002,     COMMAND_CLASS_MULTI_CMD
+2018-06-20 09:19:02.613 Info, Node002,     COMMAND_CLASS_SECURITY (Disabled - Network Key Not Set)
+2018-06-20 09:19:02.613 Info, Node002,   CommandClass 0x7a - NOT REQUIRED
+2018-06-20 09:19:02.613 Detail, Node002, AdvanceQueries queryPending=1 queryRetries=0 queryStage=NodeInfo live=1
+2018-06-20 09:19:02.613 Detail, Node002,   Expected reply was received
+2018-06-20 09:19:02.613 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.613 Detail, 
+2018-06-20 09:19:02.613 Detail, Node002, Removing current message
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.613 Detail, Node002, Query Stage Complete (NodeInfo)
+2018-06-20 09:19:02.613 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=NodePlusInfo live=1
+2018-06-20 09:19:02.613 Detail, Node002, QueryStage_NodePlusInfo
+2018-06-20 09:19:02.613 Detail, Node002, Queuing (Query) ZWavePlusInfoCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x5e, 0x01, 0x25, 0x0c, 0x93
+2018-06-20 09:19:02.613 Detail, Node002, Queuing (Query) Query Stage Complete (NodePlusInfo)
+2018-06-20 09:19:02.613 Detail, 
+2018-06-20 09:19:02.613 Info, Node002, Sending (Query) message (Callback ID=0x0c, Expected Reply=0x04) - ZWavePlusInfoCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x5e, 0x01, 0x25, 0x0c, 0x93
+2018-06-20 09:19:02.621 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.621 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.637 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x0c, 0x00, 0x00, 0x02, 0xe5
+2018-06-20 09:19:02.637 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x0c received (expected 0x0c)
+2018-06-20 09:19:02.637 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:02.637 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.647 Detail, Node002,   Received: 0x01, 0x0f, 0x00, 0x04, 0x00, 0x02, 0x09, 0x5e, 0x02, 0x01, 0x06, 0x00, 0x0d, 0x01, 0x0d, 0x01, 0xa4
+2018-06-20 09:19:02.647 Detail, 
+2018-06-20 09:19:02.647 Info, Node002, Response RTT 33 Average Response RTT 33
+2018-06-20 09:19:02.647 Info, Node002, ZWave+ Info Received from Node 2
+2018-06-20 09:19:02.647 Info, Node002,   Zwave+ Node Type  (0x00) - Z-Wave+ node. Mandatory Command Classes:
+2018-06-20 09:19:02.647 Info, Node002,     NONE
+2018-06-20 09:19:02.647 Info, Node002,   Zwave+ Device Type  (0xd01) - Air Temperature Sensor. Mandatory Command Classes:
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_DEVICE_RESET_LOCALLY
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_ZWAVE_PLUS_INFO
+2018-06-20 09:19:02.647 Info, Node002,     0x59 (Not Supported)
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_MANUFACTURER_SPECIFIC
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_POWERLEVEL
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_ASSOCIATION
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_VERSION
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_SENSOR_BINARY
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_SENSOR_MULTILEVEL
+2018-06-20 09:19:02.647 Info, Node002,   ZWave+ Role Type  (0x21) - Reporting Sleeping Slave
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_DEVICE_RESET_LOCALLY
+2018-06-20 09:19:02.647 Info, Node002,     COMMAND_CLASS_WAKE_UP
+2018-06-20 09:19:02.647 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.647 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.647 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.647 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.647 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.647 Detail, 
+2018-06-20 09:19:02.647 Detail, Node002, Removing current message
+2018-06-20 09:19:02.647 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.647 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.647 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.647 Detail, Node002, Query Stage Complete (NodePlusInfo)
+2018-06-20 09:19:02.647 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=SecurityReport live=1
+2018-06-20 09:19:02.647 Detail, Node002, QueryStage_SecurityReport
+2018-06-20 09:19:02.647 Detail, Node002, QueryStage_ManufacturerSpecific2
+2018-06-20 09:19:02.647 Detail, Node002, Queuing (Query) ManufacturerSpecificCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x72, 0x04, 0x25, 0x0d, 0xbb
+2018-06-20 09:19:02.647 Detail, Node002, Queuing (Query) Query Stage Complete (ManufacturerSpecific2)
+2018-06-20 09:19:02.647 Detail, 
+2018-06-20 09:19:02.647 Info, Node002, Sending (Query) message (Callback ID=0x0d, Expected Reply=0x04) - ManufacturerSpecificCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x72, 0x04, 0x25, 0x0d, 0xbb
+2018-06-20 09:19:02.656 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.656 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.671 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x0d, 0x00, 0x00, 0x02, 0xe4
+2018-06-20 09:19:02.671 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x0d received (expected 0x0d)
+2018-06-20 09:19:02.671 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:02.671 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.681 Detail, Node002,   Received: 0x01, 0x0e, 0x00, 0x04, 0x00, 0x02, 0x08, 0x72, 0x05, 0x01, 0x3c, 0x00, 0x02, 0x00, 0x20, 0x97
+2018-06-20 09:19:02.681 Detail, 
+2018-06-20 09:19:02.681 Info, Node002, Response RTT 34 Average Response RTT 33
+2018-06-20 09:19:02.681 Info, Node002,   Opening config param file /usr/local/etc/openzwave/philio/phpat02.xml
+2018-06-20 09:19:02.682 Info, Node002, Received manufacturer specific report from node 2: Manufacturer=Philio Technology Corporation, Product=PH-PAT02-B.eu Multisensor 2in1
+2018-06-20 09:19:02.682 Info, Node002, Node Identity Codes: 013c:0002:0020
+2018-06-20 09:19:02.682 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.682 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.682 Detail, 
+2018-06-20 09:19:02.682 Detail, Node002, Removing current message
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.682 Detail, Node002, Notification: Group
+2018-06-20 09:19:02.682 Detail, Node002, Notification: Group
+2018-06-20 09:19:02.682 Detail, Node002, Notification: NodeNaming
+2018-06-20 09:19:02.682 Detail, Node002, Query Stage Complete (ManufacturerSpecific2)
+2018-06-20 09:19:02.682 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Versions live=1
+2018-06-20 09:19:02.682 Detail, Node002, QueryStage_Versions
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions for COMMAND_CLASS_NO_OPERATION
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions for COMMAND_CLASS_BASIC
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions for COMMAND_CLASS_SENSOR_BINARY
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions for COMMAND_CLASS_SENSOR_MULTILEVEL
+2018-06-20 09:19:02.682 Info, Node002, 	ok
+2018-06-20 09:19:02.682 Detail, Node002, Queuing (Send) VersionCmd_CommandClassGet (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x86, 0x13, 0x31, 0x25, 0x0e, 0x68
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions for COMMAND_CLASS_DEVICE_RESET_LOCALLY
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions for COMMAND_CLASS_ZWAVE_PLUS_INFO
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions for COMMAND_CLASS_CONFIGURATION
+2018-06-20 09:19:02.682 Info, Node002, Requesting Versions for COMMAND_CLASS_ALARM
+2018-06-20 09:19:02.683 Info, Node002, 	ok
+2018-06-20 09:19:02.683 Detail, Node002, Queuing (Send) VersionCmd_CommandClassGet (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x86, 0x13, 0x71, 0x25, 0x0f, 0x29
+2018-06-20 09:19:02.683 Info, Node002, Requesting Versions for COMMAND_CLASS_MANUFACTURER_SPECIFIC
+2018-06-20 09:19:02.683 Info, Node002, Requesting Versions for COMMAND_CLASS_POWERLEVEL
+2018-06-20 09:19:02.683 Info, Node002, Requesting Versions for COMMAND_CLASS_BATTERY
+2018-06-20 09:19:02.683 Info, Node002, Requesting Versions for COMMAND_CLASS_WAKE_UP
+2018-06-20 09:19:02.683 Info, Node002, 	ok
+2018-06-20 09:19:02.683 Detail, Node002, Queuing (Send) VersionCmd_CommandClassGet (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x86, 0x13, 0x84, 0x25, 0x10, 0xc3
+2018-06-20 09:19:02.683 Info, Node002, Requesting Versions for COMMAND_CLASS_ASSOCIATION
+2018-06-20 09:19:02.683 Info, Node002, Requesting Versions for COMMAND_CLASS_VERSION
+2018-06-20 09:19:02.683 Info, Node002, Requesting Versions for COMMAND_CLASS_MULTI_CMD
+2018-06-20 09:19:02.683 Detail, Node002, Queuing (Query) Query Stage Complete (Versions)
+2018-06-20 09:19:02.683 Detail, 
+2018-06-20 09:19:02.683 Info, Node002, Sending (Send) message (Callback ID=0x0e, Expected Reply=0x04) - VersionCmd_CommandClassGet (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x86, 0x13, 0x31, 0x25, 0x0e, 0x68
+2018-06-20 09:19:02.690 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.690 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.705 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x0e, 0x00, 0x00, 0x02, 0xe7
+2018-06-20 09:19:02.705 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x0e received (expected 0x0e)
+2018-06-20 09:19:02.705 Info, Node002, Request RTT 21 Average Request RTT 22
+2018-06-20 09:19:02.705 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.715 Detail, Node002,   Received: 0x01, 0x0a, 0x00, 0x04, 0x00, 0x02, 0x04, 0x86, 0x14, 0x31, 0x05, 0x51
+2018-06-20 09:19:02.715 Detail, 
+2018-06-20 09:19:02.715 Info, Node002, Response RTT 32 Average Response RTT 32
+2018-06-20 09:19:02.715 Info, Node002, Received Command Class Version report from node 2: CommandClass=COMMAND_CLASS_SENSOR_MULTILEVEL, Version=5
+2018-06-20 09:19:02.715 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.715 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.715 Detail, 
+2018-06-20 09:19:02.715 Detail, Node002, Removing current message
+2018-06-20 09:19:02.715 Detail, 
+2018-06-20 09:19:02.715 Info, Node002, Sending (Send) message (Callback ID=0x0f, Expected Reply=0x04) - VersionCmd_CommandClassGet (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x86, 0x13, 0x71, 0x25, 0x0f, 0x29
+2018-06-20 09:19:02.724 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.724 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.739 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x0f, 0x00, 0x00, 0x02, 0xe6
+2018-06-20 09:19:02.739 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x0f received (expected 0x0f)
+2018-06-20 09:19:02.739 Info, Node002, Request RTT 24 Average Request RTT 23
+2018-06-20 09:19:02.739 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.749 Detail, Node002,   Received: 0x01, 0x0a, 0x00, 0x04, 0x00, 0x02, 0x04, 0x86, 0x14, 0x71, 0x04, 0x10
+2018-06-20 09:19:02.749 Detail, 
+2018-06-20 09:19:02.749 Info, Node002, Response RTT 34 Average Response RTT 33
+2018-06-20 09:19:02.749 Info, Node002, Received Command Class Version report from node 2: CommandClass=COMMAND_CLASS_ALARM, Version=4
+2018-06-20 09:19:02.749 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.749 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.749 Detail, 
+2018-06-20 09:19:02.749 Detail, Node002, Removing current message
+2018-06-20 09:19:02.749 Detail, 
+2018-06-20 09:19:02.749 Info, Node002, Sending (Send) message (Callback ID=0x10, Expected Reply=0x04) - VersionCmd_CommandClassGet (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x86, 0x13, 0x84, 0x25, 0x10, 0xc3
+2018-06-20 09:19:02.759 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.759 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.774 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x10, 0x00, 0x00, 0x02, 0xf9
+2018-06-20 09:19:02.774 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x10 received (expected 0x10)
+2018-06-20 09:19:02.774 Info, Node002, Request RTT 24 Average Request RTT 23
+2018-06-20 09:19:02.774 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.783 Detail, Node002,   Received: 0x01, 0x0a, 0x00, 0x04, 0x00, 0x02, 0x04, 0x86, 0x14, 0x84, 0x02, 0xe3
+2018-06-20 09:19:02.783 Detail, 
+2018-06-20 09:19:02.783 Info, Node002, Response RTT 33 Average Response RTT 33
+2018-06-20 09:19:02.783 Info, Node002, Received Command Class Version report from node 2: CommandClass=COMMAND_CLASS_WAKE_UP, Version=2
+2018-06-20 09:19:02.783 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.783 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.783 Detail, 
+2018-06-20 09:19:02.783 Detail, Node002, Removing current message
+2018-06-20 09:19:02.783 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.783 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.783 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.783 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.783 Detail, Node002, Query Stage Complete (Versions)
+2018-06-20 09:19:02.783 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Instances live=1
+2018-06-20 09:19:02.783 Detail, Node002, QueryStage_Instances
+2018-06-20 09:19:02.783 Info, Node002, Essential node queries are complete
+2018-06-20 09:19:02.783 Detail, Node002, QueryStage_Static
+2018-06-20 09:19:02.783 Detail, Node002, Queuing (Query) SensorMultilevelCmd_SupportedGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x31, 0x01, 0x25, 0x11, 0xe1
+2018-06-20 09:19:02.783 Detail, Node002, Queuing (Query) AlarmCmd_SupportedGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x71, 0x07, 0x25, 0x12, 0xa4
+2018-06-20 09:19:02.783 Detail, Node002, Queuing (Query) WakeUpCmd_IntervalCapabilityGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x09, 0x25, 0x13, 0x5e
+2018-06-20 09:19:02.783 Detail, Node002, Queuing (Query) AssociationCmd_GroupingsGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x85, 0x05, 0x25, 0x14, 0x54
+2018-06-20 09:19:02.783 Detail, Node002, Queuing (Query) VersionCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x86, 0x11, 0x25, 0x15, 0x42
+2018-06-20 09:19:02.783 Detail, Node002, Queuing (Query) Query Stage Complete (Static)
+2018-06-20 09:19:02.783 Detail, Node002, Notification: EssentialNodeQueriesComplete
+2018-06-20 09:19:02.783 Detail, 
+2018-06-20 09:19:02.783 Info, Node002, Sending (Query) message (Callback ID=0x11, Expected Reply=0x04) - SensorMultilevelCmd_SupportedGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x31, 0x01, 0x25, 0x11, 0xe1
+2018-06-20 09:19:02.791 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.791 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.807 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x11, 0x00, 0x00, 0x02, 0xf8
+2018-06-20 09:19:02.807 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x11 received (expected 0x11)
+2018-06-20 09:19:02.807 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:02.807 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.815 Detail, Node002,   Received: 0x01, 0x09, 0x00, 0x04, 0x00, 0x02, 0x03, 0x31, 0x02, 0x11, 0xd1
+2018-06-20 09:19:02.815 Detail, 
+2018-06-20 09:19:02.815 Info, Node002, Response RTT 31 Average Response RTT 32
+2018-06-20 09:19:02.815 Info, Node002, Received SensorMultiLevel supported report from node 2: Temperature, Relative Humidity
+2018-06-20 09:19:02.815 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.815 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.815 Detail, 
+2018-06-20 09:19:02.815 Detail, Node002, Removing current message
+2018-06-20 09:19:02.815 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.815 Detail, 
+2018-06-20 09:19:02.815 Info, Node002, Sending (Query) message (Callback ID=0x12, Expected Reply=0x04) - AlarmCmd_SupportedGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x71, 0x07, 0x25, 0x12, 0xa4
+2018-06-20 09:19:02.824 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.824 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.839 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x12, 0x00, 0x00, 0x02, 0xfb
+2018-06-20 09:19:02.839 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x12 received (expected 0x12)
+2018-06-20 09:19:02.839 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:02.839 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.848 Detail, Node002,   Received: 0x01, 0x0a, 0x00, 0x04, 0x00, 0x02, 0x04, 0x71, 0x08, 0x01, 0x80, 0x0f
+2018-06-20 09:19:02.848 Detail, 
+2018-06-20 09:19:02.848 Info, Node002, Response RTT 32 Average Response RTT 32
+2018-06-20 09:19:02.848 Info, Node002, Received supported alarm types
+2018-06-20 09:19:02.848 Info, Node002,     Added alarm SourceNodeId
+2018-06-20 09:19:02.848 Info, Node002,     Added alarm type: Burglar
+2018-06-20 09:19:02.848 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.848 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.848 Detail, 
+2018-06-20 09:19:02.848 Detail, Node002, Removing current message
+2018-06-20 09:19:02.848 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.848 Detail, Node002, Notification: ValueAdded
+2018-06-20 09:19:02.848 Detail, 
+2018-06-20 09:19:02.848 Info, Node002, Sending (Query) message (Callback ID=0x13, Expected Reply=0x04) - WakeUpCmd_IntervalCapabilityGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x09, 0x25, 0x13, 0x5e
+2018-06-20 09:19:02.857 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.857 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.871 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x13, 0x00, 0x00, 0x01, 0xf9
+2018-06-20 09:19:02.871 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x13 received (expected 0x13)
+2018-06-20 09:19:02.871 Info, Node002, Request RTT 22 Average Request RTT 22
+2018-06-20 09:19:02.871 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.883 Detail, Node002,   Received: 0x01, 0x14, 0x00, 0x04, 0x00, 0x02, 0x0e, 0x84, 0x0a, 0x00, 0x07, 0x08, 0x06, 0x97, 0x80, 0x01, 0x51, 0x80, 0x00, 0x07, 0x08, 0xac
+2018-06-20 09:19:02.883 Detail, 
+2018-06-20 09:19:02.883 Info, Node002, Response RTT 34 Average Response RTT 33
+2018-06-20 09:19:02.883 Info, Node002, Received Wakeup Interval Capability report from node 2: Min Interval=1800, Max Interval=432000, Default Interval=86400, Interval Step=1800
+2018-06-20 09:19:02.883 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.883 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.883 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.883 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.883 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.883 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.883 Detail, 
+2018-06-20 09:19:02.883 Detail, Node002, Removing current message
+2018-06-20 09:19:02.883 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.883 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.884 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.884 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.884 Detail, 
+2018-06-20 09:19:02.884 Info, Node002, Sending (Query) message (Callback ID=0x14, Expected Reply=0x04) - AssociationCmd_GroupingsGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x85, 0x05, 0x25, 0x14, 0x54
+2018-06-20 09:19:02.891 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.891 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.907 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x14, 0x00, 0x00, 0x02, 0xfd
+2018-06-20 09:19:02.907 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x14 received (expected 0x14)
+2018-06-20 09:19:02.907 Info, Node002, Request RTT 23 Average Request RTT 22
+2018-06-20 09:19:02.907 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.916 Detail, Node002,   Received: 0x01, 0x09, 0x00, 0x04, 0x00, 0x02, 0x03, 0x85, 0x06, 0x01, 0x71
+2018-06-20 09:19:02.916 Detail, 
+2018-06-20 09:19:02.916 Info, Node002, Response RTT 31 Average Response RTT 32
+2018-06-20 09:19:02.916 Info, Node002, Received Association Groupings report from node 2. Number of groups is 1
+2018-06-20 09:19:02.916 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.916 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.916 Detail, 
+2018-06-20 09:19:02.916 Detail, Node002, Removing current message
+2018-06-20 09:19:02.916 Detail, 
+2018-06-20 09:19:02.916 Info, Node002, Sending (Query) message (Callback ID=0x15, Expected Reply=0x04) - VersionCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x86, 0x11, 0x25, 0x15, 0x42
+2018-06-20 09:19:02.924 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.924 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.940 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x15, 0x00, 0x00, 0x02, 0xfc
+2018-06-20 09:19:02.941 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x15 received (expected 0x15)
+2018-06-20 09:19:02.941 Info, Node002, Request RTT 24 Average Request RTT 23
+2018-06-20 09:19:02.941 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.949 Detail, Node002,   Received: 0x01, 0x11, 0x00, 0x04, 0x00, 0x02, 0x0b, 0x86, 0x12, 0x03, 0x04, 0x05, 0x01, 0x0e, 0x01, 0x01, 0x01, 0x0c, 0x77
+2018-06-20 09:19:02.949 Detail, 
+2018-06-20 09:19:02.949 Info, Node002, Response RTT 33 Average Response RTT 32
+2018-06-20 09:19:02.949 Info, Node002, Received Version report from node 2: Library=3, Protocol=4.05, Application=1.14
+2018-06-20 09:19:02.949 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.950 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.950 Detail, Node002, Initial read of value
+2018-06-20 09:19:02.950 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.950 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.950 Detail, 
+2018-06-20 09:19:02.950 Detail, Node002, Removing current message
+2018-06-20 09:19:02.950 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.950 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.950 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:02.950 Detail, Node002, Query Stage Complete (Static)
+2018-06-20 09:19:02.950 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Associations live=1
+2018-06-20 09:19:02.950 Detail, Node002, QueryStage_Associations
+2018-06-20 09:19:02.950 Info, Node002, Number of association groups reported for node 2 is 1.
+2018-06-20 09:19:02.950 Info, Node002, Get Associations for group 1 of node 2
+2018-06-20 09:19:02.950 Detail, Node002, Queuing (Send) AssociationCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x85, 0x02, 0x01, 0x25, 0x16, 0x52
+2018-06-20 09:19:02.950 Detail, Node002, Queuing (Query) Query Stage Complete (Associations)
+2018-06-20 09:19:02.950 Detail, 
+2018-06-20 09:19:02.950 Info, Node002, Sending (Send) message (Callback ID=0x16, Expected Reply=0x04) - AssociationCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x85, 0x02, 0x01, 0x25, 0x16, 0x52
+2018-06-20 09:19:02.959 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:02.959 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:02.974 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x16, 0x00, 0x00, 0x02, 0xff
+2018-06-20 09:19:02.974 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x16 received (expected 0x16)
+2018-06-20 09:19:02.974 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:02.974 Detail,   Expected callbackId was received
+2018-06-20 09:19:02.983 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x85, 0x03, 0x01, 0x08, 0x00, 0x01, 0x7d
+2018-06-20 09:19:02.983 Detail, 
+2018-06-20 09:19:02.983 Info, Node002, Response RTT 32 Average Response RTT 32
+2018-06-20 09:19:02.983 Info, Node002, Received Association report from node 2, group 1, containing 1 associations
+2018-06-20 09:19:02.983 Info, Node002,   The group contains:
+2018-06-20 09:19:02.983 Info, Node002,     Node 1
+2018-06-20 09:19:02.983 Detail, Node002, Queuing (Controller) Delete All Return Routes
+2018-06-20 09:19:02.983 Detail, Node002, Queuing (Controller) Assign Return Route
+2018-06-20 09:19:02.983 Info, Node002, Querying associations for node 2 is complete.
+2018-06-20 09:19:02.983 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:02.983 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:02.983 Detail, 
+2018-06-20 09:19:02.983 Detail, Node002, Removing current message
+2018-06-20 09:19:02.983 Detail, Node002, Notification: Group
+2018-06-20 09:19:02.983 Info, Deleting all return routes from node 2
+2018-06-20 09:19:02.983 Detail, Node002, Queuing (Command) ControllerCommand_DeleteAllReturnRoutess (Node=2): 0x01, 0x05, 0x00, 0x47, 0x02, 0x17, 0xa8
+2018-06-20 09:19:02.983 Detail, Notification: ControllerCommand - Starting
+2018-06-20 09:19:02.983 Detail, 
+2018-06-20 09:19:02.983 Info, Node002, Sending (Command) message (Callback ID=0x17, Expected Reply=0x47) - ControllerCommand_DeleteAllReturnRoutess (Node=2): 0x01, 0x05, 0x00, 0x47, 0x02, 0x17, 0xa8
+2018-06-20 09:19:02.989 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x47, 0x01, 0xbc
+2018-06-20 09:19:02.989 Detail, 
+2018-06-20 09:19:02.989 Info, Node002, Received reply to FUNC_ID_ZW_DELETE_RETURN_ROUTE - command in progress
+2018-06-20 09:19:02.989 Detail, Notification: ControllerCommand - InProgress
+2018-06-20 09:19:03.081 Detail, Node002,   Received: 0x01, 0x05, 0x00, 0x47, 0x17, 0x00, 0xaa
+2018-06-20 09:19:03.081 Detail, 
+2018-06-20 09:19:03.081 Info, Node002, Received reply to FUNC_ID_ZW_DELETE_RETURN_ROUTE for node 2 - SUCCESS
+2018-06-20 09:19:03.081 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.081 Detail,   Expected reply was received
+2018-06-20 09:19:03.081 Detail,   Message transaction complete
+2018-06-20 09:19:03.081 Detail, 
+2018-06-20 09:19:03.081 Detail, Node002, Removing current message
+2018-06-20 09:19:03.081 Detail, Notification: ControllerCommand - Completed
+2018-06-20 09:19:03.081 Info, Assigning return route from node 2 to node 1
+2018-06-20 09:19:03.081 Detail, Node002, Queuing (Command) ControllerCommand_AssignReturnRoute (Node=2): 0x01, 0x06, 0x00, 0x46, 0x02, 0x01, 0x18, 0xa4
+2018-06-20 09:19:03.081 Detail, Notification: ControllerCommand - Starting
+2018-06-20 09:19:03.081 Detail, 
+2018-06-20 09:19:03.081 Info, Node002, Sending (Command) message (Callback ID=0x18, Expected Reply=0x46) - ControllerCommand_AssignReturnRoute (Node=2): 0x01, 0x06, 0x00, 0x46, 0x02, 0x01, 0x18, 0xa4
+2018-06-20 09:19:03.090 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x46, 0x01, 0xbd
+2018-06-20 09:19:03.090 Detail, 
+2018-06-20 09:19:03.090 Info, Node002, Received reply to FUNC_ID_ZW_ASSIGN_RETURN_ROUTE - command in progress
+2018-06-20 09:19:03.090 Detail, Notification: ControllerCommand - InProgress
+2018-06-20 09:19:03.304 Detail, Node002,   Received: 0x01, 0x05, 0x00, 0x46, 0x18, 0x00, 0xa4
+2018-06-20 09:19:03.304 Detail, 
+2018-06-20 09:19:03.304 Info, Node002, Received reply to FUNC_ID_ZW_ASSIGN_RETURN_ROUTE for node 2 - SUCCESS
+2018-06-20 09:19:03.304 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.304 Detail,   Expected reply was received
+2018-06-20 09:19:03.304 Detail,   Message transaction complete
+2018-06-20 09:19:03.304 Detail, 
+2018-06-20 09:19:03.304 Detail, Node002, Removing current message
+2018-06-20 09:19:03.304 Detail, Notification: ControllerCommand - Completed
+2018-06-20 09:19:03.304 Detail, Node002, Query Stage Complete (Associations)
+2018-06-20 09:19:03.304 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Neighbors live=1
+2018-06-20 09:19:03.304 Detail, Node002, QueryStage_Neighbors
+2018-06-20 09:19:03.304 Detail, Requesting routing info (neighbor list) for Node 2
+2018-06-20 09:19:03.304 Detail, Node002, Queuing (Command) Get Routing Info (Node=2): 0x01, 0x07, 0x00, 0x80, 0x02, 0x00, 0x00, 0x03, 0x79
+2018-06-20 09:19:03.304 Detail, Node002, Queuing (Query) Query Stage Complete (Neighbors)
+2018-06-20 09:19:03.304 Detail, 
+2018-06-20 09:19:03.304 Info, Node002, Sending (Command) message (Callback ID=0x00, Expected Reply=0x80) - Get Routing Info (Node=2): 0x01, 0x07, 0x00, 0x80, 0x02, 0x00, 0x00, 0x03, 0x79
+2018-06-20 09:19:03.310 Detail, Node002,   Received: 0x01, 0x20, 0x01, 0x80, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x5f
+2018-06-20 09:19:03.310 Detail, 
+2018-06-20 09:19:03.310 Info, Node002, Received reply to FUNC_ID_ZW_GET_ROUTING_INFO
+2018-06-20 09:19:03.310 Info, Node002,     Neighbors of this node are:
+2018-06-20 09:19:03.310 Info, Node002,     Node 1
+2018-06-20 09:19:03.310 Detail,   Expected reply was received
+2018-06-20 09:19:03.310 Detail,   Message transaction complete
+2018-06-20 09:19:03.310 Detail, 
+2018-06-20 09:19:03.310 Detail, Node002, Removing current message
+2018-06-20 09:19:03.310 Detail, Node002, Query Stage Complete (Neighbors)
+2018-06-20 09:19:03.310 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Session live=1
+2018-06-20 09:19:03.310 Detail, Node002, QueryStage_Session
+2018-06-20 09:19:03.310 Detail, Node002, Queuing (Query) PowerlevelCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x73, 0x02, 0x25, 0x19, 0xa8
+2018-06-20 09:19:03.310 Detail, Node002, Queuing (Query) WakeUpCmd_IntervalGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x05, 0x25, 0x1a, 0x5b
+2018-06-20 09:19:03.310 Detail, Node002, Queuing (Query) Query Stage Complete (Session)
+2018-06-20 09:19:03.310 Detail, 
+2018-06-20 09:19:03.310 Info, Node002, Sending (Query) message (Callback ID=0x19, Expected Reply=0x04) - PowerlevelCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x73, 0x02, 0x25, 0x19, 0xa8
+2018-06-20 09:19:03.318 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.318 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:03.335 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x19, 0x00, 0x00, 0x02, 0xf0
+2018-06-20 09:19:03.335 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x19 received (expected 0x19)
+2018-06-20 09:19:03.335 Info, Node002, Request RTT 24 Average Request RTT 23
+2018-06-20 09:19:03.335 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.344 Detail, Node002,   Received: 0x01, 0x0a, 0x00, 0x04, 0x00, 0x02, 0x04, 0x73, 0x03, 0x00, 0x00, 0x87
+2018-06-20 09:19:03.344 Detail, 
+2018-06-20 09:19:03.344 Info, Node002, Response RTT 33 Average Response RTT 32
+2018-06-20 09:19:03.344 Info, Node002, Received a PowerLevel report: PowerLevel=Normal, Timeout=0
+2018-06-20 09:19:03.344 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.344 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.344 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:03.344 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:03.344 Detail, 
+2018-06-20 09:19:03.344 Detail, Node002, Removing current message
+2018-06-20 09:19:03.344 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.344 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.344 Detail, 
+2018-06-20 09:19:03.344 Info, Node002, Sending (Query) message (Callback ID=0x1a, Expected Reply=0x04) - WakeUpCmd_IntervalGet (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x05, 0x25, 0x1a, 0x5b
+2018-06-20 09:19:03.353 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.353 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:03.368 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x1a, 0x00, 0x00, 0x02, 0xf3
+2018-06-20 09:19:03.368 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x1a received (expected 0x1a)
+2018-06-20 09:19:03.368 Info, Node002, Request RTT 24 Average Request RTT 23
+2018-06-20 09:19:03.368 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.377 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x84, 0x06, 0x00, 0x07, 0x08, 0x01, 0x7f
+2018-06-20 09:19:03.377 Detail, 
+2018-06-20 09:19:03.377 Info, Node002, Response RTT 33 Average Response RTT 32
+2018-06-20 09:19:03.377 Info, Node002, Received Wakeup Interval report from node 2: Interval=1800, Target Node=1
+2018-06-20 09:19:03.377 Detail, Node002, Refreshed Value: old value=1800, new value=1800, type=int
+2018-06-20 09:19:03.377 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:19:03.377 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:03.377 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:03.377 Detail, 
+2018-06-20 09:19:03.377 Detail, Node002, Removing current message
+2018-06-20 09:19:03.377 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.377 Detail, Node002, Query Stage Complete (Session)
+2018-06-20 09:19:03.377 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Dynamic live=1
+2018-06-20 09:19:03.377 Detail, Node002, QueryStage_Dynamic
+2018-06-20 09:19:03.377 Detail, Node002, Queuing (Send) SensorBinaryCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x30, 0x02, 0x25, 0x1b, 0xe9
+2018-06-20 09:19:03.378 Detail, Node002, Queuing (Send) SensorMultilevelCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x31, 0x04, 0x01, 0x25, 0x1c, 0xea
+2018-06-20 09:19:03.378 Detail, Node002, Queuing (Send) SensorMultilevelCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x31, 0x04, 0x05, 0x25, 0x1d, 0xef
+2018-06-20 09:19:03.378 Detail, Node002, Queuing (Send) AlarmCmd_Get (Node=2): 0x01, 0x0c, 0x00, 0x13, 0x02, 0x05, 0x71, 0x04, 0x00, 0x07, 0x01, 0x25, 0x1e, 0xaf
+2018-06-20 09:19:03.378 Detail, Node002, Queuing (Send) BatteryCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x80, 0x02, 0x25, 0x1f, 0x5d
+2018-06-20 09:19:03.378 Detail, Node002, Queuing (Query) Query Stage Complete (Dynamic)
+2018-06-20 09:19:03.378 Detail, 
+2018-06-20 09:19:03.378 Info, Node002, Sending (Send) message (Callback ID=0x1b, Expected Reply=0x04) - SensorBinaryCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x30, 0x02, 0x25, 0x1b, 0xe9
+2018-06-20 09:19:03.386 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.386 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:03.399 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x1b, 0x00, 0x00, 0x02, 0xf2
+2018-06-20 09:19:03.399 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x1b received (expected 0x1b)
+2018-06-20 09:19:03.399 Info, Node002, Request RTT 21 Average Request RTT 22
+2018-06-20 09:19:03.399 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.410 Detail, Node002,   Received: 0x01, 0x09, 0x00, 0x04, 0x00, 0x02, 0x03, 0x30, 0x03, 0xff, 0x3f
+2018-06-20 09:19:03.410 Detail, 
+2018-06-20 09:19:03.410 Info, Node002, Response RTT 31 Average Response RTT 31
+2018-06-20 09:19:03.410 Info, Node002, Received SensorBinary report: Sensor:63 State=On
+2018-06-20 09:19:03.410 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.410 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:03.410 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:03.410 Detail, 
+2018-06-20 09:19:03.410 Detail, Node002, Removing current message
+2018-06-20 09:19:03.410 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.410 Detail, 
+2018-06-20 09:19:03.410 Info, Node002, Sending (Send) message (Callback ID=0x1c, Expected Reply=0x04) - SensorMultilevelCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x31, 0x04, 0x01, 0x25, 0x1c, 0xea
+2018-06-20 09:19:03.419 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.419 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:03.433 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x1c, 0x00, 0x00, 0x02, 0xf5
+2018-06-20 09:19:03.433 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x1c received (expected 0x1c)
+2018-06-20 09:19:03.433 Info, Node002, Request RTT 22 Average Request RTT 22
+2018-06-20 09:19:03.433 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.443 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x01, 0x4a, 0x1c, 0xab, 0x3b
+2018-06-20 09:19:03.443 Detail, 
+2018-06-20 09:19:03.443 Info, Node002, Response RTT 33 Average Response RTT 32
+2018-06-20 09:19:03.443 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Temperature: value=73.39F
+2018-06-20 09:19:03.443 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.443 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:03.443 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:03.443 Detail, 
+2018-06-20 09:19:03.443 Detail, Node002, Removing current message
+2018-06-20 09:19:03.443 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.443 Detail, 
+2018-06-20 09:19:03.443 Info, Node002, Sending (Send) message (Callback ID=0x1d, Expected Reply=0x04) - SensorMultilevelCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x31, 0x04, 0x05, 0x25, 0x1d, 0xef
+2018-06-20 09:19:03.452 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.452 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:03.466 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x1d, 0x00, 0x00, 0x02, 0xf4
+2018-06-20 09:19:03.466 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x1d received (expected 0x1d)
+2018-06-20 09:19:03.466 Info, Node002, Request RTT 23 Average Request RTT 22
+2018-06-20 09:19:03.466 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.477 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x05, 0x42, 0x14, 0x00, 0x94
+2018-06-20 09:19:03.477 Detail, 
+2018-06-20 09:19:03.477 Info, Node002, Response RTT 33 Average Response RTT 32
+2018-06-20 09:19:03.477 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Relative Humidity: value=51.20%
+2018-06-20 09:19:03.477 Detail, Node002, Refreshed Value: old value=51.20, new value=51.20, type=decimal
+2018-06-20 09:19:03.477 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:19:03.477 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:03.477 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:03.477 Detail, 
+2018-06-20 09:19:03.477 Detail, Node002, Removing current message
+2018-06-20 09:19:03.477 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.477 Detail, 
+2018-06-20 09:19:03.477 Info, Node002, Sending (Send) message (Callback ID=0x1e, Expected Reply=0x04) - AlarmCmd_Get (Node=2): 0x01, 0x0c, 0x00, 0x13, 0x02, 0x05, 0x71, 0x04, 0x00, 0x07, 0x01, 0x25, 0x1e, 0xaf
+2018-06-20 09:19:03.486 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.486 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:03.501 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x1e, 0x00, 0x00, 0x02, 0xf7
+2018-06-20 09:19:03.501 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x1e received (expected 0x1e)
+2018-06-20 09:19:03.501 Info, Node002, Request RTT 24 Average Request RTT 23
+2018-06-20 09:19:03.501 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.511 Detail, Node002,   Received: 0x01, 0x0f, 0x00, 0x04, 0x00, 0x02, 0x09, 0x71, 0x05, 0x00, 0x00, 0x00, 0xff, 0x07, 0xfe, 0x00, 0x8d
+2018-06-20 09:19:03.511 Detail, 
+2018-06-20 09:19:03.511 Info, Node002, Response RTT 34 Average Response RTT 33
+2018-06-20 09:19:03.511 Info, Node002, Received Alarm report: type=0, level=0, sensorSrcID=0, type:Burglar event:254, status=255
+2018-06-20 09:19:03.511 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.511 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.511 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.511 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.511 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:03.511 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:03.511 Detail, 
+2018-06-20 09:19:03.511 Detail, Node002, Removing current message
+2018-06-20 09:19:03.511 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.511 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.511 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.511 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.511 Detail, 
+2018-06-20 09:19:03.511 Info, Node002, Sending (Send) message (Callback ID=0x1f, Expected Reply=0x04) - BatteryCmd_Get (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x80, 0x02, 0x25, 0x1f, 0x5d
+2018-06-20 09:19:03.519 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.519 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:03.535 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x1f, 0x00, 0x00, 0x02, 0xf6
+2018-06-20 09:19:03.535 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x1f received (expected 0x1f)
+2018-06-20 09:19:03.535 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:03.535 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.545 Detail, Node002,   Received: 0x01, 0x09, 0x00, 0x04, 0x00, 0x02, 0x03, 0x80, 0x03, 0x64, 0x14
+2018-06-20 09:19:03.545 Detail, 
+2018-06-20 09:19:03.545 Info, Node002, Response RTT 33 Average Response RTT 33
+2018-06-20 09:19:03.545 Info, Node002, Received Battery report from node 2: level=100
+2018-06-20 09:19:03.545 Detail, Node002, Initial read of value
+2018-06-20 09:19:03.545 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:03.545 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:03.545 Detail, 
+2018-06-20 09:19:03.545 Detail, Node002, Removing current message
+2018-06-20 09:19:03.545 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:03.545 Detail, Node002, Query Stage Complete (Dynamic)
+2018-06-20 09:19:03.545 Detail, Node002, AdvanceQueries queryPending=0 queryRetries=0 queryStage=Configuration live=1
+2018-06-20 09:19:03.545 Detail, Node002, QueryStage_Configuration
+2018-06-20 09:19:03.545 Detail, Node002, QueryStage_Complete
+2018-06-20 09:19:03.545 Detail, Node002, Queuing (WakeUp) WakeUpCmd_NoMoreInformation (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x08, 0x25, 0x20, 0x6c
+2018-06-20 09:19:03.545 Warning, CheckCompletedNodeQueries m_allNodesQueried=0 m_awakeNodesQueried=1
+2018-06-20 09:19:03.545 Warning, CheckCompletedNodeQueries all=1, deadFound=0 sleepingOnly=1
+2018-06-20 09:19:03.545 Info,          Node query processing complete.
+2018-06-20 09:19:03.545 Detail, Node002, Notification: NodeQueriesComplete
+2018-06-20 09:19:03.545 Detail, contrlr, Notification: AllNodesQueried
+2018-06-20 09:19:03.548 Info, Node002, Value::Set - COMMAND_CLASS_CONFIGURATION - Operation Mode - 5 - 1 - 8
+2018-06-20 09:19:03.548 Info, Node002, Configuration::Set - Parameter=5, Value=8 Size=1
+2018-06-20 09:19:03.548 Detail, Node002, Queuing (Send) ConfigurationCmd_Set (Node=2): 0x01, 0x0c, 0x00, 0x13, 0x02, 0x05, 0x70, 0x04, 0x05, 0x01, 0x08, 0x25, 0x21, 0x9b
+2018-06-20 09:19:03.548 Detail, Node002, Queuing (Send) ConfigurationCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x70, 0x05, 0x05, 0x25, 0x22, 0x90
+2018-06-20 09:19:03.549 Detail, 
+2018-06-20 09:19:03.549 Info, Node002, Sending (WakeUp) message (Callback ID=0x20, Expected Reply=0x13) - WakeUpCmd_NoMoreInformation (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x08, 0x25, 0x20, 0x6c
+2018-06-20 09:19:03.556 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.556 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:03.571 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x20, 0x00, 0x00, 0x01, 0xca
+2018-06-20 09:19:03.571 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x20 received (expected 0x20)
+2018-06-20 09:19:03.571 Info, Node002, Request RTT 22 Average Request RTT 22
+2018-06-20 09:19:03.571 Info, Node002,   Node 2 has been marked as asleep
+2018-06-20 09:19:03.571 Detail,   Expected callbackId was received
+2018-06-20 09:19:03.571 Detail,   Expected reply was received
+2018-06-20 09:19:03.571 Detail,   Message transaction complete
+2018-06-20 09:19:03.571 Detail, 
+2018-06-20 09:19:03.571 Detail, Node002, Removing current message
+2018-06-20 09:19:03.571 Detail, Node002, Notification: Notification - Node Asleep
+2018-06-20 09:19:03.571 Detail, 
+2018-06-20 09:19:03.571 Info, Node002, Sending (Send) message (Callback ID=0x21, Expected Reply=0x13) - ConfigurationCmd_Set (Node=2): 0x01, 0x0c, 0x00, 0x13, 0x02, 0x05, 0x70, 0x04, 0x05, 0x01, 0x08, 0x25, 0x21, 0x9b
+2018-06-20 09:19:03.580 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:03.580 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:07.814 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x21, 0x01, 0x01, 0xa8, 0x62
+2018-06-20 09:19:07.814 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x21 received (expected 0x21)
+2018-06-20 09:19:07.814 Info, Node002, WARNING: ZW_SEND_DATA failed. No ACK received - device may be asleep.
+2018-06-20 09:19:07.814 Info, Node002, Node not responding - moving message to Wake-Up queue: ConfigurationCmd_Set (Node=2): 0x01, 0x0c, 0x00, 0x13, 0x02, 0x05, 0x70, 0x04, 0x05, 0x01, 0x08, 0x25, 0x21, 0x9b
+2018-06-20 09:19:07.814 Info, Node002, Node not responding - moving message to Wake-Up queue: ConfigurationCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x70, 0x05, 0x05, 0x25, 0x22, 0x90
+2018-06-20 09:19:21.758 Detail, Node002,   Received: 0x01, 0x08, 0x00, 0x04, 0x00, 0x02, 0x02, 0x84, 0x07, 0x70
+2018-06-20 09:19:21.758 Detail, 
+2018-06-20 09:19:21.758 Info, Node002, Received Wakeup Notification from node 2
+2018-06-20 09:19:21.758 Info, Node002,   Node 2 has been marked as awake
+2018-06-20 09:19:21.758 Detail, Node002, Queuing (WakeUp) ConfigurationCmd_Set (Node=2): 0x01, 0x0c, 0x00, 0x13, 0x02, 0x05, 0x70, 0x04, 0x05, 0x01, 0x08, 0x25, 0x21, 0x9b
+2018-06-20 09:19:21.758 Detail, Node002, Queuing (WakeUp) ConfigurationCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x70, 0x05, 0x05, 0x25, 0x22, 0x90
+2018-06-20 09:19:21.758 Detail, Node002, Queuing (WakeUp) WakeUpCmd_NoMoreInformation (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x08, 0x25, 0x23, 0x6f
+2018-06-20 09:19:21.758 Detail, Node002, Notification: Notification - Node Awake
+2018-06-20 09:19:21.758 Detail, 
+2018-06-20 09:19:21.758 Info, Node002, Sending (WakeUp) message (Callback ID=0x21, Expected Reply=0x13) - ConfigurationCmd_Set (Node=2): 0x01, 0x0c, 0x00, 0x13, 0x02, 0x05, 0x70, 0x04, 0x05, 0x01, 0x08, 0x25, 0x21, 0x9b
+2018-06-20 09:19:21.766 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:21.766 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:21.782 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x21, 0x00, 0x00, 0x02, 0xc8
+2018-06-20 09:19:21.782 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x21 received (expected 0x21)
+2018-06-20 09:19:21.782 Info, Node002, Request RTT 24 Average Request RTT 23
+2018-06-20 09:19:21.782 Detail,   Expected callbackId was received
+2018-06-20 09:19:21.782 Detail,   Expected reply was received
+2018-06-20 09:19:21.782 Detail,   Message transaction complete
+2018-06-20 09:19:21.782 Detail, 
+2018-06-20 09:19:21.782 Detail, Node002, Removing current message
+2018-06-20 09:19:21.782 Detail, 
+2018-06-20 09:19:21.782 Info, Node002, Sending (WakeUp) message (Callback ID=0x22, Expected Reply=0x04) - ConfigurationCmd_Get (Node=2): 0x01, 0x0a, 0x00, 0x13, 0x02, 0x03, 0x70, 0x05, 0x05, 0x25, 0x22, 0x90
+2018-06-20 09:19:21.792 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:21.792 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:21.807 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x22, 0x00, 0x00, 0x02, 0xcb
+2018-06-20 09:19:21.807 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x22 received (expected 0x22)
+2018-06-20 09:19:21.807 Info, Node002, Request RTT 24 Average Request RTT 23
+2018-06-20 09:19:21.807 Detail,   Expected callbackId was received
+2018-06-20 09:19:21.817 Detail, Node002,   Received: 0x01, 0x0b, 0x00, 0x04, 0x00, 0x02, 0x05, 0x70, 0x06, 0x05, 0x01, 0x29, 0xac
+2018-06-20 09:19:21.817 Detail, 
+2018-06-20 09:19:21.817 Info, Node002, Response RTT 34 Average Response RTT 33
+2018-06-20 09:19:21.817 Detail, Node002, Initial read of value
+2018-06-20 09:19:21.817 Info, Node002, Received Configuration report: Parameter=5, Value=41
+2018-06-20 09:19:21.817 Detail, Node002,   Expected reply and command class was received
+2018-06-20 09:19:21.817 Detail, Node002,   Message transaction complete
+2018-06-20 09:19:21.817 Detail, 
+2018-06-20 09:19:21.817 Detail, Node002, Removing current message
+2018-06-20 09:19:21.817 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:21.817 Detail, 
+2018-06-20 09:19:21.817 Info, Node002, Sending (WakeUp) message (Callback ID=0x23, Expected Reply=0x13) - WakeUpCmd_NoMoreInformation (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x08, 0x25, 0x23, 0x6f
+2018-06-20 09:19:21.824 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:21.824 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:21.840 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x23, 0x00, 0x00, 0x02, 0xca
+2018-06-20 09:19:21.840 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x23 received (expected 0x23)
+2018-06-20 09:19:21.840 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:21.840 Info, Node002,   Node 2 has been marked as asleep
+2018-06-20 09:19:21.840 Detail,   Expected callbackId was received
+2018-06-20 09:19:21.840 Detail,   Expected reply was received
+2018-06-20 09:19:21.840 Detail,   Message transaction complete
+2018-06-20 09:19:21.840 Detail, 
+2018-06-20 09:19:21.840 Detail, Node002, Removing current message
+2018-06-20 09:19:21.840 Detail, Node002, Notification: Notification - Node Asleep
+2018-06-20 09:19:25.958 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x01, 0x42, 0x09, 0x48, 0xc5
+2018-06-20 09:19:25.958 Detail, 
+2018-06-20 09:19:25.958 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Temperature: value=23.76C
+2018-06-20 09:19:25.958 Detail, Node002, Refreshed Value: old value=73.39, new value=23.76, type=decimal
+2018-06-20 09:19:25.958 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:19:25.958 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:25.974 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x05, 0x42, 0x17, 0x98, 0x0f
+2018-06-20 09:19:25.974 Detail, 
+2018-06-20 09:19:25.974 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Relative Humidity: value=60.40%
+2018-06-20 09:19:25.974 Detail, Node002, Refreshed Value: old value=51.20, new value=60.40, type=decimal
+2018-06-20 09:19:25.974 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:19:25.974 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:36.163 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x01, 0x42, 0x09, 0xed, 0x60
+2018-06-20 09:19:36.163 Detail, 
+2018-06-20 09:19:36.163 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Temperature: value=25.41C
+2018-06-20 09:19:36.163 Detail, Node002, Refreshed Value: old value=23.76, new value=25.41, type=decimal
+2018-06-20 09:19:36.163 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:19:36.163 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:36.180 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x05, 0x42, 0x1f, 0xcd, 0x52
+2018-06-20 09:19:36.180 Detail, 
+2018-06-20 09:19:36.180 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Relative Humidity: value=81.41%
+2018-06-20 09:19:36.180 Detail, Node002, Refreshed Value: old value=60.40, new value=81.41, type=decimal
+2018-06-20 09:19:36.180 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:19:36.180 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:39.850 Detail, Node002,   Received: 0x01, 0x08, 0x00, 0x04, 0x00, 0x02, 0x02, 0x84, 0x07, 0x70
+2018-06-20 09:19:39.851 Detail, 
+2018-06-20 09:19:39.851 Info, Node002, Received Wakeup Notification from node 2
+2018-06-20 09:19:39.851 Info, Node002,   Node 2 has been marked as awake
+2018-06-20 09:19:39.851 Detail, Node002, Queuing (WakeUp) WakeUpCmd_NoMoreInformation (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x08, 0x25, 0x24, 0x68
+2018-06-20 09:19:39.851 Detail, Node002, Notification: Notification - Node Awake
+2018-06-20 09:19:39.851 Detail, 
+2018-06-20 09:19:39.851 Info, Node002, Sending (WakeUp) message (Callback ID=0x24, Expected Reply=0x13) - WakeUpCmd_NoMoreInformation (Node=2): 0x01, 0x09, 0x00, 0x13, 0x02, 0x02, 0x84, 0x08, 0x25, 0x24, 0x68
+2018-06-20 09:19:39.860 Detail, Node002,   Received: 0x01, 0x04, 0x01, 0x13, 0x01, 0xe8
+2018-06-20 09:19:39.860 Detail, Node002,   ZW_SEND_DATA delivered to Z-Wave stack
+2018-06-20 09:19:39.875 Detail, Node002,   Received: 0x01, 0x07, 0x00, 0x13, 0x24, 0x00, 0x00, 0x02, 0xcd
+2018-06-20 09:19:39.875 Detail, Node002,   ZW_SEND_DATA Request with callback ID 0x24 received (expected 0x24)
+2018-06-20 09:19:39.875 Info, Node002, Request RTT 23 Average Request RTT 23
+2018-06-20 09:19:39.875 Info, Node002,   Node 2 has been marked as asleep
+2018-06-20 09:19:39.875 Detail,   Expected callbackId was received
+2018-06-20 09:19:39.875 Detail,   Expected reply was received
+2018-06-20 09:19:39.875 Detail,   Message transaction complete
+2018-06-20 09:19:39.875 Detail, 
+2018-06-20 09:19:39.875 Detail, Node002, Removing current message
+2018-06-20 09:19:39.875 Detail, Node002, Notification: Notification - Node Asleep
+2018-06-20 09:19:46.357 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x05, 0x42, 0x25, 0x1a, 0xbf
+2018-06-20 09:19:46.357 Detail, 
+2018-06-20 09:19:46.357 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Relative Humidity: value=94.98%
+2018-06-20 09:19:46.357 Detail, Node002, Refreshed Value: old value=81.41, new value=94.98, type=decimal
+2018-06-20 09:19:46.357 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:19:46.357 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:19:56.548 Detail, Node002,   Received: 0x01, 0x0c, 0x00, 0x04, 0x00, 0x02, 0x06, 0x31, 0x05, 0x05, 0x42, 0x27, 0x10, 0xb7
+2018-06-20 09:19:56.548 Detail, 
+2018-06-20 09:19:56.548 Info, Node002, Received SensorMultiLevel report from node 2, instance 1, Relative Humidity: value=100.00%
+2018-06-20 09:19:56.548 Detail, Node002, Refreshed Value: old value=94.98, new value=100.00, type=decimal
+2018-06-20 09:19:56.548 Detail, Node002, Changes to this value are not verified
+2018-06-20 09:19:56.548 Detail, Node002, Notification: ValueChanged
+2018-06-20 09:20:05.655 Info, mgr,     Manager::WriteConfig completed for driver with home ID of 0xd6454744
+2018-06-20 09:20:05.655 Info, mgr,     Driver for controller /dev/ttyACM0 pending removal
+2018-06-20 09:20:05.655 Detail, Notification: DriverRemoved
+2018-06-20 09:20:05.655 Always, ***************************************************************************
+2018-06-20 09:20:05.655 Always, *********************  Cumulative Network Statistics  *********************
+2018-06-20 09:20:05.655 Always, *** General
+2018-06-20 09:20:05.655 Always, Driver run time: . .  . 0 days, 0 hours, 1 minutes
+2018-06-20 09:20:05.655 Always, Frames processed: . . . . . . . . . . . . . . . . . . . . 102
+2018-06-20 09:20:05.655 Always, Total messages successfully received: . . . . . . . . . . 102
+2018-06-20 09:20:05.655 Always, Total Messages successfully sent: . . . . . . . . . . . . 42
+2018-06-20 09:20:05.655 Always, ACKs received from controller:  . . . . . . . . . . . . . 42
+2018-06-20 09:20:05.655 Always, *** Errors
+2018-06-20 09:20:05.656 Always, Unsolicited messages received while waiting for ACK:  . . 0
+2018-06-20 09:20:05.656 Always, Reads aborted due to timeouts:  . . . . . . . . . . . . . 0
+2018-06-20 09:20:05.656 Always, Bad checksum errors:  . . . . . . . . . . . . . . . . . . 0
+2018-06-20 09:20:05.656 Always, CANs received from controller:  . . . . . . . . . . . . . 0
+2018-06-20 09:20:05.656 Always, NAKs received from controller:  . . . . . . . . . . . . . 0
+2018-06-20 09:20:05.656 Always, Out of frame data flow errors:  . . . . . . . . . . . . . 0
+2018-06-20 09:20:05.656 Detail, WriteMsg Wait Timeout m_currentMsg=00000000
+2018-06-20 09:20:05.656 Always, Messages retransmitted: . . . . . . . . . . . . . . . . . 0
+2018-06-20 09:20:05.656 Always, Messages dropped and not delivered: . . . . . . . . . . . 0
+2018-06-20 09:20:05.656 Always, ***************************************************************************
+2018-06-20 09:20:07.681 Info, mgr,     Driver for controller /dev/ttyACM0 removed

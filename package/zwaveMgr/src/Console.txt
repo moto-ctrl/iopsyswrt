@@ -1,0 +1,179 @@
+OpenZWave Version 1.4.3052
+Scanning ZWave network... 
+Node not in cache [001]
+Node not in cache [002]
+[]
+Value Added Basic
+Value Added Wake-up Interval
+Value Added Relative Humidity
+Wed Jun 20 09:18:34 2018
+	 Relative Humidity 57.63%
+>> NoOP message sent completion
+Done
+
+------ HomeID [3594864452]
+-- NodeID [001] Static PC Controller
+Class: 0x20 - 00                           Basic       0            [0 - 255]
+-- NodeID [002] Routing Multilevel Sensor
+Class: 0x84 - 00                Wake-up Interval    3600Seconds     [-2147483648 - 2147483647]
+Class: 0x31 - 05               Relative Humidity   57.63%          [RO]
+Value 
+Wed Jun 20 09:18:55 2018
+	 Relative Humidity 51.20%
+Wed Jun 20 09:19:02 2018
+	 Wake-up Interval 1800Seconds
+Value Added ZWave+ Version
+Value Added InstallerIcon
+Value Added UserIcon
+Value Added Battery Level
+Value Added Alarm Type
+Value Added Alarm Level
+Value Added Library Version
+Value Added Protocol Version
+Value Added Application Version
+Value Added Sensor
+Value Added Powerlevel
+Value Added Timeout
+Value Added Set Powerlevel
+Value Added Test Node
+Value Added Test Powerlevel
+Value Added Frame Count
+Value Added Test
+Value Added Report
+Value Added Test Status
+Value Added Acked Frames
+Wed Jun 20 09:19:02 2018
+	 ZWave+ Version 1
+Wed Jun 20 09:19:02 2018
+	 InstallerIcon 3329
+Wed Jun 20 09:19:02 2018
+	 UserIcon 3329
+Value Added Basic Set OFF Level
+Value Added Basic Set ON Level
+Value Added Operation Mode
+Value Added Multi-Sensor Function Switch
+Value Added Costumer Function
+Value Added Auto Report Battery Time
+Value Added Auto Report Temperature Time
+Value Added Auto Report Humidity Time
+Value Added Auto Report Flood Time
+Value Added Auto Report Tick Interval
+Value Added Temperature Differential Report
+Value Added Humidity Differential Report
+Value Added Minimum Wake-up Interval
+Value Added Maximum Wake-up Interval
+Value Added Default Wake-up Interval
+Value Added Wake-up Interval Step
+Value Added Temperature
+Value Added SourceNodeId
+Value Added Burglar
+Wed Jun 20 09:19:02 2018
+	 Minimum Wake-up Interval 1800Seconds
+Wed Jun 20 09:19:02 2018
+	 Maximum Wake-up Interval 432000Seconds
+Wed Jun 20 09:19:02 2018
+	 Default Wake-up Interval 86400Seconds
+Wed Jun 20 09:19:02 2018
+	 Wake-up Interval Step 1800Seconds
+Wed Jun 20 09:19:02 2018
+	 Library Version 3
+Wed Jun 20 09:19:02 2018
+	 Protocol Version 4.05
+Wed Jun 20 09:19:02 2018
+	 Application Version 1.14
+Controller state: 01 [Normal,Starting,Cancel,Error,Waiting,Sleeping,InProgress,Completed,Failed]
+Controller state: 06 [Normal,Starting,Cancel,Error,Waiting,Sleeping,InProgress,Completed,Failed]
+Controller state: 07 [Normal,Starting,Cancel,Error,Waiting,Sleeping,InProgress,Completed,Failed]
+Controller state: 01 [Normal,Starting,Cancel,Error,Waiting,Sleeping,InProgress,Completed,Failed]
+Controller state: 06 [Normal,Starting,Cancel,Error,Waiting,Sleeping,InProgress,Completed,Failed]
+Controller state: 07 [Normal,Starting,Cancel,Error,Waiting,Sleeping,InProgress,Completed,Failed]
+Wed Jun 20 09:19:03 2018
+	 Powerlevel NormaldB
+Wed Jun 20 09:19:03 2018
+	 Timeout 0seconds
+Wed Jun 20 09:19:03 2018
+	 Wake-up Interval 1800Seconds
+Wed Jun 20 09:19:03 2018
+	 Sensor 1
+Wed Jun 20 09:19:03 2018
+	 Temperature 73.39F
+Wed Jun 20 09:19:03 2018
+	 Relative Humidity 51.20%
+Wed Jun 20 09:19:03 2018
+	 Alarm Type 0
+Wed Jun 20 09:19:03 2018
+	 Alarm Level 0
+Wed Jun 20 09:19:03 2018
+	 SourceNodeId 0
+Wed Jun 20 09:19:03 2018
+	 Burglar 254
+Wed Jun 20 09:19:03 2018
+	 Battery Level 100%
+Done
+
+------ HomeID [3594864452]
+-- NodeID [001] Static PC Controller
+Class: 0x20 - 00                           Basic       0            [0 - 255]
+-- NodeID [002] Air Temperature Sensor
+Class: 0x84 - 00                Wake-up Interval    1800Seconds     [-2147483648 - 2147483647]
+Class: 0x31 - 05               Relative Humidity   51.20%          [RO]
+Class: 0x5E - 00                  ZWave+ Version       1           [RO]
+Class: 0x5E - 01                   InstallerIcon    3329           [RO]
+Class: 0x5E - 02                        UserIcon    3329           [RO]
+Class: 0x80 - 00                   Battery Level     100%          [RO]
+Class: 0x71 - 00                      Alarm Type       0           [RO]
+Class: 0x71 - 01                     Alarm Level       0           [RO]
+Class: 0x86 - 00                 Library Version       3           [RO]
+Class: 0x86 - 01                Protocol Version    4.05           [RO]
+Class: 0x86 - 02             Application Version    1.14           [RO]
+Class: 0x30 - 00                          Sensor       1           [RO]
+Class: 0x73 - 00                      Powerlevel  NormaldB          [0 - 0]
+Class: 0x73 - 01                         Timeout       0seconds     [0 - 255]
+Class: 0x73 - 02                  Set Powerlevel    ?? 8            [0 - 0]
+Class: 0x73 - 03                       Test Node       0            [0 - 255]
+Class: 0x73 - 04                 Test Powerlevel  NormaldB          [0 - 0]
+Class: 0x73 - 05                     Frame Count       0            [-32768 - 32767]
+Class: 0x73 - 06                            Test    ?? 8            [0 - 0]
+Class: 0x73 - 07                          Report    ?? 8            [0 - 0]
+Class: 0x73 - 08                     Test Status  Failed           [RO]
+Class: 0x73 - 09                    Acked Frames       0           [RO]
+Class: 0x70 - 01             Basic Set OFF Level       0            [0 - 255]
+Class: 0x70 - 02              Basic Set ON Level     255            [0 - 255]
+Class: 0x70 - 05                  Operation Mode       0            [0 - 255]
+Class: 0x70 - 06    Multi-Sensor Function Switch       0            [0 - 255]
+Class: 0x70 - 07               Costumer Function       0            [0 - 255]
+Class: 0x70 - 10        Auto Report Battery Time      12            [0 - 127]
+Class: 0x70 - 13    Auto Report Temperature Time      12            [0 - 127]
+Class: 0x70 - 14       Auto Report Humidity Time      12            [0 - 127]
+Class: 0x70 - 15          Auto Report Flood Time      12            [0 - 127]
+Class: 0x70 - 20       Auto Report Tick Interval      30minute      [0 - 255]
+Class: 0x70 - 21 Temperature Differential Report       1fahrenheit  [0 - 127]
+Class: 0x70 - 22    Humidity Differential Report       5%           [0 - 60]
+Class: 0x84 - 01        Minimum Wake-up Interval    1800Seconds    [RO]
+Class: 0x84 - 02        Maximum Wake-up Interval  432000Seconds    [RO]
+Class: 0x84 - 03        Default Wake-up Interval   86400Seconds    [RO]
+Class: 0x84 - 04           Wake-up Interval Step    1800Seconds    [RO]
+Class: 0x31 - 01                     Temperature   73.39F          [RO]
+Class: 0x71 - 02                    SourceNodeId       0           [RO]
+Class: 0x71 - 10                         Burglar     254           [RO]
+Value 0
+Updating Unit....
+  Class: 0x70 - 05 [Operation Mode]
+  Setting new value... 1
+Wed Jun 20 09:19:21 2018
+	 Operation Mode 41
+Wed Jun 20 09:19:25 2018
+	 Temperature 23.76C
+Wed Jun 20 09:19:25 2018
+	 Relative Humidity 60.40%
+Wed Jun 20 09:19:36 2018
+	 Temperature 25.41C
+Wed Jun 20 09:19:36 2018
+	 Relative Humidity 81.41%
+Wed Jun 20 09:19:46 2018
+	 Relative Humidity 94.98%
+Wed Jun 20 09:19:56 2018
+	 Relative Humidity 100.00%
+
+Stopping the stack...
+[?? 27] 
