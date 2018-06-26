@@ -2,11 +2,6 @@ Release notes for Iopsys Software version 3.15.2 (MIPS only)
 ============================================================
 Inteno Broadband Technology AB
 
-#Refs 10080:  Feature request> WiFi scheduler
-    Enable WiFi Schedule menu in JUCI.
-Enable WiFi scheduling.
-
-
 #Refs 11929:  Feature request> GUI: IPv6 in overview, open FW in port
     Add tab in LAN Overview widget <client popup> to open ipv6 ports.
 
