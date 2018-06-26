@@ -1,33 +1,69 @@
+Release notes for Iopsys Software version 3.15.2 (MIPS only) 
+============================================================
+Inteno Broadband Technology AB
+
+#Refs 10080:  Feature request> WiFi scheduler
+    Enable WiFi Schedule menu in JUCI.
+Enable WiFi scheduling.
+
+
+#Refs 11929:  Feature request> GUI: IPv6 in overview, open FW in port
+    Add tab in LAN Overview widget <client popup> to open ipv6 ports.
+
+#Refs 15035:  Software Development> Software EG200
+    Add support for new hardware (EG200)
+
+#Refs 15129:  Bugg> CVE-2018-10123: unpublished: IOPSYS specific: get root access through p910nd (Rasmus feeback 1)
+    p910nd: improved the security patch for printer service.
+
 Release notes for Iopsys Software version 3.15.1 (MIPS Only) 
 ============================================================
 Inteno Broadband Technology AB
 
-#Refs 14153:  Bugg> DSCP in tr069 datamodell
-    According TR098 standard, DSCP parameter have been implemented for InternetGatewayDevice.UploadDiagnostics.
+#Refs 14153:  Bugg> DSCP in tr069 datamodell
 
-#Refs 14159:  Feature request> TR-069: Vendor logfile in datamodel
-    TR-069 Vendor logfile is added to the datamodel.
+    According TR098 standard, DSCP parameter have been implemented for InternetGatewayDevice.UploadDiagnostics.
 
-#Refs 14487:  Bugg> If DHCP LAN lease is in seconds, it will not be shown properly in the webgui
-    GUI: Show DHCP lease time even if it is not one of the values in the drop-down in JUCI.
 
-#Refs 14627:  Bugg> GUI: DHCP pool size, pool start and lease time.
-    GUI: added help text containing IP version under common DHCP options.
+#Refs 14159:  Feature request> TR-069: Vendor logfile in datamodel
 
-#Refs 14775:  Bugg> CVE-2018-10123: unpublished: IOPSYS specific: get root access through p910nd
-    -Removed p910nd Printer service from Inteno default software.
-    -CVE-2018-10123: Vulnerability in p910nd Printer package. Printer package is partially patched.
+    TR-069 Vendor logfile is added to the datamodel.
 
-#Refs 14870:  Software Development> QoS widget change placement in overview
-    Move JUCI QoS overview widgets load order from 00 to 91.
 
-#Refs 14962:  Bugg> SECURITY: arbitrary code execution via voice user/authuser configuration parameter using web gui (voicesec is required)
-    Fix security issue that allowed user to execute code as root through voice-client voicesec.
+#Refs 14487:  Bugg> If DHCP LAN lease is in seconds, it will not be shown properly in the webgui
 
-#Refs 14963:  Bugg> SECURITY: arbitrary code execution via minidlna db_dir configuration parameter using web gui
-    Fix security hole that allowed users to execute any code by setting minidlna db_dir option.
+    GUI: Show DHCP lease time even if it is not one of the values in the drop-down in JUCI.
 
-#Refs 15032:  Feature request> Update IOPSYS package iperf3
+
+#Refs 14627:  Bugg> GUI: DHCP pool size, pool start and lease time.
+
+    GUI: added help text containing IP version under common DHCP options.
+
+
+#Refs 14775:  Bugg> CVE-2018-10123: unpublished: IOPSYS specific: get root access through p910nd
+
+    -Removed p910nd Printer service from Inteno default software.
+
+    -CVE-2018-10123: Vulnerability in p910nd Printer package. Printer package is partially patched.
+
+
+#Refs 14870:  Software Development> QoS widget change placement in overview
+
+    Move JUCI QoS overview widgets load order from 00 to 91.
+
+
+#Refs 14962:  Bugg> SECURITY: arbitrary code execution via voice user/authuser configuration parameter using web gui (voicesec is required)
+
+    Fix security issue that allowed user to execute code as root through voice-client voicesec.
+
+
+#Refs 14963:  Bugg> SECURITY: arbitrary code execution via minidlna db_dir configuration parameter using web gui
+
+    Fix security hole that allowed users to execute any code by setting minidlna db_dir option.
+
+
+#Refs 15032:  Feature request> Update IOPSYS package iperf3
+
     Iperf3 package updated to version to 3.3-1.
 
 Release notes for Iopsys Software version 3.15.0 (MIPS ONLY) 
