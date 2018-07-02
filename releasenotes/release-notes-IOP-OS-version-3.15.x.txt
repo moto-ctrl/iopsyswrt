@@ -1,3 +1,16 @@
+Release notes for Iopsys Software version 3.15.3 (MIPS only)
+============================================================
+Inteno Broadband Technology AB
+
+#Refs 10080:  Feature request> WiFi scheduler
+    Enable WiFi Schedule menu in JUCI.
+Enable WiFi scheduling.
+
+
+#Refs 15378:  Bugg> WIFI Schedule text error
+    JUCI: WiFi Scheduling page: remove Wifi from the title.
+
+
 Release notes for Iopsys Software version 3.15.2 (MIPS only) 
 ============================================================
 Inteno Broadband Technology AB
