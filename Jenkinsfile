@@ -35,6 +35,7 @@
 		customer	string	def	""
 
 		email		string	def	"dev_se@inteno.se"
+		email_success	boolean def	false		// If true an email will be sent on success to $email
 
 
          Boards:
@@ -192,6 +193,14 @@ node(execute_on_node){
 	try{
 		our_stages(boards)
                 test_stages()
+
+		// Email on success
+		if (params.email_success != null && params.email_success) {
+			mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} Done",
+			body: "Build URL: ${env.BUILD_URL}.\n\n",
+			to: "${email}"
+			)
+		}
 
 	} catch(error){
 		echo "Got error"
