@@ -106,15 +106,16 @@ zlib1g-dev
 	    exit 1
 	fi
     fi
-
-    # nodejs
-    sudo update-alternatives --install /usr/bin/node node /usr/bin/nodejs 10
 }
 
 function upgrade_nodejs()
 {
-	echo "Need to upgrade nodejs"
-	read -p "Do you approve installation of this package (y/n): " ans
+	local node_ver=$(nodejs --version)
+	case "$node_ver" in
+		v6*) return
+	esac
+	echo "Nodejs package needs to be upgraded to version 6"
+	read -p "Do you approve upgrade of this package (y/n): " ans
 	if [ "$ans" == "y" ]; then
 		curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 		sudo apt-get install -y nodejs
