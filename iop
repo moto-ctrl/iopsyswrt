@@ -75,7 +75,7 @@ wget
 zlib1g-dev
 "
     local packages_perl="libconvert-binary-c-perl libdigest-crc-perl"
-    local packages_npm="npm nodejs yui-compressor"
+    local packages_npm="nodejs yui-compressor"
 
     # do we need 32 bit compatibility libs ?
     if [ "$(uname -m | awk '{print$1}')" == "x86_64" ]; then
@@ -145,11 +145,8 @@ check_bash()
 install_npm(){
 
     local npm_package="
-bower
-grunt-cli
-less
-mocha
 npm
+less
 uglify-js
 "
     local needed=""
