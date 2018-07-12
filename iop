@@ -183,12 +183,12 @@ check_brcm_tools(){
     local install_arm_uclib=0
     local install_arm_glib=0
 
-    if [ ! -d /opt/toolchains/crosstools-mips-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8 ]; then
+    if [ ! -d /opt/toolchains/crosstools-mips-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL ]; then
 	install_mips=1
 	echo "Need to install broadcom MIPS toolchain"
     fi
 
-    if [ ! -d /opt/toolchains/crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL.Rel1.8 ]; then
+    if [ ! -d /opt/toolchains/crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL ]; then
         install_arm_uclib=1
 	echo "Need to install broadcom ARM Uclibs toolchain"
     fi
