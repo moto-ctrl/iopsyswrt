@@ -50,7 +50,7 @@ index a09e9de..11c0157 100644
  }
  
  static int
-+rpc_file_read_tmp(struct ubus_context *ctx, struct ubus_object *obj,
++rpc_file_read_tmp_juci(struct ubus_context *ctx, struct ubus_object *obj,
 +              struct ubus_request_data *req, const char *method,
 +              struct blob_attr *msg)
 +{
@@ -62,7 +62,7 @@ index a09e9de..11c0157 100644
 +	if (!tb[RPC_F_RB_PATH])
 +		return UBUS_STATUS_INVALID_ARGUMENT;
 +
-+	rv = rpc_restrict_path(blobmsg_get_string(tb[RPC_F_RB_PATH]), "/tmp");
++	rv = rpc_restrict_path(blobmsg_get_string(tb[RPC_F_RB_PATH]), "/tmp/juci");
 +	if (rv)
 +		return rv;
 +
@@ -77,7 +77,7 @@ index a09e9de..11c0157 100644
  }
  
  static int
-+rpc_file_write_tmp(struct ubus_context *ctx, struct ubus_object *obj,
++rpc_file_write_tmp_juci(struct ubus_context *ctx, struct ubus_object *obj,
 +               struct ubus_request_data *req, const char *method,
 +               struct blob_attr *msg)
 +{
@@ -90,7 +90,7 @@ index a09e9de..11c0157 100644
 +	if (!tb[RPC_F_RW_PATH])
 +		return UBUS_STATUS_INVALID_ARGUMENT;
 +
-+	rv = rpc_restrict_path(blobmsg_get_string(tb[RPC_F_RW_PATH]), "/tmp");
++	rv = rpc_restrict_path(blobmsg_get_string(tb[RPC_F_RW_PATH]), "/tmp/juci");
 +	if (rv)
 +		return rv;
 +
@@ -105,9 +105,9 @@ index a09e9de..11c0157 100644
  {
  	static const struct ubus_method file_methods[] = {
  		UBUS_METHOD("read",    rpc_file_read,  rpc_file_rb_policy),
-+		UBUS_METHOD("read_tmp",    rpc_file_read_tmp,  rpc_file_rb_policy),
++		UBUS_METHOD("read_tmp_juci",    rpc_file_read_tmp_juci,  rpc_file_rb_policy),
  		UBUS_METHOD("write",   rpc_file_write, rpc_file_rw_policy),
-+		UBUS_METHOD("write_tmp",   rpc_file_write_tmp, rpc_file_rw_policy),
++		UBUS_METHOD("write_tmp_juci",   rpc_file_write_tmp_juci, rpc_file_rw_policy),
  		UBUS_METHOD("list",    rpc_file_list,  rpc_file_r_policy),
  		UBUS_METHOD("stat",    rpc_file_stat,  rpc_file_r_policy),
  		UBUS_METHOD("md5",     rpc_file_md5,   rpc_file_r_policy),
