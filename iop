@@ -79,7 +79,7 @@ zlib1g-dev
 
     # do we need 32 bit compatibility libs ?
     if [ "$(uname -m | awk '{print$1}')" == "x86_64" ]; then
-	local packages_x64="libc6-dev-i386 lib32z1"
+	local packages_x64="libc6-dev-i386 lib32z1 libncurses5:i386"
     fi
     
     # filter out already installed packages
