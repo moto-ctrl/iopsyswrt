@@ -349,8 +349,6 @@ static void ubus_init()
 
 	int ret = ubus_add_object(ctx, jobj);
 
-	printf("ADDOBJ as %08x\n", ctx->local_id);
-
 	if (ret != 0)
 		printf("Failed to publish object zwave: %s\n", ubus_strerror(ret));
 	else
@@ -358,7 +356,8 @@ static void ubus_init()
 }
 
 int main(int argc, char* argv[]) {
-	ubus_init();
+  ubus_init();
+
   string port = "/dev/ttyACM0";
   pthread_mutexattr_t mutexattr;
 
@@ -394,11 +393,9 @@ int main(int argc, char* argv[]) {
 
   } catch(const std::invalid_argument& e) {}
 
-	printf("UBUS INIT\n");
-	uloop_run();
-	ubus_free(ctx);
-	printf("UBUS INIT DONE\n");
 
+  uloop_run();
+  ubus_free(ctx);
 
   _Log("\nStopping the stack...\n");
   Manager::Get()->RemoveDriver(port);

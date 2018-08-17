@@ -1,0 +1,26 @@
+#!/bin/sh /etc/rc.common
+
+START=9
+
+USE_PROCD=1
+NAME=zwavemngr
+
+start_service() {
+	while [ ! -e /dev/ttyACM0 ]; do
+		sleep 1
+	done
+	zwavemngr &
+}
+
+stop_service() {
+	for pid in $(ps | grep "/lib/MinOZW" | grep -v grep | awk '{print$1}'); do
+		kill -9 $pid
+	done
+	killall -9 zwavemngr
+}
+
+reload_service() {
+	stop
+	start
+}
+

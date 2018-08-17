@@ -37,7 +37,7 @@ endef
 define Package/zwave
 	CATEGORY:=Utilities
 	DEPENDS:=+libuci +libubox +ubus +libpthread +libudev-fbsd +libstdcpp +libubox +ubus
-	TITLE:=router info daemon
+	TITLE:=Z-Wave Manager
 endef
 
 define Package/zwave/description
@@ -53,6 +53,8 @@ define Package/zwave/install
 	$(CP) $(PKG_BUILD_DIR)/config/* $(1)/etc/openzwave/
 	$(INSTALL_DIR) $(1)/lib
 	$(CP) $(PKG_BUILD_DIR)/.lib/MinOZW $(1)/lib/
+	$(INSTALL_DIR) $(1)/etc/init.d
+	$(CP) ./files/zwave.init $(1)/etc/init.d/zwavemngr
 endef
 
 $(eval $(call BuildPackage,zwave))
