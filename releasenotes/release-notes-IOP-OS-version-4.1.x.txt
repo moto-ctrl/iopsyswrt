@@ -1,12 +1,3 @@
-Release notes for Iopsys Software version 4.1.0C 
-=================================================
-Inteno Broadband Technology AB
-
-#Refs 15669:  Software Development> 4.1.0C with new ICE
-    ice-client updated to version 5.1.9
-Needed to to performed better with cloud.
-Detailed descriptions in note #6
-
 Release notes for Iopsys Software version 4.1.0B 
 =================================================
 Inteno Broadband Technology AB
