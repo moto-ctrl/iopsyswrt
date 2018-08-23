@@ -1,8 +1,86 @@
 Release notes for Iopsys Software version 3.14.1 
 ================================================
 Inteno Broadband Technology AB
+#Refs 14102:  Bugg> FAP BPM: bufCache box unresponsive  (unmanaged WAN bridge and mapping 5GHz )
+    Now igmp_allow_brdevice has to be set to 1 in /etc/config/mcpd to allow usage of a bridge as WAN port (br-wan) for the igmp proxy feature. This only work on ARM based devices. setting this on MIPS based devices results in no networking working when multicast traffic enters the bridge(br-wan) if the bridge also contain a wifi device.
 
-TBD
+
+#Refs 14185:  Bugg> TR069 reboot not working
+    Reboot via TR-069 not working when CommandKey is empty issue is fixed.
+
+#Refs 15226:  Bugg> BRCM: acsd sometimes gets stuck and consumes high CPU  (2 BCM: rb120273.patch and rb130965.)
+    BCM rb120273.patch and rb130965 for ACSD applied
+
+#Refs 15229:  Bugg> iMonitor Restarting questd.
+    To prevent duplicate questd we do not start if questd did not exit properly.
+
+#Refs 15230:  Change request> imonitor:remove monitoring of acsd
+    Broadcom's ACSD is not monitored by imonitor.
+
+#Refs 15232:  Bugg> Switch leak on EG300 during upgrade
+    Disable switch after configuration to prevent switch leak until ports are configured.
+
+#Refs 15686:  Software Development> OpenVPN Simplified configuration, Client Side Only (customer builds only, not part of inteno standard)
+    Simple OpenVPN WebGUI page can be configurable
+
+
+#Refs 15687:  Feature request> GUI: WIFI TX power control 
+    
+
+TX Power percentage can be changed via WebGUI.
+
+
+#Refs 15688:  Change request> SECURITY for BRCM MIPS: Restrict device to use WIFI Repeater Mode
+    
+
+WiFi Repeater mode support is removed by default from Broadcom platforms.
+
+
+#Refs 15689:  Feature request> Dropdown meny of 5Ghz channels
+    
+
+DFS Channels are removed from Channel list for manual selection when DFS Channels option is disabled.
+
+
+#Refs 15690:  Bugg> BSD goes to HANGUP
+    
+
+Broadcom's BSD is not monitor by imonitor.
+
+
+#Refs 15691:  Bugg> Overview  Client Status MAC mixed with RSSI etc
+    
+
+Overview client shows MAC address mixed with RSSI issue is fixed.
+
+
+#Refs 15692:  Bugg> BRCM : Channel Selection in static mode not follow available chanspecs to BRCM
+    
+
+Wireless Channel list is populated based on frequency and bandwidth.
+
+
+#Refs 15693:  Change request> TSSI calibration values for 4366E 5G WIFI (HV=1.2)
+    Wifi 5G i/f TSSI calibration values updated for 4366E
+
+
+#Refs 15694:  Bugg> Outgoing ARPs with vlan501 bridge
+    questd stops sending ARP packets via northbound interfaces.
+
+#Refs 15695:  Software Development> mpstats in CLI
+    mpstat is installed by default.
+
+
+#Refs 15696:  Bugg> Defaultreset -s does not save user saved user password if password is set by software
+    Soft default reset prevents override of user password via password config file.
+
+
+#Refs 15697:  Software Development> BRCM: make wireless logging configurable, Default OFF
+    Wireless logging from driver is configurable via wireless config.
+
+
+#Refs 15698:  Change request> ice-client 5.0.3
+    ice-client 5.0.3RC2 part of the release
 
 Release notes for Iopsys Software version 3.14.0 
 ================================================
