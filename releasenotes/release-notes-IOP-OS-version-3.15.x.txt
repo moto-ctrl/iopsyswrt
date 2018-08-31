@@ -1,3 +1,15 @@
+Release notes for Iopsys Software version 3.15.4 (MIPS only) 
+============================================================
+Inteno Broadband Technology AB
+
+#Refs 15735:  Bugg> Problems with automatic DNS registration and autodiscovery (reported from Adtran)
+    Block untrustworthy DNS lookups
+
+#Refs 15739:  Change request> Remove user account config option for FW ON/OFF in INT default builds
+    JUCI: Hide the option to disable firewall for account "user"
+
+
+
 Release notes for Iopsys Software version 3.15.3 (MIPS only)
 ============================================================
 Inteno Broadband Technology AB
