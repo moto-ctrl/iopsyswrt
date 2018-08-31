@@ -1,6 +1,17 @@
+Release notes for Iopsys Software version 3.14.2 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 15734:  Bugg> Problems with automatic DNS registration and autodiscovery (reported from Adtran)
+    Block untrustworthy DNS lookups
+
+#Refs 15738:  Change request> Remove user account config option for FW ON/OFF in INT default builds
+    JUCI: Hide the option to disable firewall for account "user"
+
 Release notes for Iopsys Software version 3.14.1 
 ================================================
 Inteno Broadband Technology AB
+
 #Refs 14102:  Bugg> FAP BPM: bufCache box unresponsive  (unmanaged WAN bridge and mapping 5GHz )
     Now igmp_allow_brdevice has to be set to 1 in /etc/config/mcpd to allow usage of a bridge as WAN port (br-wan) for the igmp proxy feature. This only work on ARM based devices. setting this on MIPS based devices results in no networking working when multicast traffic enters the bridge(br-wan) if the bridge also contain a wifi device.
 
