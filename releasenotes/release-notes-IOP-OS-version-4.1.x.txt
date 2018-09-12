@@ -18,7 +18,8 @@ Inteno Broadband Technology AB
 #Refs 15156:  Change request> Eventlog library version
     Update libeventlog package to 0.2.12-2.
 
-#Refs 15159:  Bugg> Ålcom ZAP replacement issues in 4.1.0
+#Refs 15159:  Bugg> EX400 (Repeater) IPTV streams disconnect and repeater reboots.
+
     Change how the repeater establish connectivity status with the master (from ping to arping).
 
 #Refs 15238:  Bugg> TR-069: some issues in Annex K (XMPP) support
@@ -35,7 +36,7 @@ Inteno Broadband Technology AB
     CWMP client adding periodic event in queue rather processing them issue is fixed.
 The CPE waits 10 seconds and if it doesn't receive any response from the HTTP server the CPE will send an error to ACS
 
-#Refs 15369:  Bugg> Repeater link goes down for 14 seconds - Use the arping improvement in the maintenance release for Adtran
+#Refs 15369:  Bugg> Repeater link goes down for 14 seconds
     Use arping instead of ping to test uplink connection in repeater mode.
 
 #Refs 15440:  Feature request> WiFi scheduler
@@ -47,7 +48,7 @@ Enable WiFi scheduling.
 
 #Refs 15725:  Software Development> 4.1.3 with new ICE for usage in System 3.5.0
     New ICE client 5.1.10
-
+    
 #Refs 15819:  Bugg> EX400:  wrong settings in web gui
     EX400: Errors in web gui corrected.
 
@@ -137,7 +138,7 @@ Inteno Broadband Technology AB
     Fix an issue when changing the SSID on 2.4 GHz only, on 5GHz only, or on both 2.4 and 5GHz but with different SSIDs would result in the repeater continuosly connecting to the master, receiving the credentials, applying them and then reinitiating the connection process to the master.
 
 
-#Refs 14922:  Bugg> TP test  (BRCM ADTRAN) Master change channels for no apparent reason
+#Refs 14922:  Bugg> TP test: Master change channels for no apparent reason
 
     Changing channel triggered by heavy traffic issue is fixed.
 
