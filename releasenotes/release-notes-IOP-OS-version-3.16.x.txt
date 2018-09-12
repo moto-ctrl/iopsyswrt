@@ -172,7 +172,7 @@ JUCI can now only write/read from a specific folder outside of the normal system
 #Refs 15705:  Bugg> VG50 prefers ADSL uplink in 3.16.0
     Fixed issue in 3.16.0RC1 when VDSL is not trained up.
 
-#Refs 15707:  Bugg> Problems with automatic DNS registration and autodiscovery (reported from Adtran)
+#Refs 15707:  Bugg> Problems with automatic DNS registration and autodiscovery
     Block untrustworthy DNS lookups
 
 #Refs 15737:  Change request> Remove user account config option for FW ON/OFF in INT default builds
