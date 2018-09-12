@@ -1,0 +1,183 @@
+Release notes for Iopsys Software version 3.16.0 
+================================================
+Inteno Broadband Technology AB
+
+Known Issues:
+#Refs 14707:  Bugg> Non-present client shown as connected
+    Known issue: Wifi driver sometimes does not remove a station from assoclist right away.
+
+#Refs 15002:  Bugg> DG400 PRIME 5G Slowdown
+    Known Issue: DG400PRIME 5G wifi interface can be stucked in a "slowdown" state.
+    Workaround: Slowdown disappear if router is rebooted.
+
+#Refs 15712:  Bugg> Client in master - repeater network changes IP address
+    Known Issue: When router is on a IPv6 enabled WAN network and client has global IPv6 address(es), then the client is not restarting its networking when it gets the new IPv4 address after moving from repeater to master.
+    Workaround: Solution is deactivate ipv6 in LAN side if WAN6 not get valid ipv6 IP. (#15747)
+    
+
+News:
+#Refs 11786:  Bugg> DG400 Printer Server port configuration via WebGUI not working
+    WebGUI printer page is adapted to new p910nd config syntax.
+
+#Refs 12021:  Feature request> Option autodial in Voice page (Hotline)
+    Add two new options to Voice Lines page in JUCI:
+    Hotline number
+    Hotline timeout
+
+#Refs 13211:  Bugg> Toggling between the banks with reset button does not change LED color
+    In rescue status,different led colour indicates that system boots latest software or previous software
+
+#Refs 13730:  Bugg> DG400 Prime Disabled buttons still active
+    Physical buttons are configured by web GUI
+
+#Refs 14061:  Bugg> DNSServers reports via TR069 blank/empty value
+    TR069 Get/Set the default value of DNS Server to LAN IP if DNS is not configured.
+
+#Refs 14322:  Feature request> Update IOPSYS package iperf3.0.11 -> iperf3.1.7
+    Update iperf3 package to 3.3 (not part of default Iopsys Software).
+
+#Refs 14337:  Change request> bsd: get band steering logs from /tmp/bsd.log instead of 'bsd -l'
+    JUCI Bandsteering status page reads logs from "/tmp/bsd.log.bak" instead of "bsd -l".
+
+#Refs 14352:  Bugg> Setting static DHCP lease via TR069 is not working
+    Correct implemented behavior of object "Device.DHCPv4.Server.Pool." and object "InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.
+
+#Refs 14402:  Bugg> juci bsd translate
+    JUCI Bandsteering status page now shows correct channel.
+
+#Refs 14432:  Bugg> Adding a new ACL object via TR069 only gives REJECT in firewall
+    Add a parameter to InternetGatewayDevice.X_INTENO_SE_IpAccCfg.X_INTENO_SE_IpAccListCfgObj.{i} called Target (ACCEPT/REJECT)
+    Implement related functions (Get and Set)
+    Target is set to ACCEPT by default.
+
+#Refs 14435:  Bugg> Box reboot when it sees multicast packet (wan is bridge, lan NAT). 
+    Fix issue when box reboot in IPTV bridge.
+
+#Refs 14441:  Change request> Activate Beamforming default = ON
+    Enable Beamforming on 5GHz radio by default.
+
+#Refs 14447:  Bugg> Serious FAILURE, receive own MAC
+    BRCM patch to not accept stations that has the same mac address as the AP
+
+#Refs 14475:  Bugg> Setting DNS for LAN clients via TR069
+    - Fix set of parameter DNSServers in option list dhcp_option "6,<value>" instead in option dns
+    - Fixed in TR098 (InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DNSServers)
+    - Add Object Device.DHCPv4.Server.Pool.{i}.Option.
+    - Fix crash produced when Option object is added related to browse of Device.DHCPv4.Server.Pool.
+    - Synchronised with object InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPConditionalServingPool.{i}.DHCPOption. in TR098 and Device.DHCPv4.Server.Pool.{i}.Option. in TR181
+
+#Refs 14491:  Bugg> Setting lease time to -1 results in dnsmasq crashing via TR69
+    TR069 setting lease time to -1 now works.
+
+#Refs 14512:  Software Development> BRCM WIFI Driver 7.14.164.23.cpe4.16L.05.0.tgz (rb126845_dsl,rb117740_dsl, rb128273_dsl)
+    7.14.164.23 wifi driver added
+
+#Refs 14554:  Software Development> wifi.acs ubus object to provide acs_cli bss, chanim and record info (BRCM)
+    Add wifi.acs ubus object in broadcom arm/mips for displaying WiFi statistics.
+
+#Refs 14626:  Bugg> EG400 voice stops working after pair DECT and caller number containing country code
+    DECT phones can receive calls with long numbers 
+
+#Refs 14658:  Software Development> bcm963xx_4.16L.05_DSL_Patch5_data_full_release.tar.gz
+    Broadcom 4.16L.05 patch level 5.
+
+#Refs 14695:  Change request> Change LAN side DHCP server lease time to 1h  to avoid DHCP lease issues and Portal Helpdesk
+    Default DHCP Lease time changed from 12h to 1h.
+
+#Refs 14725:  Bugg> Segmentation fault when running add_object of  InternetGatewayDevice.Services.VoiceService.1.VoiceProfile.1.Line.
+    Fix segmentation fault produced when adding new Voice-line through tr069.
+
+#Refs 14821:  Bugg> Software  Version is not present in logread
+    Add logs during boot for Software Version and if available Bootreason.
+
+#Refs 14859:  Bugg> Juci Wiki points to old release 3.14
+    Update wiki version.
+
+#Refs 14872:  Bugg> Repeater/ExtenderWidget in GUI
+    temporarily remove the JUCI repeater overview widget, due to that mode not being supported in this release.
+
+#Refs 14873:  Software Development> ice-client 5.1.9
+    Update Ice-client to version to 5.1.9--2018-08-20-21-30-30_inteno
+
+#Refs 14890:  Bugg> GUI: DHCP pool size, pool start and lease time.
+    Add explaining text (IP version the option apply) to DHCP server settings in JUCI.
+
+#Refs 14909:  Bugg> ethctl does not show speed if connection is half duplex
+    ethctl command corrected, both for half and full duplex.
+
+#Refs 14953:  Bugg> Wrong Behavior for Object  InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPConditionalServingPool. TR098 
+    - Fix browse of InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPConditionalServingPool.
+    - Fix management of object InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPConditionalServingPool.{i}.DHCPOption.
+
+#Refs 14958:  Feature request> ITU-T G.997.2, Support 7.13.2.4 NT system serial number
+    Add DSL support 7.13.2.4 NT system serial number
+
+#Refs 15063:  Bugg> DG400 PRIME WIFI Country Profile E0/788
+    DG400PRIME: Country code is by default DE (E0/788) GERMANY
+
+#Refs 15090:  Bugg> JUCI: SpeedTest add/delete servers
+    Fix bug when adding/removing speedtest-servers.
+
+#Refs 15203:  Feature request> SYSLOG report of /etc/bootreason
+    Log Boot reason and Software version during boot.
+
+#Refs 15289:  Change request> increase CFE version NR
+    CFE version updates to 1.5
+
+#Refs 15348:  Bugg> icwmp is not working for a different inteface then wan
+    Fix ICWMP startup if wan is not used as uplink.
+
+#Refs 15385:  Bugg> DSCP in tr069 datamodell, wrong data type. must be INT
+    DSCP in tr069 datamodel corrected data type.
+
+#Refs 15419:  Bugg> Overview online upgrade always keeps settings
+    JUCI: Fix keep settings option for network upgrade from overview page.
+
+#Refs 15420:  Bugg> Web GUI Network upgrade not working
+    JUCI: fix javascript errors that prevented network sysupgrade.
+
+#Refs 15422:  Bugg> Speed Test server referens.sth.ip-performance.se changed port to 1641
+    Change port for tptest server referens.sth.ip-performance.se to 1641.
+
+#Refs 15455:  Bugg> Permission of InternetGatewayDevice.Layer3Forwarding.Forwarding. parameters are not conform to TR098 standard
+    Set permissions of parameters to writable and implement set functions.
+
+#Refs 15456:  Bugg> Permission of InternetGatewayDevice.DownloadDiagnostics.DSCP parameter is not conform to TR098 standard
+    Set permissions of parameters to writable and implement set functions.
+
+#Refs 15457:  Bugg> Permissions have to be fixed to be conform to standard TR098
+    Set permissions of parameters to writable and implement set functions.
+
+#Refs 15458:  Bugg> Permission objects have to be fixed 
+    Fix permissions of listed object:
+     InternetGatewayDevice.LANDevice. ==> Writable (Add/Del allowed)
+     InternetGatewayDevice.LANDevice.{i}.WLANConfiguration. ==> Readable (No ADD/DEL)
+     InternetGatewayDevice.Layer3Forwarding.Forwarding. ==> Writable (Add/Del allowed)
+     InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice. ==> Writable (Add/Del allowed)
+     InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.IPInterface. ==> W permission is optional according Standard. So I kept it readable.
+
+#Refs 15495:  Bugg> JUCI shouldn't have access to read and write the entire tmp folder (CVE ID for this issue is CVE-2018-14533)
+    JUCI: Add limitation to juci file capabilities.
+JUCI can now only write/read from a specific folder outside of the normal system activity.
+
+#Refs 15617:  Bugg> Cannot login into WebGUI, owsd crashes.
+    owsd (JUCI web server related): deny use of invalid interface that causes JUCI to not start
+
+#Refs 15680:  Bugg> Memory consumption ICE 5.1.8 
+    Memory consumption for ICE have been optimized in  5.1.10
+
+#Refs 15704:  Bugg> tmpfs on /mnt is missing on some HW
+    Fix filesystem access for devices requiring /mnt
+
+#Refs 15705:  Bugg> VG50 prefers ADSL uplink in 3.16.0
+    Fixed issue in 3.16.0RC1 when VDSL is not trained up.
+
+#Refs 15707:  Bugg> Problems with automatic DNS registration and autodiscovery (reported from Adtran)
+    Block untrustworthy DNS lookups
+
+#Refs 15737:  Change request> Remove user account config option for FW ON/OFF in INT default builds
+    JUCI: Hide the option to disable firewall for account "user"
+
+
+
+Copyright (C) 2012-2018 Inteno Broadband Technology AB. All rights reserved.
