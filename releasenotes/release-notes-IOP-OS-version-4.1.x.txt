@@ -1,65 +1,159 @@
-Release notes for Iopsys Software version 4.1.2 
+Release notes for Iopsys Software version 4.1.3 
 ===============================================
-Inteno Broadband Technology AB
+Inteno Broadband Technology AB
 
-#Refs 14209:  Software Development> TR-069: add support for compiling both TR-098 and TR-181 support and make it UCI configurable
-    TR-069: whether to use TR-098 or TR-181 data model is UCI configurable.
+#Refs 15036:  Bugg> EX400: Repeater not following upstream AP's channel/bandwidth
+    Follow upstream AP's channel/bandwidth in repeater mode
 
-#Refs 14546:  Bugg> WiFi scan graph presentation limits aren't calculated correctly
-    JUCI WiFi scan results now display channels with correct x-axis limits.
+#Refs 15091:  Bugg> NTPD: incorrect config generation (multiple servers)
+    Fix bug that broke NTP servers when more than one was added.
 
-#Refs 14555:  Software Development> TR-181: bug fixes and new parameters
-    TR-181 support is added.
 
-#Refs 14556:  Change request> Remove inteno from JUCI plugin names, page links and ACLs
-    Removed Inteno name from JUCI plugin names, pages, and access lists.
+#Refs 15113:  Feature request> Make the GUI web page favicon easily configurable (hard code in theme)
+    Make JUCI favicon configurable in the JUCI config file.
 
-#Refs 14650:  Software Development> New software naming convention
-    Software naming format is changed to <BOARD>-<DSL_ANNEX>-<CUSTOMER>-<IOPSYS_VERSION>-<DATE> and dependent applications are adapted accordingly.
+#Refs 15125:  Bugg> ICWMP: Incorrect product class value after upgrade to 4.x
+    TR-069 product class override via cwmp config is supported.
 
-#Refs 14666:  Software Development> Relaying DHCP options to LAN clients
-    Added support for relaying DHCP option 43 to LAN clients with specific vendor ID.
+#Refs 15156:  Change request> Eventlog library version
+    Update libeventlog package to 0.2.12-2.
 
-#Refs 14677:  Bugg> EX400: logread doesn't show all the kernel messages like dmesg
-    'logread' will show all messages coming from kernel.
+#Refs 15159:  Bugg> Ålcom ZAP replacement issues in 4.1.0
+    Change how the repeater establish connectivity status with the master (from ping to arping).
 
-#Refs 14697:  Bugg> JUCI doesn't load if questd is not running
-    JUCI now loads even if questd is not running.
+#Refs 15238:  Bugg> TR-069: some issues in Annex K (XMPP) support
+    TR-069: various issues with Annex K support is fixed.
 
-#Refs 14731:  Bugg> BRCM (5.02L.03): acsd sometimes gets stuck and consumes high CPU
-    Broadcom's Auto Channel Selection daemon (acsd) consuming high CPU issue is fixed.
 
-#Refs 14777:  Bugg> Master ssid change crashes the netmoded on repeater
-    WiFi credentials changes not always being propagated to connected extenders/repeaters issue due to netmoded crashing issue is fixed.
+#Refs 15261:  Bugg> Handle DHCP Option 43 even if IUP is not installed
+    DHCP Option 43 is handled even if IUP package is not available.
 
-#Refs 14812:  Change request> iup: adapt option 132 to new way of configuring VLANs
-    IUP is adapted to use new way of configuring VLANs.
+#Refs 15358:  Feature request> xmpp: Unable to manage SDX810-AP from ACS server when it is connected via NAT Gateway
+    XMPP support for use by Axiros ACS (EJabberd XMPP server) is added
 
-#Refs 14827:  Bugg> New SNMP version needs updated web GUI variables to work
-    WebGUI SNMP page is adapted to new snmp config format for enabling/disabling the service.
+#Refs 15359:  Bugg> SDX810 RG starts adding periodic event in queue rather processing them
+    CWMP client adding periodic event in queue rather processing them issue is fixed.
+The CPE waits 10 seconds and if it doesn't receive any response from the HTTP server the CPE will send an error to ACS
 
-#Refs 14829:  Bugg> Web GUI Restore backup not checking backup file
-    WebGUI: config backup upload not going through password encryption check issue is fixed.
+#Refs 15369:  Bugg> Repeater link goes down for 14 seconds - Use the arping improvement in the maintenance release for Adtran
+    Use arping instead of ping to test uplink connection in repeater mode.
 
-#Refs 14846:  Bugg> Not able to add new time server after deleting all existing NTP server entries
-    Fix JUCI bug that prevented the user from adding a new NTP server after deleting all existing servers.
+#Refs 15440:  Feature request> WiFi scheduler
+    Enable WiFi Schedule menu in JUCI.
+Enable WiFi scheduling.
 
-#Refs 14862:  Change request> JUCI: add label MTU for network config device VLANs setting option mtu and hide Network -> Connections -> Advanced Settings -> Override MTU
-    WebGUI: added support for setting MTU for VLAN devices.
+#Refs 15601:  Bugg>  Confidential: Problems with automatic DNS registration and autodiscovery vulnerability (VU#598349)
+    Block untrustworthy DNS lookups
 
-#Refs 14920:  Bugg> repeater: uplink connection cycles
-    Fix an issue when changing the SSID on 2.4 GHz only, on 5GHz only, or on both 2.4 and 5GHz but with different SSIDs would result in the repeater continuosly connecting to the master, receiving the credentials, applying them and then reinitiating the connection process to the master.
+#Refs 15725:  Software Development> 4.1.3 with new ICE for usage in System 3.5.0
+    New ICE client 5.1.10
 
-#Refs 14922:  Bugg> TP test  (BRCM ADTRAN) Master change channels for no apparent reason
-    Changing channel triggered by heavy traffic issue is fixed.
+#Refs 15819:  Bugg> EX400:  wrong settings in web gui
+    EX400: Errors in web gui corrected.
 
-#Refs 14982:  Feature request> ACS URL obtained via DHCP option 43 should be displayed in GUI
-    TR-069 Status tab providing session and statistics information is added under System -> TR-069 page.
 
-#Refs 15110:  Change request> Networkid should not be  mandatory
-    JUCI DHCP Classification now does not require Networkid.
+Release notes for Iopsys Software version 4.1.2 
+===============================================
+Inteno Broadband Technology AB
 
-
+
+#Refs 14209:  Software Development> TR-069: add support for compiling both TR-098 and TR-181 support and make it UCI configurable
+
+    TR-069: whether to use TR-098 or TR-181 data model is UCI configurable.
+
+
+#Refs 14546:  Bugg> WiFi scan graph presentation limits aren't calculated correctly
+
+    JUCI WiFi scan results now display channels with correct x-axis limits.
+
+
+#Refs 14555:  Software Development> TR-181: bug fixes and new parameters
+
+    TR-181 support is added.
+
+
+#Refs 14556:  Change request> Remove inteno from JUCI plugin names, page links and ACLs
+
+    Removed Inteno name from JUCI plugin names, pages, and access lists.
+
+
+#Refs 14650:  Software Development> New software naming convention
+
+    Software naming format is changed to <BOARD>-<DSL_ANNEX>-<CUSTOMER>-<IOPSYS_VERSION>-<DATE> and dependent applications are adapted accordingly.
+
+
+#Refs 14666:  Software Development> Relaying DHCP options to LAN clients
+
+    Added support for relaying DHCP option 43 to LAN clients with specific vendor ID.
+
+
+#Refs 14677:  Bugg> EX400: logread doesn't show all the kernel messages like dmesg
+
+    'logread' will show all messages coming from kernel.
+
+
+#Refs 14697:  Bugg> JUCI doesn't load if questd is not running
+
+    JUCI now loads even if questd is not running.
+
+
+#Refs 14731:  Bugg> BRCM (5.02L.03): acsd sometimes gets stuck and consumes high CPU
+
+    Broadcom's Auto Channel Selection daemon (acsd) consuming high CPU issue is fixed.
+
+
+#Refs 14777:  Bugg> Master ssid change crashes the netmoded on repeater
+
+    WiFi credentials changes not always being propagated to connected extenders/repeaters issue due to netmoded crashing issue is fixed.
+
+
+#Refs 14812:  Change request> iup: adapt option 132 to new way of configuring VLANs
+
+    IUP is adapted to use new way of configuring VLANs.
+
+
+#Refs 14827:  Bugg> New SNMP version needs updated web GUI variables to work
+
+    WebGUI SNMP page is adapted to new snmp config format for enabling/disabling the service.
+
+
+#Refs 14829:  Bugg> Web GUI Restore backup not checking backup file
+
+    WebGUI: config backup upload not going through password encryption check issue is fixed.
+
+
+#Refs 14846:  Bugg> Not able to add new time server after deleting all existing NTP server entries
+
+    Fix JUCI bug that prevented the user from adding a new NTP server after deleting all existing servers.
+
+
+#Refs 14862:  Change request> JUCI: add label MTU for network config device VLANs setting option mtu and hide Network -> Connections -> Advanced Settings -> Override MTU
+
+    WebGUI: added support for setting MTU for VLAN devices.
+
+
+#Refs 14920:  Bugg> repeater: uplink connection cycles
+
+    Fix an issue when changing the SSID on 2.4 GHz only, on 5GHz only, or on both 2.4 and 5GHz but with different SSIDs would result in the repeater continuosly connecting to the master, receiving the credentials, applying them and then reinitiating the connection process to the master.
+
+
+#Refs 14922:  Bugg> TP test  (BRCM ADTRAN) Master change channels for no apparent reason
+
+    Changing channel triggered by heavy traffic issue is fixed.
+
+
+#Refs 14982:  Feature request> ACS URL obtained via DHCP option 43 should be displayed in GUI
+
+    TR-069 Status tab providing session and statistics information is added under System -> TR-069 page.
+
+
+#Refs 15110:  Change request> Networkid should not be  mandatory
+
+    JUCI DHCP Classification now does not require Networkid.
+
+
+
+
 
 Release notes for Iopsys Software version 4.1.0 (MTK) 
 ====================================================
