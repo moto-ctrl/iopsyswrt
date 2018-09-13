@@ -96,8 +96,8 @@ News:
 #Refs 14872:  Bugg> Repeater/ExtenderWidget in GUI
     temporarily remove the JUCI repeater overview widget, due to that mode not being supported in this release.
 
-#Refs 14873:  Software Development> ice-client 5.1.9
-    Update Ice-client to version to 5.1.9--2018-08-20-21-30-30_inteno
+#Refs 14873:  Software Development> ice-client 5.1.10
+    Update Ice-client to version to 5.1.10--2018-08-20-21-30-30_inteno
 
 #Refs 14890:  Bugg> GUI: DHCP pool size, pool start and lease time.
     Add explaining text (IP version the option apply) to DHCP server settings in JUCI.
