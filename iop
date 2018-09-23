@@ -37,7 +37,7 @@ function bootstrap {
         ./scripts/feeds update
     fi
 
-    ./scripts/feeds install -p feed_inteno_packages iop
+    ./scripts/feeds install -p iopsys iop
 }
 
 
@@ -323,7 +323,7 @@ is_older() {
 
 install_iop_completion() {
     local instloc=/usr/share/bash-completion/completions/iop
-    local srcloc=./feeds/feed_inteno_packages/iop/iop.completion
+    local srcloc=./feeds/iopsys/iop/iop.completion
     local inst=0
 
     if [ ! -e $instloc ]; then
@@ -371,9 +371,9 @@ register_command "setup_host" "Install needed packets to host machine"
 
 
 # Plugin scripts call register command to export their interface
-if [ -d package/feeds/feed_inteno_packages/iop/scripts ]; then
+if [ -d package/feeds/iopsys/iop/scripts ]; then
     
-    for f in package/feeds/feed_inteno_packages/iop/scripts/*; do
+    for f in package/feeds/iopsys/iop/scripts/*; do
 	source $f
     done
 fi
