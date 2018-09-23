@@ -35,11 +35,11 @@ menuconfig DEVEL
 
 	config LOCALMIRROR
 		string "Local mirror for source packages" if DEVEL
-		default "http://mirror.inteno.se/mirror"
+		default "http://mirror.iopsys.eu/mirror"
 
 	config GITMIRROR
 		string "Git mirror for source packages" if DEVEL
-		default "public.inteno.se"
+		default "dev.iopsys.eu/mirror"
 
 	config AUTOREBUILD
 		bool "Automatic rebuild of packages" if DEVEL
