@@ -1,4 +1,6 @@
-How feeds work
+# OpenWRT build system
+
+## How feeds work
 
 The OpenWRT build system contains several core packages but can be
 extended and modified by using feeds. Feeds are repositories that
@@ -23,27 +25,30 @@ Iopsys we only use commit id:s. This ensures that we can always
 recreate a build at a later date by checking out a specific commit in
 the top level repository.
 
----------------------------------
-
-Iopsys initialization
+## Iopsys initialization
 
 After cloning the repository the iop command needs to be initialized
 to install the commands for this version of iopsys.
 
 Running iop without arguments gives the following output:
 
+```
 ./iop
 Usage: iop <command> [<args>]
+
 
 Avaliable commands:
    bootstrap                Initial command to run to install other commands
    setup_host               Install needed packets to host machine
 
+```
 
 As can be seen, there is only two command avaliable. First you need to
 install everything needed to your host with.
 
+```
 ./iop setup_host
+```
 
 This will only work on debian based distroes. ex ubuntu. not on
 fedora.
@@ -51,11 +56,14 @@ fedora.
 After the host is setup openwrt build needs to be populated with
 packages to build.  Run this to install more commands from feeds:
 
+```
 ./iop bootstrap
+```
 
 When bootstrap completes you should have more commands avaliable (some
 commands can differ for your version):
 
+```
 ./iop
 Usage: iop <command> [<args>]
 
@@ -67,12 +75,14 @@ Avaliable commands:
    setup_host               Install needed packages to host machine
    status                   Display the state of your working tree
    update_package           Publish changes to packages and feeds
-
+```
 
 Next, all feed repositories need to be cloned and packages
 installed. This is handled by running:
 
+```
 iop feeds_update 
+```
 
 This clones all feed repositories into feeds/ and installs the
 packages from those repositories into the build system by creating
@@ -85,31 +95,41 @@ will update iop commands along with all other packages.
 Now, generate a .config file for the board and customer you're
 building for with
 
+```
 iop genconfig <board> <customer>
+```
 
 To summarize, to intialize the repository, run:
 
-git clone <iopsys>
-iop bootstrap
-iop feeds_update
-iop genconfig <board> <customer>
+
+* git clone <iopsys>
+* iop bootstrap
+* iop feeds_update
+* iop genconfig <board> <customer>
+
 
 If it's the first time you're building an image on your host, you
 should run:
 
+```
 iop setup_host 
+```
 
 to install the required packages on your
 host machine. After that run:
 
+```
 make
+```
 
 alt: for parallel build. 
- make download
- make -j8
----------------------------------
 
-Updating the repository
+```
+make download
+make -j8
+```
+
+## Updating the repository
 
 If you run git pull in the toplevel repository you will most probably
 get changes that modify feeds.conf. Now your feeds.conf points to
@@ -125,10 +145,7 @@ git pull
 iop feeds_update
 make
 
----------------------------------
-
-
-Working with feeds
+## Working with feeds
 
 The build system will clone and checkout the packages in build_dir in
 detached head state so before you can commit you need to checkout a
