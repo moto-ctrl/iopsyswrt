@@ -141,9 +141,11 @@ iop feeds_update
 This will pull in the latest changes in the modified feed for you. To
 summarize, to update your repository, run:
 
+```
 git pull
 iop feeds_update
 make
+```
 
 ## Working with feeds
 
@@ -165,11 +167,15 @@ needs to be repointed to that commit.
 First you need to set the EDITOR environmental variable to your
 favorite editor. Ex:
 
+```
 export EDITOR=/usr/bin/emacs
+```
 
 You probably want to add this line to your .bashrc.
 
+```
 iop update_package
+```
 
 First, it will update the toplevel remote repository and abort if it
 finds that you are not on the last commit on the branch you're working
