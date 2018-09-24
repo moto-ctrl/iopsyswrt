@@ -35,7 +35,7 @@ menuconfig DEVEL
 
 	config LOCALMIRROR
 		string "Local mirror for source packages" if DEVEL
-		default "http://mirror.iopsys.eu/mirror"
+		default ""
 
 	config GITMIRROR
 		string "Git mirror for source packages" if DEVEL
