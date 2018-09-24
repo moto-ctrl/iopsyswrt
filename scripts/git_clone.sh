@@ -40,7 +40,7 @@ then
     then
 	use_mirror=1
 	# clone with ssh 
-	CLONE_URL="git@"${MIRROR}:${repo}
+	CLONE_URL="git@"${MIRROR}/${repo}
     fi
 
     if [ $use_mirror = 1 ]
