@@ -2,55 +2,45 @@
 
 URL="$1"
 SUBDIR="$2"
-MIRROR="$3"
-VERSION="$4"
-REWRITE="$5"
+if [ $# -eq 4 ]; then
+	MIRROR="$3"
+	VERSION="$4"
+elif [ $# -eq 5 ]; then
+	MIRROR="$3"
+	VERSION="$4"
+	REWRITE="$5"
+else
+	echo "$0: Error, invalid number of arguments"
+	exit 1
+fi
 
-repo=$(basename ${URL})
-server=$(dirname ${URL})
-
-
-#echo "repo = ${repo}"
-#echo "server = ${server}"
-#echo "Mirror = ${MIRROR}"
+IOPSYS_URL="dev.iopsys.eu"
+IOPSYS_HTTP_URL="https://"${IOPSYS_URL}
 
 #first try to use mirror
-if [ -n "${MIRROR}" ]
-then
+# is this an iopsys server ? in that case do not use the mirror
+if [ -n "${MIRROR}" ] && [[ $URL != *${IOPSYS_URL}* ]]; then
 
-    # is this an inteno server ? in that case do not use the mirror
-    use_mirror=0
+	repo=$(basename $URL)
+	MIRROR_URL=${MIRROR}/${repo}
 
-    if [[ $URL != *inteno.se* ]]
-    then
-	use_mirror=1
-	# clone remote servers with http (the repos are read-only)
-	CLONE_URL="http://"${MIRROR}/${repo}
-    fi
-
-    if [ "$REWRITE" = y ]
-    then
-	use_mirror=1
-	# clone with ssh 
-	CLONE_URL="git@"${MIRROR}:${repo}
-    fi
-
-    if [ $use_mirror = 1 ]
-    then
-	echo "trying to clone from mirror ${CLONE_URL}"
-	if git clone ${CLONE_URL} ${SUBDIR} --recursive
-	then
+	echo "trying to clone from mirror ${MIRROR_URL}"
+	if git clone ${MIRROR_URL} ${SUBDIR} --recursive; then
 	    old="$PWD"
 	    cd ${SUBDIR}
-	    if git checkout ${VERSION}
-	    then
-		exit 0
+	    if git checkout ${VERSION}; then
+			exit 0
 	    fi
 	    # checkout failed mirror is not correct
 	    cd $old
-	    rm -rf ${SUBDIR}
+	    rm -rf cd ${SUBDIR}
 	fi
-    fi
+fi
+
+if [ "$REWRITE" = y ] && [[ $URL == ${IOPSYS_HTTP_URL}* ]]; then
+	# clone with ssh
+	repo=$(echo $URL | sed "s ${IOPSYS_HTTP_URL}/  g")
+	URL="git@"${IOPSYS_URL}:${repo}
 fi
 
 #if not try the original
