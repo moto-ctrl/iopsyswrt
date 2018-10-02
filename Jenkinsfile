@@ -192,7 +192,7 @@ def our_stages(boards){
 			{
 			case "stage_bcmkernel_clean": /* not really needed. profile is checked so this is done automatic */
 			echo  "bcmkernel clean"
-			sh "make package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+			sh "make package/feeds/broadcom/bcmkernel/clean"
 			break
 
 			case "stage_clean":
@@ -220,7 +220,7 @@ def our_stages(boards){
 		if (brcm_last_profile.length() > 0 ){
 			if (brcm_last_profile != current_profile ){
 				echo "Doing bcmkernel clean as brcm_last_profile=${brcm_last_profile} and current_profile=${current_profile}"
-				try {sh 'make package/feeds/feed_inteno_broadcom/bcmkernel/clean' } catch (error){}
+				try {sh 'make package/feeds/broadcom/bcmkernel/clean' } catch (error){}
 			}
 		}
 		brcm_last_profile = current_profile
@@ -320,7 +320,7 @@ def our_stages(boards){
 						/* assume this is a broadcom board*/
 						default:
 							sh "./iop generate_tarballs -t broadcom"
-							sh "make  package/feeds/feed_inteno_broadcom/bcmkernel/clean"
+							sh "make  package/feeds/broadcom/bcmkernel/clean"
 							break
 					}
 				}
