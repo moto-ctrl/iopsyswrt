@@ -1,0 +1,70 @@
+diff --git a/src/config.c b/src/config.c
+index 2c35aab..732c216 100644
+--- a/src/config.c
++++ b/src/config.c
+@@ -148,6 +148,7 @@ enum {
+ 	ODHCPD_ATTR_LEASEFILE,
+ 	ODHCPD_ATTR_LEASETRIGGER,
+ 	ODHCPD_ATTR_LOGLEVEL,
++	ODHCPD_ATTR_STATEFUL_TYPE,
+ 	ODHCPD_ATTR_MAX
+ };
+ 
+@@ -157,6 +158,7 @@ static const struct blobmsg_policy odhcpd_attrs[LEASE_ATTR_MAX] = {
+ 	[ODHCPD_ATTR_LEASEFILE] = { .name = "leasefile", .type = BLOBMSG_TYPE_STRING },
+ 	[ODHCPD_ATTR_LEASETRIGGER] = { .name = "leasetrigger", .type = BLOBMSG_TYPE_STRING },
+ 	[ODHCPD_ATTR_LOGLEVEL] = { .name = "loglevel", .type = BLOBMSG_TYPE_INT32 },
++	[ODHCPD_ATTR_STATEFUL_TYPE] = { .name = "statefultype", .type = BLOBMSG_TYPE_INT32 },
+ };
+ 
+ const struct uci_blob_param_list odhcpd_attr_list = {
+@@ -294,6 +296,11 @@ static void set_config(struct uci_section *s)
+ 			setlogmask(LOG_UPTO(config.log_level));
+ 		}
+ 	}
++
++	if ((c = tb[ODHCPD_ATTR_STATEFUL_TYPE])) {
++		config.stateful_type = blobmsg_get_u32(c);
++	}
++
+ }
+ 
+ static double parse_leasetime(struct blob_attr *c) {
+diff --git a/src/dhcpv6-ia.c b/src/dhcpv6-ia.c
+index dd549e6..a8e1c6c 100644
+--- a/src/dhcpv6-ia.c
++++ b/src/dhcpv6-ia.c
+@@ -1095,8 +1095,8 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
+ 
+ 	struct dhcpv6_assignment *first = NULL;
+ 	dhcpv6_for_each_option(start, end, otype, olen, odata) {
+-		bool is_pd = (otype == DHCPV6_OPT_IA_PD);
+-		bool is_na = (otype == DHCPV6_OPT_IA_NA);
++        bool is_pd = (otype == DHCPV6_OPT_IA_PD) && (config.stateful_type == 2 || config.stateful_type == 3);
++        bool is_na = (otype == DHCPV6_OPT_IA_NA) && (config.stateful_type == 1 || config.stateful_type == 3);
+ 		bool ia_addr_present = false;
+ 		if (!is_pd && !is_na)
+ 			continue;
+@@ -1192,8 +1192,8 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
+ 					if (is_pd)
+ 						while (!(assigned = assign_pd(iface, a)) &&
+ 								!a->managed_size && ++a->length <= 64);
+-					else
+-						assigned = assign_na(iface, a);
++                    else if (is_na)
++                        assigned = assign_na(iface, a);
+ 
+ 					if (a->managed_size && !assigned)
+ 						return -1;
+diff --git a/src/odhcpd.h b/src/odhcpd.h
+index 3d8f254..c4e4652 100644
+--- a/src/odhcpd.h
++++ b/src/odhcpd.h
+@@ -103,6 +103,7 @@ struct config {
+ 	char *dhcp_cb;
+ 	char *dhcp_statefile;
+ 	int log_level;
++	int stateful_type;
+ } config;
+ 
+ 
