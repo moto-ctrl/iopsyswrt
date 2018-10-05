@@ -33,4 +33,5 @@ target/linux/iopsys-brcm63xx-arm
 target/linux/iopsys-brcm63xx-mips
 target/linux/iopsys-ramips
 target/linux/iopsys-grx
+target/linux/intel_mips
 
