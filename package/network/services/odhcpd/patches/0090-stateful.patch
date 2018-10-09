@@ -31,7 +31,7 @@ index 2c35aab..732c216 100644
  
  static double parse_leasetime(struct blob_attr *c) {
 diff --git a/src/dhcpv6-ia.c b/src/dhcpv6-ia.c
-index dd549e6..a8e1c6c 100644
+index dd549e6..e76aee5 100644
 --- a/src/dhcpv6-ia.c
 +++ b/src/dhcpv6-ia.c
 @@ -1095,8 +1095,8 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
@@ -40,18 +40,34 @@ index dd549e6..a8e1c6c 100644
  	dhcpv6_for_each_option(start, end, otype, olen, odata) {
 -		bool is_pd = (otype == DHCPV6_OPT_IA_PD);
 -		bool is_na = (otype == DHCPV6_OPT_IA_NA);
-+        bool is_pd = (otype == DHCPV6_OPT_IA_PD) && (config.stateful_type == 2 || config.stateful_type == 3);
-+        bool is_na = (otype == DHCPV6_OPT_IA_NA) && (config.stateful_type == 1 || config.stateful_type == 3);
++        bool is_pd = (otype == DHCPV6_OPT_IA_PD);
++        bool is_na = (otype == DHCPV6_OPT_IA_NA);
  		bool ia_addr_present = false;
  		if (!is_pd && !is_na)
  			continue;
-@@ -1192,8 +1192,8 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
- 					if (is_pd)
+@@ -1168,8 +1168,10 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
+ 				hdr->msg_type == DHCPV6_MSG_REQUEST ||
+ 				(hdr->msg_type == DHCPV6_MSG_REBIND && !a)) {
+ 			bool assigned = !!a;
++            bool hand_out_na = (config.stateful_type == 1 || config.stateful_type == 3);
++            bool hand_out_pd = (config.stateful_type == 2 || config.stateful_type == 3);
+ 
+-			if (!a && !iface->no_dynamic_dhcp) {
++			if (!a && !iface->no_dynamic_dhcp && (hand_out_na || hand_out_pd)) {
+ 				/* Create new binding */
+ 				a = calloc(1, sizeof(*a) + clid_len);
+ 				if (a) {
+@@ -1189,11 +1191,11 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
+ 						odhcpd_urandom(a->key, sizeof(a->key));
+ 					memcpy(a->clid_data, clid_data, clid_len);
+ 
+-					if (is_pd)
++					if (is_pd && hand_out_pd)
  						while (!(assigned = assign_pd(iface, a)) &&
  								!a->managed_size && ++a->length <= 64);
 -					else
 -						assigned = assign_na(iface, a);
-+                    else if (is_na)
++                    else if (is_na && hand_out_na)
 +                        assigned = assign_na(iface, a);
  
  					if (a->managed_size && !assigned)
