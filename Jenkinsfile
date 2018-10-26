@@ -347,6 +347,7 @@ def our_stages(boards){
 
 		stage ("${board} Result") {
 			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
+			def subtarget = sh (script: 'sed -n \'s/^CONFIG_TARGET_SUBTARGET="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
 
 			
                         iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
@@ -384,7 +385,8 @@ def our_stages(boards){
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
-					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+					sh "scp ./bin/targets/${target}/${subtarget}/${filename}* ${img_upload_path}"
+					}
 				} else if ( iopsys_version == "3" ) {
 					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
