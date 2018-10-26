@@ -62,6 +62,8 @@
 		ex400
 		sdx810_ap
 
+		easy550
+
 */
 
 /*
@@ -87,7 +89,9 @@ broadcom_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
 
 mediatek_boards = [ "ex400","sdx810_ap"]
 
-def all_boards = broadcom_boards + mediatek_boards
+intel_boards = [ "easy550"]
+
+def all_boards = broadcom_boards + mediatek_boards + intel_boards
 
 /* boards to build */
 def boards = get_enabled(all_boards)
