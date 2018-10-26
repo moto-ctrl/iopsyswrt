@@ -386,7 +386,6 @@ def our_stages(boards){
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
 					sh "scp ./bin/targets/${target}/${subtarget}/${filename}* ${img_upload_path}"
-					}
 				} else if ( iopsys_version == "3" ) {
 					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
