@@ -1,0 +1,54 @@
+#!/bin/sh
+
+. /lib/functions.sh
+. /lib/functions/network.sh
+
+follow_wan='0'
+config_load dhcp
+config_get follow_wan 'lan' dhcpv6_follow_wan 0
+
+test $follow_wan = '1' || exit 0
+
+PROTO=""
+
+get_dhcp_version_of_interface() {
+	config_get PROTO $INTERFACE proto
+
+	if [ -n "$PROTO" ]; then
+		return
+	fi
+}
+
+config_load network
+config_foreach get_dhcp_version_of_interface interface
+
+lan_v6_on() {
+	logger -t lan-follow-wan "turning ON IPv6 on LAN"
+	uci set dhcp.lan.dhcpv6='server'
+}
+
+lan_v6_off() {
+	logger -t lan-follow-wan "turning OFF IPv6 on LAN"
+	uci set dhcp.lan.dhcpv6='disabled'
+}
+
+case "$ACTION" in
+	ifup)
+		if [ "$PROTO" = "dhcpv6" ]; then
+			network_flush_cache
+			network_get_ipaddr6 current_ipv6_address $INTERFACE
+
+			if [ -n "$current_ipv6_address" ]; then
+				lan_v6_on
+			else
+				lan_v6_off
+			fi
+		elif [ "$PROTO" = "dhcp" ]; then
+			lan_v6_off
+		fi
+
+		uci commit
+		/etc/init.d/odhcpd restart
+
+		;;
+esac
