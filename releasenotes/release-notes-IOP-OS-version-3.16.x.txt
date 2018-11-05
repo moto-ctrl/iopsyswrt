@@ -1,3 +1,108 @@
+Release notes for Iopsys Software version 3.16.1 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 14193:  Bugg> Cannot disable LAN port: the port is disabled only until reboot (DG200 + EG200 only) then it is activ again
+    DG200 not being set to configured port speed after reboot issue is fixed.
+
+#Refs 14951:  Bugg> After installing FW from USB the FW file is removed from the USB
+    Upgrading from USB stick keeps the binary image file in the storage. 
+
+#Refs 15331:  Bugg> FIx iup uplnk interface check
+    IUP: Fix uplink interface check and made the interface configurable.
+
+#Refs 15404:  Support> What causes " Error_TransferFailed " when running UploadDiagnostics RPC on tr069
+    Update Curl command used for HTTP upload.  
+
+#Refs 15556:  Bugg> nand patch from broadcom for 4.16.05.
+    Nand patches for broadcom 4.16L05 applied.
+
+#Refs 15578:  Bugg> GUI: DDNS shows only IPv4 provider list
+    - Add command provider_ipv6 for juci.ddns ubus command
+- Listed providers are IPV4 for IPv4 service and IPV6 for ipv6 service.
+- Add switch button to enable and disable option ddns.<service_name>.use_ipv6
+- Listed providers depends on state of Use IPv6 switch button. If it is enabled IPv6 providers are listed, else IPv4 providers are listed.
+
+#Refs 15642:  Bugg> Extender (MIPS) wl1.1 is not removed ever
+    Repeater has the same number of wireless interfaces as the master
+
+#Refs 15747:  Feature request> LAN ipv6 DHCP settings auto follow WAN6 interface
+    LAN IPv6 settings follow the WAN settings.
+
+
+#Refs 15750:  Bugg> Web GUI Real Time Graph Firefox issue
+    A trigger is added to stop watching the controller when user moves to new page.
+
+#Refs 15788:  Bugg> MIPS wl1.1 authentication error when radio is 40MHz
+    virtual interface wl1.1 reworks after reboot
+
+#Refs 15812:  Bugg> Voice:  *61*  cfbs - 'call forward no answer' not working 
+    Voice: CFBS *61* cal forward busy subscriber is now working.
+
+#Refs 15815:  Bugg> InternetGatewayDevice.UPnP.Device.Enable is broken
+    Enable/Disable option enable_upnp instead of enabled.
+
+#Refs 15817:  Bugg> wireless macro not working using tr-069
+    Trigger wifi detect with wifi reload | UP for IOP3 and IOP4. 
+
+#Refs 15818:  Feature request> TR-069: unmannged bridge have no way of setting p bits
+    Modifications consits in adding new parameter X_INTENO_COM_VLANPriority which sets option vlan8021p of vlan_interface section from layer2_interface_vlan config.
+If wan interface type is bridge so priority value is the value of 
+ 
+ InternetGatewayDevice.Layer2Bridging.Bridge.2.VLAN.1.X_INTENO_COM_VLANPriority 
+
+Otherwise it is the value of
+
+ InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.X_INTENO_COM_VLAN.VLANPriority.
+
+#Refs 15850:  Bugg> TR069 when creating IPTV interface, the order on which things are created/set is important.
+    Remove dependency when setting WANIPConnection.{i}. parameters.
+
+#Refs 15852:  Software Development> ubus call router.wireless temperature
+    fetch wireless chip temperature information by ubus command
+
+#Refs 15858:  Feature request> SYSLOG report of /etc/bootreason
+    syslog reporting of device bootreason
+
+#Refs 15859:  Bugg>  EX400 connect as UBUS report device is connected when link is down.
+    EX400: Extender/Repeater jumping devices in Portal is now corrected.
+
+
+#Refs 15874:  Feature request> tr-98 InternetGatewayDevice.X_INTENO_SE_Owsd.X_INTENO_SE_ListenObj.*. needs support for user
+    Add new parameter to set owsd list user
+ 
+ InternetGatewayDevice.X_INTENO_SE_Owsd.X_INTENO_SE_ListenObj.{i}.UserSupport
+ 
+
+#Refs 15897:  Bugg> TR-098-1-2-1 specifies value to be Base64 encoded value but icwmp expects string
+    - InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DHCPOption.{i}.Value type is base 64
+
+ - Set  Base64 encoded value 
+
+#Refs 15905:  Bugg> kern.warn kernel: DFS_SW_VERSION=002.003.
+    Not more redundant DFS system log
+
+#Refs 15997:  Bugg> New catv.kate-swp in init.d
+    File catv.kate-swp in init.d have been removed
+
+#Refs 16029:  Feature request> ICE Client 5.1.13
+    new ice-client 5.1.13
+Features:
+-log service does not push all logs when ice-client restarts will pickup with time after it restarted
+-read crc_errors from the interface
+- removes log line for WiFi when all interfaces are requested
+- Changes parsing to support updated xavi_sw -t 20 API, fixing LAN topology map for XG6846
+
+#Refs 16068:  Bugg> TR069 VLAN management issue when adding multiple WAN interfaces  and setting VLAN paremeters
+    Fix issues related to VLAN settings through objects 
+InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
+InternetGatewayDevice.Layer2Bridging.Bridge.
+
+#Refs 16103:  Bugg> VOIP: ringing lines is different between EG400 and EG400-R1 (no DECT)
+    Updating VoIp channels to EG400-R1 that does not have DECT
+
+=================================================================================================================================
+
 Release notes for Iopsys Software version 3.16.0 
 ================================================
 Inteno Broadband Technology AB
