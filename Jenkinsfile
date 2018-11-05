@@ -284,30 +284,11 @@ def our_stages(boards){
 		}
 
 		/*
-		  If this is not the same broadcom profile as last compile we have to clean the
+		  clean the
 		  bcmkernel package, if there is no bcmkernel package just ignore the error.
 		*/
-		def current_profile = sh (script: 'sed -n \'s/^CONFIG_BCM_KERNEL_PROFILE="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
-
-		if (brcm_last_profile.length() > 0 ){
-			if (brcm_last_profile != current_profile ){
-				echo "Doing bcmkernel clean as brcm_last_profile=${brcm_last_profile} and current_profile=${current_profile}"
-				try {sh 'make package/feeds/broadcom/bcmkernel/clean' } catch (error){}
-			}
-		}
-		brcm_last_profile = current_profile
-
-		/* Also do a "make clean" if the arch is different from previous compile */
-		def current_arch = sh (script: 'sed -n \'s/^CONFIG_ARCH="\\(.*\\)"/\\1/p\' .config' ,returnStdout: true ).trim()
-
-		if (last_arch.length() > 0 ){
-			if (last_arch != current_arch ){
-				echo "Doing clean as last_arch=${last_arch} and current_arch=${current_arch}"
-				sh 'make clean'
-			}
-		}
-		last_arch = current_arch
-
+		echo "Doing bcmkernel clean"
+		try {sh 'make package/feeds/broadcom/bcmkernel/clean' } catch (error){}
 
 
 		stage (" ${board} Download") {
