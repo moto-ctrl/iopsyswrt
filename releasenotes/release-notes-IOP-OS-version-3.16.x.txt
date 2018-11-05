@@ -27,8 +27,8 @@ Inteno Broadband Technology AB
     Repeater has the same number of wireless interfaces as the master
 
 #Refs 15747:  Feature request> LAN ipv6 DHCP settings auto follow WAN6 interface
-    LAN IPv6 settings follow the WAN settings.
-
+    Support for LAN IPv6 settings follow the WAN settings.
+    activated with "uci set dhcp.lan.dhcpv6_follow_wan='1'"
 
 #Refs 15750:  Bugg> Web GUI Real Time Graph Firefox issue
     A trigger is added to stop watching the controller when user moves to new page.
