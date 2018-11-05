@@ -1,3 +1,42 @@
+Release notes for Iopsys Software version 4.1.4 (MTK Only) 
+=========================================================
+Inteno Broadband Technology AB
+
+#Refs 14221:  Bugg> EX400 Master/Repeater multicast stream kills WiFi uplink
+    EX400: multicast snooping is enabled in router mode.
+
+#Refs 15039:  Change request> Activate Beamforming default = ON
+    5G radio beamforming is default ON
+
+#Refs 15173:  Bugg> EX400: UBUS report device is connected when link is down=> faulty Portal Helpdesk topology map
+    EX400: Exterender/Repeater jumping devices in Portal is now corrected.
+
+#Refs 15333:  Bugg> Ubus not show correct MAC of extender/repeater
+    EX400: Correct MAC-adress for extender/repeaters is now seen in Portal/Helpdesk
+
+#Refs 15742:  Bugg> ubus call router.wireless temperature
+    Enable legacy 5G radio temperature UBUS and new updated UBUS for radio temperature
+
+#Refs 15754:  Bugg> ice-client does not identify WAN interface
+    WAN interface Up/Down speed is now correct
+
+#Refs 15789:  Bugg> EX400 as WIFI Repeater loose WIFI uplink
+    EX400 uplink conection have been enhanced (#15840)
+
+#Refs 15840:  Change request> testnet: add backup uplink connection test
+    Enhanced uplink connection test
+
+#Refs 15967:  Bugg> SSID can not contain & sign (probably other escape characters as well)
+    EX400: SSID can now contain "&" sign
+
+#Refs 16030:  Feature request> ICE Client 5.1.13
+     ice client 5.1.13:
+-log service does not push all logs when ice-client restarts will pickup with time after it restarted
+-read crc_errors from the interface
+- removes log line for WiFi when all interfaces are requested
+- Changes parsing to support updated xavi_sw -t 20 API, fixing LAN topology map for XG6846
+
+=================================================================================================
 Release notes for Iopsys Software version 4.1.3 
 ===============================================
 Inteno Broadband Technology AB
