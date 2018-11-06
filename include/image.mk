@@ -306,6 +306,7 @@ target-dir-%: FORCE
 	$(call prepare_rootfs,$(mkfs_cur_target_dir))
 	-mv $(mkfs_cur_target_dir).opkg $(mkfs_cur_target_dir)/etc/opkg
 	rm -f $(mkfs_cur_target_dir).conf
+	$(if $(ROOTFS_POSTPROCESS_COMMAND),$(call concat_cmd,$(ROOTFS_POSTPROCESS_COMMAND)))
 
 $(KDIR)/root.%: kernel_prepare
 	$(call Image/mkfs/$(word 1,$(target_params)),$(target_params))
@@ -368,7 +369,7 @@ DEFAULT_DEVICE_VARS := \
   UBOOTENV_IN_UBI KERNEL_IN_UBI \
   BLOCKSIZE PAGESIZE SUBPAGESIZE VID_HDR_OFFSET \
   UBINIZE_OPTS UIMAGE_NAME UBINIZE_PARTS \
-  SUPPORTED_DEVICES IMAGE_METADATA
+  SUPPORTED_DEVICES IMAGE_METADATA ROOTFS_POSTPROCESS_COMMAND
 
 define Device/ExportVar
   $(1) : $(2):=$$($(2))
