@@ -1,3 +1,14 @@
+lease notes for Iopsys Software version 3.16.2 
+==============================================
+Inteno Broadband Technology AB
+
+#Refs 15566:  Support>  DG400 Prime and EG400 Iptables --LOG-prefix not working
+    Iptables supports extension feature -j LOG
+
+#Refs 16178:  Bugg> LAN ipv6 DHCP settings auto not working by default
+    LAN IPv6 settings follow the WAN settings.
+
+
 Release notes for Iopsys Software version 3.16.1 
 ================================================
 Inteno Broadband Technology AB
