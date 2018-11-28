@@ -54,6 +54,7 @@ function install_pkgs()
 bison
 build-essential
 ccache
+curl
 execstack
 flex
 g++
