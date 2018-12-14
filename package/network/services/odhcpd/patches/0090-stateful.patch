@@ -1,63 +1,61 @@
 diff --git a/src/config.c b/src/config.c
-index 2c35aab..732c216 100644
+index 2c35aab..35e6f6c 100644
 --- a/src/config.c
 +++ b/src/config.c
-@@ -148,6 +148,7 @@ enum {
- 	ODHCPD_ATTR_LEASEFILE,
- 	ODHCPD_ATTR_LEASETRIGGER,
- 	ODHCPD_ATTR_LOGLEVEL,
-+	ODHCPD_ATTR_STATEFUL_TYPE,
- 	ODHCPD_ATTR_MAX
+@@ -62,6 +62,7 @@ enum {
+ 	IFACE_ATTR_PD_CER,
+ 	IFACE_ATTR_NDPROXY_ROUTING,
+ 	IFACE_ATTR_NDPROXY_SLAVE,
++	IFACE_ATTR_STATEFUL_TYPE,
+ 	IFACE_ATTR_MAX
  };
  
-@@ -157,6 +158,7 @@ static const struct blobmsg_policy odhcpd_attrs[LEASE_ATTR_MAX] = {
- 	[ODHCPD_ATTR_LEASEFILE] = { .name = "leasefile", .type = BLOBMSG_TYPE_STRING },
- 	[ODHCPD_ATTR_LEASETRIGGER] = { .name = "leasetrigger", .type = BLOBMSG_TYPE_STRING },
- 	[ODHCPD_ATTR_LOGLEVEL] = { .name = "loglevel", .type = BLOBMSG_TYPE_INT32 },
-+	[ODHCPD_ATTR_STATEFUL_TYPE] = { .name = "statefultype", .type = BLOBMSG_TYPE_INT32 },
+@@ -104,6 +105,7 @@ static const struct blobmsg_policy iface_attrs[IFACE_ATTR_MAX] = {
+ 	[IFACE_ATTR_RA_MTU] = { .name = "ra_mtu", .type = BLOBMSG_TYPE_INT32 },
+ 	[IFACE_ATTR_NDPROXY_ROUTING] = { .name = "ndproxy_routing", .type = BLOBMSG_TYPE_BOOL },
+ 	[IFACE_ATTR_NDPROXY_SLAVE] = { .name = "ndproxy_slave", .type = BLOBMSG_TYPE_BOOL },
++	[IFACE_ATTR_STATEFUL_TYPE] = { .name = "dhcpv6_stateful_type", .type = BLOBMSG_TYPE_INT32 },
  };
  
- const struct uci_blob_param_list odhcpd_attr_list = {
-@@ -294,6 +296,11 @@ static void set_config(struct uci_section *s)
- 			setlogmask(LOG_UPTO(config.log_level));
- 		}
- 	}
-+
-+	if ((c = tb[ODHCPD_ATTR_STATEFUL_TYPE])) {
-+		config.stateful_type = blobmsg_get_u32(c);
+ static const struct uci_blob_param_info iface_attr_info[IFACE_ATTR_MAX] = {
+@@ -212,6 +214,7 @@ static void set_interface_defaults(struct interface *iface)
+ 	iface->learn_routes = 1;
+ 	iface->dhcpv4_leasetime = 43200;
+ 	iface->dhcpv6_assignall = true;
++	iface->dhcpv6_stateful_type = 3;
+ 	iface->ra_managed = RA_MANAGED_MFLAG;
+ 	iface->ra_maxinterval = 600;
+ 	iface->ra_mininterval = iface->ra_maxinterval/3;
+@@ -718,6 +721,12 @@ int config_parse_interface(void *data, size_t len, const char *name, bool overwr
+ 	if ((c = tb[IFACE_ATTR_NDPROXY_SLAVE]))
+ 		iface->external = blobmsg_get_bool(c);
+ 
++	if (iface->ra_managed == 0) {
++		iface->dhcpv6_stateful_type = 3;
++	} else if ((c = tb[IFACE_ATTR_STATEFUL_TYPE])) {
++		iface->dhcpv6_stateful_type = blobmsg_get_u32(c);
 +	}
 +
- }
+ 	return 0;
  
- static double parse_leasetime(struct blob_attr *c) {
+ err:
 diff --git a/src/dhcpv6-ia.c b/src/dhcpv6-ia.c
-index dd549e6..e76aee5 100644
+index dd549e6..883bb07 100644
 --- a/src/dhcpv6-ia.c
 +++ b/src/dhcpv6-ia.c
-@@ -1095,8 +1095,8 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
- 
- 	struct dhcpv6_assignment *first = NULL;
- 	dhcpv6_for_each_option(start, end, otype, olen, odata) {
--		bool is_pd = (otype == DHCPV6_OPT_IA_PD);
--		bool is_na = (otype == DHCPV6_OPT_IA_NA);
-+        bool is_pd = (otype == DHCPV6_OPT_IA_PD);
-+        bool is_na = (otype == DHCPV6_OPT_IA_NA);
- 		bool ia_addr_present = false;
- 		if (!is_pd && !is_na)
- 			continue;
 @@ -1168,8 +1168,10 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
  				hdr->msg_type == DHCPV6_MSG_REQUEST ||
  				(hdr->msg_type == DHCPV6_MSG_REBIND && !a)) {
  			bool assigned = !!a;
-+            bool hand_out_na = (config.stateful_type == 1 || config.stateful_type == 3);
-+            bool hand_out_pd = (config.stateful_type == 2 || config.stateful_type == 3);
++			bool hand_out_na = (iface->dhcpv6_stateful_type == 1 || iface->dhcpv6_stateful_type == 3);
++			bool hand_out_pd = (iface->dhcpv6_stateful_type == 2 || iface->dhcpv6_stateful_type == 3);
  
 -			if (!a && !iface->no_dynamic_dhcp) {
 +			if (!a && !iface->no_dynamic_dhcp && (hand_out_na || hand_out_pd)) {
  				/* Create new binding */
  				a = calloc(1, sizeof(*a) + clid_len);
  				if (a) {
-@@ -1189,11 +1191,11 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
+@@ -1189,10 +1191,10 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
  						odhcpd_urandom(a->key, sizeof(a->key));
  					memcpy(a->clid_data, clid_data, clid_len);
  
@@ -66,21 +64,19 @@ index dd549e6..e76aee5 100644
  						while (!(assigned = assign_pd(iface, a)) &&
  								!a->managed_size && ++a->length <= 64);
 -					else
--						assigned = assign_na(iface, a);
-+                    else if (is_na && hand_out_na)
-+                        assigned = assign_na(iface, a);
++					else if (is_na && hand_out_na)
+ 						assigned = assign_na(iface, a);
  
  					if (a->managed_size && !assigned)
- 						return -1;
 diff --git a/src/odhcpd.h b/src/odhcpd.h
-index 3d8f254..c4e4652 100644
+index 3d8f254..d47a28c 100644
 --- a/src/odhcpd.h
 +++ b/src/odhcpd.h
-@@ -103,6 +103,7 @@ struct config {
- 	char *dhcp_cb;
- 	char *dhcp_statefile;
- 	int log_level;
-+	int stateful_type;
- } config;
+@@ -207,6 +207,7 @@ struct interface {
+ 	void *dhcpv6_raw;
+ 	size_t dhcpv6_raw_len;
+ 	bool dhcpv6_assignall;
++	int dhcpv6_stateful_type;
  
- 
+ 	char *upstream;
+ 	size_t upstream_len;
