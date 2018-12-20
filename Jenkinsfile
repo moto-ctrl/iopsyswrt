@@ -356,13 +356,13 @@ def our_stages(boards){
 				echo "Create the folder for the new image(s)"
 
 				def mkdir_path = "${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
-				if ( customer != "" )
+				if ( (customer != "") && (customer != "GNI") )
 					mkdir_path = "${sw_path}/CUSTOMER/${customer}/${dirname}"
 
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
-				if ( customer != "" ) {
+				if ( (customer != "") && (customer != "GNI")  ) {
 					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${customer}/${dirname}/"
 				}
 				/* firmware file */
@@ -374,7 +374,7 @@ def our_stages(boards){
 				}
 
 				/* packages if type is alpha || beta || rc || release */
-				if ( customer == "" && (build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) ) {
+				if ( (customer == ""  || customer == "GNI" ) && (build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) ) {
 
 					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
 					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
