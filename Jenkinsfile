@@ -80,13 +80,14 @@
    ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
 */
 
-broadcom_boards = [ "cg300", "eg300", "dg301", "dg301al", "vg50",
-		   "eg200", "dg200", "dg200al",
-		   "dg150",
-		   "dg150v2",
-		   "dg150alv2",
+broadcom_boards = [
+		"dg400","eg400","sdx810_rg","dg400prime","f104w",
 
-		   "dg400","eg400","sdx810_rg","dg400prime","f104w",
+		"cg300", "eg300", "dg301", "dg301al", "vg50",
+		"eg200", "dg200", "dg200al",
+		"dg150",
+		"dg150v2",
+		"dg150alv2",
 ]
 
 mediatek_boards = [ "ex400","sdx810_ap"]
