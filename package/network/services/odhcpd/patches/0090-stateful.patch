@@ -1,82 +1,83 @@
 diff --git a/src/config.c b/src/config.c
-index 2c35aab..35e6f6c 100644
+index 2c35aab..7efd49f 100644
 --- a/src/config.c
 +++ b/src/config.c
-@@ -62,6 +62,7 @@ enum {
+@@ -62,6 +62,8 @@ enum {
  	IFACE_ATTR_PD_CER,
  	IFACE_ATTR_NDPROXY_ROUTING,
  	IFACE_ATTR_NDPROXY_SLAVE,
-+	IFACE_ATTR_STATEFUL_TYPE,
++	IFACE_ATTR_DHCPV6_PD,
++	IFACE_ATTR_DHCPV6_NA,
  	IFACE_ATTR_MAX
  };
  
-@@ -104,6 +105,7 @@ static const struct blobmsg_policy iface_attrs[IFACE_ATTR_MAX] = {
+@@ -104,6 +106,8 @@ static const struct blobmsg_policy iface_attrs[IFACE_ATTR_MAX] = {
  	[IFACE_ATTR_RA_MTU] = { .name = "ra_mtu", .type = BLOBMSG_TYPE_INT32 },
  	[IFACE_ATTR_NDPROXY_ROUTING] = { .name = "ndproxy_routing", .type = BLOBMSG_TYPE_BOOL },
  	[IFACE_ATTR_NDPROXY_SLAVE] = { .name = "ndproxy_slave", .type = BLOBMSG_TYPE_BOOL },
-+	[IFACE_ATTR_STATEFUL_TYPE] = { .name = "dhcpv6_stateful_type", .type = BLOBMSG_TYPE_INT32 },
++	[IFACE_ATTR_DHCPV6_PD] = { .name = "dhcpv6_pd", .type = BLOBMSG_TYPE_BOOL },
++	[IFACE_ATTR_DHCPV6_NA] = { .name = "dhcpv6_na", .type = BLOBMSG_TYPE_BOOL },
  };
  
  static const struct uci_blob_param_info iface_attr_info[IFACE_ATTR_MAX] = {
-@@ -212,6 +214,7 @@ static void set_interface_defaults(struct interface *iface)
+@@ -212,6 +216,8 @@ static void set_interface_defaults(struct interface *iface)
  	iface->learn_routes = 1;
  	iface->dhcpv4_leasetime = 43200;
  	iface->dhcpv6_assignall = true;
-+	iface->dhcpv6_stateful_type = 3;
++	iface->dhcpv6_pd = true;
++	iface->dhcpv6_na = true;
  	iface->ra_managed = RA_MANAGED_MFLAG;
  	iface->ra_maxinterval = 600;
  	iface->ra_mininterval = iface->ra_maxinterval/3;
-@@ -718,6 +721,12 @@ int config_parse_interface(void *data, size_t len, const char *name, bool overwr
+@@ -718,6 +724,12 @@ int config_parse_interface(void *data, size_t len, const char *name, bool overwr
  	if ((c = tb[IFACE_ATTR_NDPROXY_SLAVE]))
  		iface->external = blobmsg_get_bool(c);
  
-+	if (iface->ra_managed == 0) {
-+		iface->dhcpv6_stateful_type = 3;
-+	} else if ((c = tb[IFACE_ATTR_STATEFUL_TYPE])) {
-+		iface->dhcpv6_stateful_type = blobmsg_get_u32(c);
-+	}
++	if ((c = tb[IFACE_ATTR_DHCPV6_PD]))
++		iface->dhcpv6_pd = blobmsg_get_u32(c);
++
++	if ((c = tb[IFACE_ATTR_DHCPV6_NA]))
++		iface->dhcpv6_na = blobmsg_get_u32(c);
 +
  	return 0;
  
  err:
 diff --git a/src/dhcpv6-ia.c b/src/dhcpv6-ia.c
-index dd549e6..883bb07 100644
+index dd549e6..ec0230a 100644
 --- a/src/dhcpv6-ia.c
 +++ b/src/dhcpv6-ia.c
-@@ -1168,8 +1168,10 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
- 				hdr->msg_type == DHCPV6_MSG_REQUEST ||
+@@ -1169,7 +1169,7 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
  				(hdr->msg_type == DHCPV6_MSG_REBIND && !a)) {
  			bool assigned = !!a;
-+			bool hand_out_na = (iface->dhcpv6_stateful_type == 1 || iface->dhcpv6_stateful_type == 3);
-+			bool hand_out_pd = (iface->dhcpv6_stateful_type == 2 || iface->dhcpv6_stateful_type == 3);
  
 -			if (!a && !iface->no_dynamic_dhcp) {
-+			if (!a && !iface->no_dynamic_dhcp && (hand_out_na || hand_out_pd)) {
++			if (!a && !iface->no_dynamic_dhcp && (iface->dhcpv6_pd || iface->dhcpv6_na)) {
  				/* Create new binding */
  				a = calloc(1, sizeof(*a) + clid_len);
  				if (a) {
-@@ -1189,10 +1191,10 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
+@@ -1189,10 +1189,10 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
  						odhcpd_urandom(a->key, sizeof(a->key));
  					memcpy(a->clid_data, clid_data, clid_len);
  
 -					if (is_pd)
-+					if (is_pd && hand_out_pd)
++					if (is_pd && iface->dhcpv6_pd)
  						while (!(assigned = assign_pd(iface, a)) &&
  								!a->managed_size && ++a->length <= 64);
 -					else
-+					else if (is_na && hand_out_na)
++					else if (is_na && iface->dhcpv6_na)
  						assigned = assign_na(iface, a);
  
  					if (a->managed_size && !assigned)
 diff --git a/src/odhcpd.h b/src/odhcpd.h
-index 3d8f254..d47a28c 100644
+index 3d8f254..f69ab9f 100644
 --- a/src/odhcpd.h
 +++ b/src/odhcpd.h
-@@ -207,6 +207,7 @@ struct interface {
+@@ -207,6 +207,8 @@ struct interface {
  	void *dhcpv6_raw;
  	size_t dhcpv6_raw_len;
  	bool dhcpv6_assignall;
-+	int dhcpv6_stateful_type;
++	bool dhcpv6_pd;
++	bool dhcpv6_na;
  
  	char *upstream;
  	size_t upstream_len;
