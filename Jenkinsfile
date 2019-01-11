@@ -65,6 +65,7 @@
 		easy350
 		easy550
 		speedport_smart3
+		norrland
 
 */
 
@@ -92,7 +93,7 @@ broadcom_boards = [
 
 mediatek_boards = [ "ex400","sdx810_ap"]
 
-intel_boards = [ "easy350", "easy550", "speedport_smart3" ]
+intel_boards = [ "easy350", "easy550", "speedport_smart3", "norrland" ]
 
 def all_boards = broadcom_boards + mediatek_boards + intel_boards
 
