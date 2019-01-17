@@ -313,10 +313,10 @@ def our_stages(boards){
 		stage ("${board} Build") {
 			echo "make "
 
-			if ( params.Clean_Method == "Clean" ){
+			//if ( params.Clean_Method == "Clean" ){
 				echo "Doing a make clean"
 				sh "make clean"
-			}
+			//}
 
 			try {
 				if ( Verbose_build ){
