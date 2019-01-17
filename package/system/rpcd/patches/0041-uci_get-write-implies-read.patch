@@ -1,0 +1,15 @@
+--- rpcd-2017-11-12-a0231be8-orig/uci.c	2018-10-12 15:58:31.785373896 +0200
++++ rpcd-2017-11-12-a0231be8/uci.c	2018-10-15 08:48:43.886821423 +0200
+@@ -527,7 +527,11 @@ rpc_uci_dump_section(struct uci_section
+ 	int count = 0;
+ 
+ 	if (!rpc_uci_section_access(username, s, 'r'))
+-		return 0;
++	{
++		// write access implies read access
++		if (!rpc_uci_section_access(username, s, 'w'))
++			return 0;
++	}
+ 
+ 	c = blobmsg_open_table(&buf, name);
+ 

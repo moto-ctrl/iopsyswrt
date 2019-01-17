@@ -1,0 +1,33 @@
+--- rpcd-2017-11-12-a0231be8-orig/uci.c	2018-10-12 15:58:31.785373896 +0200
++++ rpcd-2017-11-12-a0231be8/uci.c	2018-10-16 16:52:09.972638193 +0200
+@@ -251,16 +251,25 @@ static bool rpc_uci_option_username_in_l
+ static bool rpc_uci_section_access(const char *username, struct uci_section *s, char rw)
+ {
+ 	struct uci_element *e;
++	bool access = true;
++
+ 	// NULL username = don't do checking
+ 	if (!username)
+-		return true;
++		return access;
++
++	uci_foreach_element(&s->options, e) {
++		if (strncmp(ACCESS_PREFIX, e->name, (sizeof ACCESS_PREFIX)-1))
++			continue;
+ 
+-	uci_foreach_element(&s->options, e)
+-		if (!strncmp(ACCESS_PREFIX, e->name, (sizeof ACCESS_PREFIX) - 1) && e->name[(sizeof ACCESS_PREFIX) - 1] == rw)
+-			return rpc_uci_option_username_in_list(username, uci_to_option(e));
++		if (e->name[(sizeof ACCESS_PREFIX)-1] != rw) {
++			access = false;
++			continue;
++		}
+ 
++		return rpc_uci_option_username_in_list(username, uci_to_option(e));
++	}
+ 	// there was no access list, allow access
+-	return true;
++	return access;
+ }
+ 
+ static bool rpc_uci_option_access(const char *username, struct uci_option *o, char rw)
