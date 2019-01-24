@@ -2,6 +2,16 @@ Release notes for Iopsys Software version 3.16.3
 ================================================
 Inteno Broadband Technology AB
 
+#Refs 16715:  Bugg> OWSD: origin check broken
+Known Issue:
+    When connecting to owsd from any interface OWSD will match your origin against the configured origin in the last listener on that port.
+    Will be fixed in 3.16.4.
+
+#Refs 16521:  Bugg> dnsmasq fail to read files - security issue
+Known Issue:
+    Workaround: don't default reset from juci.
+    Corrections will be made in next release (3.16.4)
+
 #Refs 14432:  Bugg> Adding a new ACL object via TR069 only gives REJECT in firewall
     Add a parameter to InternetGatewayDevice.X_INTENO_SE_IpAccCfg.X_INTENO_SE_IpAccListCfgObj.{i} called Target (ACCEPT/REJECT)
 Implement related functions (Get and Set)
