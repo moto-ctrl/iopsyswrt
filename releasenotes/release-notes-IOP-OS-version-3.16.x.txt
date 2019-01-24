@@ -1,4 +1,101 @@
-lease notes for Iopsys Software version 3.16.2 
+Release notes for Iopsys Software version 3.16.3 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 14432:  Bugg> Adding a new ACL object via TR069 only gives REJECT in firewall
+    Add a parameter to InternetGatewayDevice.X_INTENO_SE_IpAccCfg.X_INTENO_SE_IpAccListCfgObj.{i} called Target (ACCEPT/REJECT)
+Implement related functions (Get and Set)
+Target is set to ACCEPT by default.
+
+#Refs 14983:  Change request> SYSLOG Reduction
+    Removed duplicated messages in ice-client log read.
+
+#Refs 15869:  Bugg> GUI bugg: Multiwan Timeout and Interval are only for Timeout
+    Multiwan3 fixed mapping between config and GUI.
+    Timeout sets option  mwan3.wan.timeout
+    Interval sets option mwan3.wan.interval
+
+#Refs 16089:  Bugg> Open IPv6 ports widget not working as indended?
+    JUCI: remove excluded ports restriction from IPv6 port forwarding.
+
+#Refs 16092:  Bugg> Unable to choose "any" protocol when adding new firewall rule
+    JUCI: firewall: add "Any" as an option to the protocol field.
+
+#Refs 16097:  Bugg> If box is registered to cloud user can not disable portal connection in GUI
+    JUCI->Ice-client: Hide Enable + URL fields in JUCI when ice-client is registered.
+
+#Refs 16125:  Bugg> WiFi TX multicast/Broadcast Packets counter is not resetted
+    TX Multicast/Broadcast is for interface  not for each station.
+    Removed from web GUI.
+
+#Refs 16130:  Bugg> BRCM Extender need to reboot after WPS pair
+    Repeater WPS pairing will reboot device after successful pairing.
+
+#Refs 16173:  Software Development> ICE Client 5.3.3
+    New ice client 5.3.3
+    Changes:
+    - Name provided by DHCP is also sent to the cloud allowing better helpdesk feedback and alerts to end users
+    - remove notice messages from logging as this data is now part of the monitoring data
+    - Initialize randomizer using time
+    - Remove SSID as default name for a device
+    - Clear reconnect counter when captured by the cloud (needed for monitoring & alerting)
+    - support new data model for temperature
+    - large script execution return values supported
+    - use unknown_random for serial and 11:11:11:11:11 as MAC and 'unknown' as firmware when ubus fails to provide system information. 
+    - This allows cloud server to still upgrade the box or reboot it.
+    - add ethernet port names to interface data
+    - fix to try to recover from logread pipe failure
+    - add support for ipv6 connections
+    - fix to lower impact on wifi
+    - fix monitor for clients that go offline, this caused reconnect counter to be incorrect
+    - remove some warning logs, lowering the amount of ice-client logging in the server
+    - WiFi temperature, channel and noise was no longer monitored
+    - fix script timeout in some conditions (example running 'wifi' in the script)
+    - fix script execution return value (was now 0 or 2 even if return 33 was done in the script)
+    - fix script return parameter values removal of unwanted single quotes
+    - WAN data transferred no longer fails when data transfers are fast on Gig type interfaces which cause counters to wrap around
+    - Script abort result parameters were incorrect
+    - fix for executing scripts larger than 4K (generated a corrupt script files to run)
+    - add backoff offset connection service to allow the server to control how long a client should stay away before reconnecting
+    - add setting syslog rate using float
+    - log filtering service configurable using [LogService] in server.ini filter0 filter1 ...  severity, type, trim leading chars example: filter0="local0.debug,ice,10"
+    - add iopsys default setting for log filtering
+
+#Refs 16177:  Support> ACSD FastChannel Switching Rules updates and startup issues
+    Automatic channel selection sometimes goes to Fast channel switch mode when it should be set to Slow Channel Switch mode. 
+    This makes WiFi unstable for user since the fast channel switching change channel regardless if STA er sending traffic or not. 
+    Updated configuration for WiFi that Fast Channel Switch is disabled.
+
+#Refs 16213:  Bugg> BCM43602 WIFI Unstability
+    WiFi stability improved.
+
+#Refs 16230:  Bugg> max_acs, enable WIFI AP channel changes from 1 to 2
+    WiFi: Autochannel optimization, value max_acs = 2.
+
+#Refs 16266:  Bugg> EG200: Voip: Distorted dial-tone heard in IOP3.16.2
+    EG200: Voice is corrected and supported.
+
+#Refs 16381:  Change request> Updated BSD config for RSSI
+    Bandsteering ruleset updated and improved.
+
+#Refs 16432:  Bugg> DG150v2: SIP voice delayed and cutting
+    DG150v2: SIP voice delayed and cutting is now corrected.
+
+#Refs 16477:  Change request> AutoChannel Scan time 60 minutes and AutoChannel mode to 1
+    WiFi: change scan timer to 60 minutes and acs_dfs=1 (no reentry)
+
+#Refs 16480:  Bugg> icwmpd memory leak
+    ICWMP: fix memory leak.
+
+#Refs 16483:  Bugg> Changing netmode profile doesn't reboot the box anymore
+    Changing netmode profile reboots the box.
+
+#Refs 16708:  Bugg> IUP timing issue on fast HW
+    IUP: add a delay in IUP to fix timing issue.
+=========================================================================================
+
+
+Release notes for Iopsys Software version 3.16.2 
 ==============================================
 Inteno Broadband Technology AB
 
@@ -58,13 +155,9 @@ Inteno Broadband Technology AB
 
 #Refs 15818:  Feature request> TR-069: unmannged bridge have no way of setting p bits
     Modifications consits in adding new parameter X_INTENO_COM_VLANPriority which sets option vlan8021p of vlan_interface section from layer2_interface_vlan config.
-If wan interface type is bridge so priority value is the value of 
- 
- InternetGatewayDevice.Layer2Bridging.Bridge.2.VLAN.1.X_INTENO_COM_VLANPriority 
-
-Otherwise it is the value of
-
- InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.X_INTENO_COM_VLAN.VLANPriority.
+    If wan interface type is bridge so priority value is the value of 
+    InternetGatewayDevice.Layer2Bridging.Bridge.2.VLAN.1.X_INTENO_COM_VLAN Priority Otherwise it is the value of
+    InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.X_INTENO_COM_VLAN.VLANPriority.
 
 #Refs 15850:  Bugg> TR069 when creating IPTV interface, the order on which things are created/set is important.
     Remove dependency when setting WANIPConnection.{i}. parameters.
@@ -81,14 +174,12 @@ Otherwise it is the value of
 
 #Refs 15874:  Feature request> tr-98 InternetGatewayDevice.X_INTENO_SE_Owsd.X_INTENO_SE_ListenObj.*. needs support for user
     Add new parameter to set owsd list user
- 
- InternetGatewayDevice.X_INTENO_SE_Owsd.X_INTENO_SE_ListenObj.{i}.UserSupport
+    InternetGatewayDevice.X_INTENO_SE_Owsd.X_INTENO_SE_ListenObj.{i}.UserSupport
  
 
 #Refs 15897:  Bugg> TR-098-1-2-1 specifies value to be Base64 encoded value but icwmp expects string
     - InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DHCPOption.{i}.Value type is base 64
-
- - Set  Base64 encoded value 
+    - Set  Base64 encoded value 
 
 #Refs 15905:  Bugg> kern.warn kernel: DFS_SW_VERSION=002.003.
     Not more redundant DFS system log
@@ -99,15 +190,14 @@ Otherwise it is the value of
 #Refs 16029:  Feature request> ICE Client 5.1.13
     new ice-client 5.1.13
 Features:
--log service does not push all logs when ice-client restarts will pickup with time after it restarted
--read crc_errors from the interface
-- removes log line for WiFi when all interfaces are requested
-- Changes parsing to support updated xavi_sw -t 20 API, fixing LAN topology map for XG6846
+    -log service does not push all logs when ice-client restarts will pickup with time after it restarted
+    -read crc_errors from the interface
+    - removes log line for WiFi when all interfaces are requested
+    - Changes parsing to support updated xavi_sw -t 20 API, fixing LAN topology map for XG6846
 
 #Refs 16068:  Bugg> TR069 VLAN management issue when adding multiple WAN interfaces  and setting VLAN paremeters
     Fix issues related to VLAN settings through objects 
-InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-InternetGatewayDevice.Layer2Bridging.Bridge.
+    InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.InternetGatewayDevice.Layer2Bridging.Bridge.
 
 #Refs 16103:  Bugg> VOIP: ringing lines is different between EG400 and EG400-R1 (no DECT)
     Updating VoIp channels to EG400-R1 that does not have DECT
@@ -296,4 +386,4 @@ JUCI can now only write/read from a specific folder outside of the normal system
 
 
 
-Copyright (C) 2012-2018 Inteno Broadband Technology AB. All rights reserved.
+Copyright (C) 2012-2019 Inteno Broadband Technology AB. All rights reserved.
