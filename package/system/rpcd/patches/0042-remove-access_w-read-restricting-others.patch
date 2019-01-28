@@ -1,0 +1,21 @@
+--- rpcd-2017-11-12-a0231be8/uci.c	2019-01-28 08:54:05.590033221 +0100
++++ rpcd-2017-11-12-a0231be8-changed/rpcd-2017-11-12-a0231be8/uci.c	2019-01-28 08:44:34.998304848 +0100
+@@ -261,10 +261,16 @@
+ 		if (strncmp(ACCESS_PREFIX, e->name, (sizeof ACCESS_PREFIX)-1))
+ 			continue;
+ 
+-		if (e->name[(sizeof ACCESS_PREFIX)-1] != rw) {
++		/**
++		 * if an _access_ list is found and we are looking for write acess
++		 a user HAS to be in a _access_w list for it to be granted
++		 * if we are looking for read access, and there is no read list,
++		 we want access to be granted */
++		if (rw == 'w')
+ 			access = false;
++
++		if (e->name[(sizeof ACCESS_PREFIX)-1] != rw)
+ 			continue;
+-		}
+ 
+ 		return rpc_uci_option_username_in_list(username, uci_to_option(e));
+ 	}
