@@ -1,3 +1,31 @@
+Release notes for Iopsys Software version 3.16.4 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 16334:  Software Development> Make it possible to use EXT LED in DG200 to notify end user new sw is ready
+    customer code: support for set EXT LED behavior to show available online upgrades.
+
+#Refs 16521:  Bugg> dnsmasq fail to read files
+    Dnsmasq: fixed access rights for folders containing dnsmasq configurations.
+
+#Refs 16559:  Bugg> SECURITY: CVE-2018-20487
+    SECURITY: CVE-2018-20487 fixed:
+    Firewall: Do not allow include sections to run scripts located in unsafe folders:
+    */dev
+    */tmp
+    */mnt
+
+#Refs 16724:  Bugg> Network -> Connections ACL issue with 'list _acess_w'
+    RPC: changed how _access_w is handled in UCI configuration files.
+    Before: "_access_w admin" give admin read and write access but no one else read or write access
+    After: "_access_w admin" give admin read and write access and all other users read but not write access.
+
+#Refs 16751:  Change request> ICE Client 5.3.5
+    Ice-client: new version 5.3.5:
+    fix SSDP parsing when presentationURL is empty. Can occur with some UPnP enabled devices.
+    fix to avoid sending empty lines in syslog to cloud.
+
+
 Release notes for Iopsys Software version 3.16.3 
 ================================================
 Inteno Broadband Technology AB
