@@ -115,12 +115,13 @@ function upgrade_nodejs()
 {
 	local node_ver=$(nodejs --version)
 	case "$node_ver" in
-		v6*) return
+		v10*) return
 	esac
-	echo "Nodejs package needs to be upgraded to version 6"
+	echo "Nodejs package needs to be upgraded to version 10"
 	read -p "Do you approve upgrade of this package (y/n): " ans
 	if [ "$ans" == "y" ]; then
-		curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+		curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh
+		sudo bash nodesource_setup.sh
 		sudo apt-get install -y nodejs
 	else
 		echo "Skipping install of node.js"
