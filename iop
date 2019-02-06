@@ -123,6 +123,7 @@ function upgrade_nodejs()
 		curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh
 		sudo bash nodesource_setup.sh
 		sudo apt-get install -y nodejs
+		rm -f nodesource_setup.sh
 	else
 		echo "Skipping install of node.js"
 		return
