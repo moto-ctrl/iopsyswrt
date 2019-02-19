@@ -489,7 +489,7 @@ def test_stages() {
                                 build job: 'test_01_updateALLsimple_stage', wait : false
                             }
                             if ( iopsys_version == "4" ){  
-                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
+                                build job: 'test_01_updateALLsimple_IOP4_RC', wait : false
                             }                    
                     }
                     if ( build_type == "RELEASE") {
