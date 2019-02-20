@@ -1,3 +1,115 @@
+Release notes for Iopsys Software version 4.1.5 (MTK only) 
+=========================================================
+Inteno Broadband Technology AB
+
+#Refs 13662:  Bugg> UPnP IGD not activiated until device is restarted
+    - miniupnpd service is restarted in each modification made with GUI 
+- ON/OFF button is added in GUI page to enable and disable upnpd.config.enable option
+
+#Refs 14814:  Bugg> New DDNS config needs option  lookup_host set from web GUI
+    JUCI, fix DDNS to match the new backend.
+
+#Refs 14943:  Bugg> IPTV Multicast issues on EX400 
+    Enabling Multicast acceleration.
+
+#Refs 15020:  Bugg> Static WAN address broadcast field mismatch config
+    JUCI: fix bug with the broadcast address on different interface types.
+
+#Refs 15148:  Bugg> icwmp http issue introduced by curl >=7.54.0
+    ICWMP:Fixed issue with curl sending Authorization HTTP header in only first request but not second.
+
+#Refs 15166:  Bugg> EX400: incorrected logging of version
+    Change syslog of software version to match Broadcom boards.
+
+#Refs 15250:  Bugg> EX400: excessive kernel logging
+    Reduce log level to avoid log floding from the kernel.
+
+#Refs 15368:  Bugg> EX400: as Extender/Repeater with disable LED. LED's still lit.
+    Support disabling of LED's in Extender/Repeater mode
+
+#Refs 15418:  Bugg> EX400 Zerotouch not working in Router mode
+    Fix Zero touch when EX400 is running as master.
+
+#Refs 15519:  Bugg> CVE-2018-14533
+    Security issue fixed:CVE-2018-14533
+JUCI is now only allowed to write/read from /tmp/juci and not from /tmp/.
+
+#Refs 15844:  Bugg> Adding hostname entry requires dnsmasq restart, reload is not enough
+    Dnsmasq reload is now restarting the daemon.
+
+#Refs 15902:  Bugg> EX400 repeater can't connect on channel  132/40 and 136/40
+    Enable channel 132/40 and 136/40.
+
+#Refs 16149:  Bugg> EX400: Router mode, omcproxy may crash when interface wan6 comes up
+    Fix Omcproxy crash related to IPv6.
+
+#Refs 16174:  Software Development> ICE Client 5.3.6
+    Changes:
+- Name provided by DHCP is also sent to the cloud allowing better helpdesk feedback and alerts to end users
+- remove notice messages from logging as this data is now part of the monitoring data
+- Initialize randomizer using time
+- Remove SSID as default name for a device
+- Clear reconnect counter when captured by the cloud (needed for monitoring & alerting)
+- support new data model for temperature
+- large script execution return values supported
+- use unknown_random for serial and 11:11:11:11:11 as MAC and 'unknown' as firmware when ubus fails to provide system information. This allows cloud server to still upgrade the box or reboot it.
+- add ethernet port names to interface data
+- fix to try to recover from logread pipe failure
+- add support for ipv6 connections
+- fix to lower impact on wifi
+- fix monitor for clients that go offline, this caused reconnect counter to be incorrect
+- remove some warning logs, lowering the amount of ice-client logging in the server
+- fix script timeout in some conditions (example running 'wifi' in the script)
+- fix script execution return value (was now 0 or 2 even if return 33 was done in the script)
+- fix script return parameter values removal of unwanted single quotes
+- WAN data transferred no longer fails when data transfers are fast on Gig type interfaces which cause counters to wrap around
+- Script abort result parameters were incorrect
+- fix for executing scripts larger than 4K (generated a corrupt script files to run)
+- add backoff offset connection service to allow the server to control how long a client should stay away before reconnecting
+- add setting syslog rate using float
+- log filtering service configurable using [LogService] in server.ini filter0 filter1 ...  severity, type, trim leading chars example: filter0="local0.debug,ice,10"
+- add iopsys default setting for log filtering
+- fix WAN traffic glitch for statistics
+- change 'log suppressed' message to be more accurate
+- Statistics of client ssid now average related to data transferred to improve detection of impacting clients in the network
+
+#Refs 16204:  Bugg> EX400: USB device not mounted after reboot
+    Fix USB mount after a reboot.
+
+#Refs 16219:  Software Development> ICWMP STUN
+    TR069:STUN support added to icwmp
+
+#Refs 16222:  Change request> Make restoredefault Softrestoredefault if EX400 have been zerotouched. (Protect EX400 WIFI Uplink)
+    Enabled WiFi Uplink (restore-default will preserve WiFi Uplink settings)
+
+#Refs 16311:  Bugg> EX400: SYSLOG report of /etc/bootreason OR Software Upgrade
+    Add boot reason and firmware name in syslogs.
+
+#Refs 16316:  Bugg> UBUS stops replying at random, questd crash
+    Improve questd responsiveness while gathering information about LAN clients
+
+#Refs 16331:  Bugg> Beacon frames show wrong Information
+    Fix correct information in Beacon frames.
+
+#Refs 16430:  Bugg> EX400 DDR Size improvements
+    DDR config setting updated to enable more RAM. 
+The change will be activated after two reboots.
+
+#Refs 16513:  Bugg> Extensive logging by  miniupnp
+    Reduce logging of UPnP.
+
+#Refs 16561:  Bugg> JUCI: menu access broken in 4.1.4
+    JUCI: fix adaptation script.
+
+#Refs 16620:  Bugg> User can access page 'disable firewall'
+    JUCI: hide Firewall page containing button to disable the firewall from the "user" user.
+
+#Refs 16638:  Bugg> OWSD instability
+    Patch libwebsocket to fix OWSD crashing issue.
+
+#Refs 16721:  Bugg> dnsmasq fail to read files
+    Reboot: make sure that /rom/overlay/etc always is created with the correct permissions.
+
 Release notes for Iopsys Software version 4.1.4 (MTK Only) 
 =========================================================
 Inteno Broadband Technology AB
