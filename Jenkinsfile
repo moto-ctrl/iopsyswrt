@@ -315,8 +315,8 @@ def our_stages(boards){
 
 			//if ( params.Clean_Method == "Clean" ){
 				echo "Doing a make clean"
-				sh "make clean"
-				sh "rm -rf ./build_dir/target-*"
+				//sh "make clean"
+				sh "make distclean"
 			//}
 
 			try {
