@@ -53,10 +53,10 @@
 		dg150v2
 		dg150alv2
 
-		dg400
-		eg400
-		f104w
 		dg400prime
+		eg400
+		dg400
+		f104w
 		sdx810_rg
 
 		ex400
@@ -82,9 +82,9 @@
 */
 
 broadcom_boards = [
-		"dg400","eg400","sdx810_rg","dg400prime","f104w",
+		"dg400prime","eg400","sdx810_rg","dg400","f104w",
 
-		"cg300", "eg300", "dg301", "dg301al", "vg50",
+		"eg300", "cg300", "dg301", "dg301al", "vg50",
 		"eg200", "dg200", "dg200al",
 		"dg150",
 		"dg150v2",
@@ -315,8 +315,7 @@ def our_stages(boards){
 
 			//if ( params.Clean_Method == "Clean" ){
 				echo "Doing a make clean"
-				//sh "make clean"
-				sh "make distclean"
+				sh "make clean"
 			//}
 
 			try {
