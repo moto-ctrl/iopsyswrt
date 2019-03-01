@@ -1,0 +1,13 @@
+diff --git a/src/dhcpv6-ia.c b/src/dhcpv6-ia.c
+index ec0230a..76bb806 100644
+--- a/src/dhcpv6-ia.c
++++ b/src/dhcpv6-ia.c
+@@ -1203,7 +1203,7 @@ ssize_t dhcpv6_handle_ia(uint8_t *buf, size_t buflen, struct interface *iface,
+ 			if (!assigned || iface->ia_addr_len == 0)
+ 				/* Set error status */
+ 				status = (is_pd) ? DHCPV6_STATUS_NOPREFIXAVAIL : DHCPV6_STATUS_NOADDRSAVAIL;
+-			else if (assigned && !first && hdr->msg_type != DHCPV6_MSG_REBIND) {
++			else if (accept_reconf && assigned && !first && hdr->msg_type != DHCPV6_MSG_REBIND) {
+ 				size_t handshake_len = 4;
+ 				buf[0] = 0;
+ 				buf[1] = DHCPV6_OPT_RECONF_ACCEPT;
