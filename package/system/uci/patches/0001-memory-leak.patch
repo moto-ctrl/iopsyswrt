@@ -1,0 +1,142 @@
+From 770b43a97d2f414775e47667b2b792d2a3130b07 Mon Sep 17 00:00:00 2001
+From: "ke.hu" <ke.hu@iopsys.eu>
+Date: Mon, 4 Mar 2019 12:30:17 +0100
+Subject: [PATCH] memory leak
+
+---
+ file.c | 56 ++++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 34 insertions(+), 22 deletions(-)
+
+diff --git a/file.c b/file.c
+index 341a706..265b90a 100644
+--- a/file.c
++++ b/file.c
+@@ -70,8 +70,6 @@ __private void uci_getln(struct uci_context *ctx, int offset)
+ 
+ 		pctx->bufsz *= 2;
+ 		pctx->buf = uci_realloc(ctx, pctx->buf, pctx->bufsz);
+-		if (!pctx->buf)
+-			UCI_THROW(ctx, UCI_ERR_MEM);
+ 	} while (1);
+ }
+ 
+@@ -437,8 +435,13 @@ static void uci_parse_config(struct uci_context *ctx)
+ 	} else {
+ 		uci_fill_ptr(ctx, &ptr, &pctx->package->e);
+ 		e = uci_lookup_list(&pctx->package->sections, name);
+-		if (e)
++		if (e) {
+ 			ptr.s = uci_to_section(e);
++
++			if ((ctx->flags & UCI_FLAG_STRICT) && strcmp(ptr.s->type, type))
++				uci_parse_error(ctx, "section of different type overwrites prior section with same name");
++		}
++
+ 		ptr.section = name;
+ 		ptr.value = type;
+ 
+@@ -735,17 +738,6 @@ static void uci_file_commit(struct uci_context *ctx, struct uci_package **packag
+ 	if ((asprintf(&filename, "%s/.%s.uci-XXXXXX", ctx->confdir, p->e.name) < 0) || !filename)
+ 		UCI_THROW(ctx, UCI_ERR_MEM);
+ 
+-	if (!mktemp(filename))
+-		*filename = 0;
+-
+-	if (!*filename) {
+-		free(filename);
+-		UCI_THROW(ctx, UCI_ERR_IO);
+-	}
+-
+-	if ((stat(filename, &statbuf) == 0) && ((statbuf.st_mode & S_IFMT) != S_IFREG))
+-		UCI_THROW(ctx, UCI_ERR_IO);
+-
+ 	/* open the config file for writing now, so that it is locked */
+ 	f1 = uci_open_stream(ctx, p->path, NULL, SEEK_SET, true, true);
+ 
+@@ -780,6 +772,17 @@ static void uci_file_commit(struct uci_context *ctx, struct uci_package **packag
+ 			goto done;
+ 	}
+ 
++	if (!mktemp(filename))
++		*filename = 0;
++
++	if (!*filename) {
++		free(filename);
++		UCI_THROW(ctx, UCI_ERR_IO);
++	}
++
++	if ((stat(filename, &statbuf) == 0) && ((statbuf.st_mode & S_IFMT) != S_IFREG))
++		UCI_THROW(ctx, UCI_ERR_IO);
++
+ 	f2 = uci_open_stream(ctx, filename, p->path, SEEK_SET, true, true);
+ 	uci_export(ctx, f2, p, false);
+ 
+@@ -795,9 +798,13 @@ done:
+ 	free(name);
+ 	free(path);
+ 	uci_close_stream(f1);
+-	if (do_rename && rename(filename, p->path)) {
+-		unlink(filename);
+-		UCI_THROW(ctx, UCI_ERR_IO);
++	if (do_rename) {
++		path = realpath(p->path, NULL);
++		if (!path || rename(filename, path)) {
++			unlink(filename);
++			UCI_THROW(ctx, UCI_ERR_IO);
++		}
++		free(path);
+ 	}
+ 	free(filename);
+ 	if (ctx->err)
+@@ -826,7 +833,7 @@ static char **uci_list_config_files(struct uci_context *ctx)
+ {
+ 	char **configs;
+ 	glob_t globbuf;
+-	int size, i;
++	int size, i, j, skipped;
+ 	char *buf;
+ 	char *dir;
+ 
+@@ -838,18 +845,22 @@ static char **uci_list_config_files(struct uci_context *ctx)
+ 	}
+ 
+ 	size = sizeof(char *) * (globbuf.gl_pathc + 1);
++	skipped = 0;
+ 	for(i = 0; i < globbuf.gl_pathc; i++) {
+ 		char *p;
+ 
+ 		p = get_filename(globbuf.gl_pathv[i]);
+-		if (!p)
++		if (!p) {
++			skipped++;
+ 			continue;
++		}
+ 
+ 		size += strlen(p) + 1;
+ 	}
+ 
+-	configs = uci_malloc(ctx, size);
+-	buf = (char *) &configs[globbuf.gl_pathc + 1];
++	configs = uci_malloc(ctx, size - skipped);
++	buf = (char *) &configs[globbuf.gl_pathc + 1 - skipped];
++	j = 0;
+ 	for(i = 0; i < globbuf.gl_pathc; i++) {
+ 		char *p;
+ 
+@@ -860,7 +871,7 @@ static char **uci_list_config_files(struct uci_context *ctx)
+ 		if (!uci_validate_package(p))
+ 			continue;
+ 
+-		configs[i] = buf;
++		configs[j++] = buf;
+ 		strcpy(buf, p);
+ 		buf += strlen(buf) + 1;
+ 	}
+@@ -921,3 +932,4 @@ __private UCI_BACKEND(uci_file_backend, "file",
+ 	.commit = uci_file_commit,
+ 	.list_configs = uci_list_config_files,
+ );
++
+-- 
+2.7.4
+
