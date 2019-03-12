@@ -358,14 +358,19 @@ def our_stages(boards){
 				echo "Create the folder for the new image(s)"
 
 				def mkdir_path = "${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
-				if ( (customer != "") && (customer != "GNI") )
-					mkdir_path = "${sw_path}/CUSTOMER/${customer}/${dirname}"
+				if ( (customer != "") && (customer != "GNI") ) {
+					def customers = customer.split(" ")
+					def folder = customers[customers.length -1]
+					mkdir_path = "${sw_path}/CUSTOMER/${folder}/${dirname}"
+				}
 
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
 				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 				if ( (customer != "") && (customer != "GNI")  ) {
-					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${customer}/${dirname}/"
+					def customers = customer.split(" ")
+					def folder = customers[customers.length -1]
+					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${folder}/${dirname}/"
 				}
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
