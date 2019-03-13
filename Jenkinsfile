@@ -388,14 +388,14 @@ def our_stages(boards){
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
-					sh "scp ./bin/targets/${target}/${subtarget}/${filename}* ${img_upload_path}"
+					sh "scp ./bin/targets/${target}/${subtarget}/${filename}-* ${img_upload_path}"
 					/* store filesystem tar file also */
 					if (store_rootfs) {
-						img_name = sh (script: "cd ./bin/targets/${target}/${subtarget}/ | echo ${filename}*", returnStdout: true ).trim()
+						img_name = sh (script: "find ./bin/targets/${target}/${subtarget}/ -name '${filename}-*' -printf %f", returnStdout: true ).trim()
 						sh "scp ./bin/targets/${target}/${subtarget}/*${board}-rootfs.tar.gz ${img_upload_path}/${img_name}-rootfs.tar.gz"
 					}
 				} else if ( iopsys_version == "3" ) {
-					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
+					sh "scp ./bin/${target}/${filename}-* ${img_upload_path}"
 				}
 
 				/* packages if type is alpha || beta || rc || release */
