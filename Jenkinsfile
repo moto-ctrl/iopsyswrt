@@ -391,7 +391,7 @@ def our_stages(boards){
 					sh "scp ./bin/targets/${target}/${subtarget}/${filename}* ${img_upload_path}"
 					/* store filesystem tar file also */
 					if (store_rootfs) {
-						img_name = sh (script: 'echo ./bin/targets/${target}/${subtarget}/${filename}*', returnStdout: true ).trim()
+						img_name = sh (script: "cd ./bin/targets/${target}/${subtarget}/ | echo ${filename}*", returnStdout: true ).trim()
 						sh "scp ./bin/targets/${target}/${subtarget}/*${board}-rootfs.tar.gz ${img_upload_path}/${img_name}-rootfs.tar.gz"
 					}
 				} else if ( iopsys_version == "3" ) {
