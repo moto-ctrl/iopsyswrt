@@ -30,6 +30,8 @@
 
 		Verbose_build	bolean
 
+		store_rootfs	bolean				// if this is set also store the rootfs as a tar file.
+
 		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
 
 		customer	string	def	""
@@ -135,7 +137,7 @@ switch (build_type) {
 		break;
 }
 
-/* set default value for email and customer if not set */
+/* Set default value for email and customer if not set */
 if (params.email == null)
 	email = "dev_se@inteno.se";
 
@@ -147,7 +149,7 @@ if (params.customer == null)
 echo "Parameter customer set to [${customer}]"
 
 /* Make sure that bolean parameters are actually bolean and not strings */
-/* variables to check: Parallel_build , Verbose_build */
+/* variables to check: Parallel_build, Verbose_build, store_rootfs */
 
 if (params.Parallel_build == null){
 	Parallel_build = false;
@@ -172,6 +174,18 @@ if (params.Verbose_build == null){
 	}
 }
 echo "Parameter Verbose set to [${Verbose_build}]"
+
+if (params.store_rootfs == null){
+	store_rootfs = false;
+}else{
+	if (params.store_rootfs){
+		store_rootfs = true;
+	}
+	else {
+		store_rootfs = false;
+	}
+}
+echo "Parameter store_rootfs set to [${store_rootfs}]"
 
 
 if (params.execute_on_node == null){
@@ -334,7 +348,6 @@ def our_stages(boards){
 			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
 			def subtarget = sh (script: 'sed -n \'s/^CONFIG_TARGET_SUBTARGET="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
 
-			
                         iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
 
@@ -376,6 +389,11 @@ def our_stages(boards){
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
 					sh "scp ./bin/targets/${target}/${subtarget}/${filename}* ${img_upload_path}"
+					/* store filesystem tar file also */
+					if (store_rootfs) {
+						img_name = sh (script: 'echo ./bin/targets/${target}/${subtarget}/${filename}*', returnStdout: true ).trim()
+						sh "scp ./bin/targets/${target}/${subtarget}/*${board}-rootfs.tar.gz ${img_upload_path}/${img_name}-rootfs.tar.gz"
+					}
 				} else if ( iopsys_version == "3" ) {
 					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
@@ -468,49 +486,48 @@ def test_stages() {
 	stage ('Test') {
                 echo "starting test"
                 if ( access_level == "private" ) {
-                    
+
                    // FIXME create testjobs with naming convention below
                    //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
-                   // 
+                   //
                    echo "start test of $build_type, IOP$iopsys_version access_level_$access_level"
                    if ( build_type == "ALPHA") {
-                            if ( iopsys_version == "3" ){  
+                            if ( iopsys_version == "3" ){
                                 build job: 'test_01_updateALLsimple_IOP3_alpha', wait : false
                             }
-                            if ( iopsys_version == "4" ){  
+                            if ( iopsys_version == "4" ){
                                 build job: 'test_01_updateALLsimple_IOP4_alpha', wait : false
-                            }                    
+                            }
                     }
                     if ( build_type == "BETA") {
-                            if ( iopsys_version == "3" ){  
+                            if ( iopsys_version == "3" ){
                                 build job: 'test_01_updateALLsimple_IOP3_beta', wait : false
                             }
-                            if ( iopsys_version == "4" ){  
+                            if ( iopsys_version == "4" ){
                                 build job: 'test_01_updateALLsimple_IOP4_beta', wait : false
-                            }                                            
+                            }
                     }
                     if ( build_type == "RC") {
-                            if ( iopsys_version == "3" ){  
+                            if ( iopsys_version == "3" ){
                                 build job: 'test_01_updateALLsimple_IOP3_RC', wait : false
                             }
-                            if ( iopsys_version == "4" ){  
+                            if ( iopsys_version == "4" ){
                                 build job: 'test_01_updateALLsimple_IOP4_RC', wait : false
-                            }                    
+                            }
                     }
                     if ( build_type == "RELEASE") {
-                            if ( iopsys_version == "3" ){  
+                            if ( iopsys_version == "3" ){
                                 build job: 'test_01_updateALLsimple_IOP3_release', wait : false
                             }
-                            if ( iopsys_version == "4" ){  
+                            if ( iopsys_version == "4" ){
                                 build job: 'test_01_updateALLsimple_IOP4_release', wait : false
                             }
                     }
                     if ( build_type == "NIGHTLY") {
-                        
                         echo "NIGHTLY test jobs triggered from each project"
                     }
                } //access_level == private
-               
+
              if ( access_level == "public" ) {
                    // FIXME create testjobs for openSDK
                    //build job: ' test_01_OpenSDK_IOP"$iopsys_version"_"$build_type", wait : false
