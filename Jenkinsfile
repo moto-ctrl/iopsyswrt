@@ -311,7 +311,12 @@ def our_stages(boards){
 
 		stage (" ${board} Download") {
 			echo "make download"
-			sh 'make download V=s'
+			try {
+				sh 'make -j $node_cpus download'
+			}
+			catch(error){
+				sh 'make download V=s'
+			}
 		}
 
 		stage ("${board} Tools") {
