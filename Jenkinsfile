@@ -350,8 +350,8 @@ def our_stages(boards){
 /*			catch(error){
 				sh 'make -j1 V=s'
 			}
-		}
-*/
+*/		}
+
 
 		stage ("${board} Result") {
 			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
