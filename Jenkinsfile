@@ -344,10 +344,14 @@ def our_stages(boards){
 					sh "make -j$node_cpus"
 				}
 			} /* if build fail rebuild non parallel and with verbose output */
-			catch(error){
+/* Do not do this for a while. */
+/* we get inconsistent build times.  */
+/* this forces us to look into why it fails, it should not really do that. */
+/*			catch(error){
 				sh 'make -j1 V=s'
 			}
 		}
+*/
 
 		stage ("${board} Result") {
 			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
