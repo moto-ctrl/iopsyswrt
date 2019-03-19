@@ -213,7 +213,9 @@ node(execute_on_node){
 
 	// Do all the build stuff in stages.
 	try{
-		our_stages(boards)
+		ansiColor('xterm'){
+			our_stages(boards)
+		}
                 test_stages()
 
 		// Email on success
@@ -250,8 +252,9 @@ def our_stages(boards){
 	def brcm_last_profile=""
 	def last_arch=""
 
-
 	stage('Initial setup'){
+		/* example showing color putput */
+		//sh 'ls --color /'
 
 		/* should we start with a clean workspace */
 		try {
@@ -286,25 +289,19 @@ def our_stages(boards){
 
 	stage ('Bootstrap') {
 		echo "bootstrap"
-		wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-			sh './iop bootstrap'
-		}
+		sh './iop bootstrap'
 	}
 
 	stage ('Feeds') {
 		echo "feeds"
-		wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-			sh './iop feeds_update'
-		}
+		sh './iop feeds_update'
 	}
 
 	for (String board : boards) {
 
 		stage (" ${board} genconfig") {
 			echo "genconfig ${board} ${customer}"
-			wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-				sh "./iop genconfig -c ${board} ${customer}"
-			}
+			sh "./iop genconfig -c ${board} ${customer}"
 		}
 
 		/*
@@ -318,30 +315,22 @@ def our_stages(boards){
 		stage (" ${board} Download") {
 			echo "make download"
 			try {
-				wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-					sh 'make -j $node_cpus download'
-				}
+				sh 'make -j $node_cpus download'
 			}
 			catch(error){
 				echo "Got error during Download. Redo make download one more time"
-				wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-					sh 'make download V=s'
-				}
+				sh 'make download V=s'
 			}
 		}
 
 		stage ("${board} Tools") {
 			echo "make tools"
-			wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-				sh "make -j $node_cpus tools/install"
-			}
+			sh "make -j $node_cpus tools/install"
 		}
 
 		stage ("${board} Toolchain") {
 			echo "make toolchain"
-			wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-				sh "make -j $node_cpus toolchain/install"
-			}
+			sh "make -j $node_cpus toolchain/install"
 		}
 
 		stage ("${board} Build") {
@@ -354,13 +343,9 @@ def our_stages(boards){
 
 //			try {
 				if ( Verbose_build ){
-					wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-						sh "make -j$node_cpus V=s"
-					}
+					sh "make -j$node_cpus V=s"
 				}else{
-					wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
-						sh "make -j$node_cpus"
-					}
+					sh "make -j$node_cpus"
 				}
 //			} /* if build fail rebuild non parallel and with verbose output */
 /* Do not do this for a while. */
