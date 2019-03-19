@@ -315,6 +315,7 @@ def our_stages(boards){
 				sh 'make -j $node_cpus download'
 			}
 			catch(error){
+				echo "Got error during Download. Redo make download one more time"
 				sh 'make download V=s'
 			}
 		}
