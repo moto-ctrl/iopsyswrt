@@ -286,19 +286,25 @@ def our_stages(boards){
 
 	stage ('Bootstrap') {
 		echo "bootstrap"
-		sh './iop bootstrap'
+		wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+			sh './iop bootstrap'
+		}
 	}
 
 	stage ('Feeds') {
 		echo "feeds"
-		sh './iop feeds_update'
+		wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+			sh './iop feeds_update'
+		}
 	}
 
 	for (String board : boards) {
 
 		stage (" ${board} genconfig") {
 			echo "genconfig ${board} ${customer}"
-			sh "./iop genconfig -c ${board} ${customer}"
+			wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+				sh "./iop genconfig -c ${board} ${customer}"
+			}
 		}
 
 		/*
@@ -312,22 +318,30 @@ def our_stages(boards){
 		stage (" ${board} Download") {
 			echo "make download"
 			try {
-				sh 'make -j $node_cpus download'
+				wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+					sh 'make -j $node_cpus download'
+				}
 			}
 			catch(error){
 				echo "Got error during Download. Redo make download one more time"
-				sh 'make download V=s'
+				wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+					sh 'make download V=s'
+				}
 			}
 		}
 
 		stage ("${board} Tools") {
 			echo "make tools"
-			sh "make -j $node_cpus tools/install"
+			wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+				sh "make -j $node_cpus tools/install"
+			}
 		}
 
 		stage ("${board} Toolchain") {
 			echo "make toolchain"
-			sh "make -j $node_cpus toolchain/install"
+			wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+				sh "make -j $node_cpus toolchain/install"
+			}
 		}
 
 		stage ("${board} Build") {
@@ -340,9 +354,13 @@ def our_stages(boards){
 
 //			try {
 				if ( Verbose_build ){
-					sh "make -j$node_cpus V=s"
+					wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+						sh "make -j$node_cpus V=s"
+					}
 				}else{
-					sh "make -j$node_cpus"
+					wrap([$class: 'AnsiColorBuildWrapper', 'colorMapName': 'xterm']) {
+						sh "make -j$node_cpus"
+					}
 				}
 //			} /* if build fail rebuild non parallel and with verbose output */
 /* Do not do this for a while. */
