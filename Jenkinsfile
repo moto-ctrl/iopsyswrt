@@ -28,7 +28,8 @@
 
 		Parallel_build	bolean
 
-		Verbose_build	bolean
+		Verbose_build		bolean
+		Verbose_download	bolean
 
 		store_rootfs	bolean				// if this is set also store the rootfs as a tar file.
 
@@ -149,8 +150,9 @@ if (params.customer == null)
 echo "Parameter customer set to [${customer}]"
 
 /* Make sure that bolean parameters are actually bolean and not strings */
-/* variables to check: Parallel_build, Verbose_build, store_rootfs */
-
+/* variables to check: Parallel_build, Verbose_build, Verbose_download, store_rootfs */
+/* The variables needs to have a proper value if it's not set from jenkins or set to wrong type */
+/* is there a better way to do this ? less code using eval type of function over a list ?? */
 if (params.Parallel_build == null){
 	Parallel_build = false;
 }else {
@@ -174,6 +176,18 @@ if (params.Verbose_build == null){
 	}
 }
 echo "Parameter Verbose set to [${Verbose_build}]"
+
+if (params.Verbose_download == null){
+	Verbose_download = false;
+}else{
+	if (params.Verbose_download){
+		Verbose_download = true;
+	}
+	else {
+		Verbose_download = false;
+	}
+}
+echo "Parameter Verbose_download set to [${Verbose_download}]"
 
 if (params.store_rootfs == null){
 	store_rootfs = false;
@@ -314,12 +328,15 @@ def our_stages(boards){
 
 		stage (" ${board} Download") {
 			echo "make download"
+
+			if ( Verbose_download ){ extra="V=s"}else{extra=""}
+
 			try {
-				sh 'make -j $node_cpus download'
+				sh "make -j $node_cpus $extra download"
 			}
 			catch(error){
 				echo "Got error during Download. Redo make download one more time"
-				sh 'make download V=s'
+				sh "make download V=s"
 			}
 		}
 
