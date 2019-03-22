@@ -498,15 +498,14 @@ def our_stages(boards){
 			}
 
 			if ( access_level == "public" ) {
-			   echo "Copying tarballs to public mirror"
-			   /* Copy tar files to mirror but skip tar files with a git commit id. */
-		  	   sh 'for file in dl/*; do \
+				echo "Copying tarballs to public mirror"
+				/* Copy tar files to mirror but skip tar files with a git commit id. */
+				sh 'for file in dl/*; do \
 		  	   	  if [ ! $(echo $file | sed -nr \'/-[0-9a-f]{40}.tar.gz/p\') ]; then \
-		  	 	  scp -r $file inteno@mirror.inteno.se:/var/www/mirror/; \
-			   fi; \
+				scp -r $file god@download.iopsys.eu:/var/www/html/iopsys/mirror/; \
+			   fi;						\
 			done'
 		   	}
-
 			echo "Done"
 		}
 	}
