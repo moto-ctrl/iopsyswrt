@@ -1,3 +1,123 @@
+Release notes for Iopsys Software version 3.16.5 
+=================================================
+Inteno Broadband Technology AB
+
+#Refs 14671:  Bugg> Static DNS server option missing on IPv6
+    JUCI: add DNS option on IPv6 network interfaces under advanced the advanced tab.
+
+#Refs 15021:  Bugg> GUI: Incorrect sort order in the eventlog page
+    JUCI: sorting logs by date now works as expected.
+
+#Refs 15306:  Change request> Unclear input for forwarding a range of ports via GUI
+    JUCI: More verbosity in web GUI about the format of ports to help the user.
+
+#Refs 15357:  Bugg> VOICE: Asterisk do not restart if any interface is used
+    Voice: Asterisk: properly handle reload when interface "any" is used.
+
+#Refs 15370:  Bugg> Setting DHCPv6-mode has no effect stateless/statefull
+    IPV6 supports stateless and stateful setting.
+
+#Refs 15486:  Support> tr069 disable default gateway for created interface
+    The following parameter is added InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice.{i}.WANIPConnection.{i}.X_INTENO_COM_Default_Gateway
+    Type: boolean. Possible values are 1 or 0.
+    It sets the option default_route.
+
+#Refs 15571:  Software Development> WIFI Status: Scan Result table (BCM)
+    JUCI: add channel ratings on wifi utilization status page.
+
+#Refs 15773:  Bugg> TR69: ACS stops communicating when CPE has 2 interfaces and only first interface receives ACS URL
+    TR69: Connecting ACS URL is updated.
+
+#Refs 16074:  Bugg> MIPS based CPE used as WIFI Extender create hundreds of connections  
+    Inteno-netmodes: increase the time between fpings to allow previous fpings to time out.
+
+#Refs 16116:  Bugg> Voice: CBBS not working in IOP3 with default settings.
+    Voice-client: added missing configuration options (CBBS).
+
+#Refs 16276:  Bugg> Voice/web: Incoming voice line feature in  EG200
+    JUCI: Visual improvment in SIP page.
+
+#Refs 16283:  Bugg> DG400 PRIME 3.16.3BETA2 FATAL wl0 , during EX400 TP tests
+    Add Broadcom WiFi firmware patch.
+
+#Refs 16540:  Bugg> WAN static address INVALID_BROADCAST
+    JUCI: properly handle the default gateway option for different protocols.
+
+#Refs 16595:  Bugg> JUCI: when adding new bridge (managed or not) add corresponding dhcp configs.
+    JUCI: configure Dnsmasq to ignore unmanaged bridges when configured from GUI.
+
+#Refs 16626:  Feature request> Force sending DHCP Option to LAN clients
+    DNSMASQ: add support for forced DHCP options that are always sent to the client.
+
+#Refs 16634:  Software Development> DNSProxy Enable/Disable configuration
+    Dnsmasq: add support for dns-relay.
+
+#Refs 16649:  Bugg> Voice: #43# functionality playback one beep 
+    Voice_client: add missing #43# configuration options.
+
+#Refs 16651:  Feature request> TR69: Add option for changing firewall zone 
+    ICWMP: New objects added for the management of zone and forwarding sections of the firewall configuration.
+
+#Refs 16662:  Bugg> Parameters DefaultConnectionService and ForwardNumberOfEntries must be under InternetGatewayDevice.Layer3Forwarding.
+    ICWMP: Move "ForwardNumberOfEntries" to the correct tr069 object according to the broadband-forums standard.
+
+#Refs 16722:  Software Development> Add Genexis MAC range for PULSE to Zero Touch MAC range (in GNI build target)
+    Inteno-netmodes: Add Genexis Mac address range as valid devices.
+
+#Refs 16732:  Feature request> DMZ: only show wan IP addresses of the interface that the current user has access to.
+    JUCI: restrict info to the correct access level.
+
+#Refs 16733:  Bugg> not able to reset user password via juci
+    JUCI: users can now properly reset their password.
+
+#Refs 16778:  Software Development> UBUS:WLCTL chanim_stats per radio (BCM)
+    UBUS: add wlctl object with chanim function to get chanm stats.
+
+#Refs 16816:  Change request> WIFI: dconpoll from 200 to 0
+    Reduce unnecessary logging from WiFi driver.
+
+#Refs 16822:  Bugg> FSX port not working on DG150
+    Voice: Fix the FSX port for DG150.
+
+#Refs 16840:  Bugg> Libuci: Cached memory increase on every uci commit
+    Libuci: implements a patch porting from the new version to fix cached memory issue.
+
+#Refs 16848:  Feature request> Dnsmasq: Add support for quiet dhcp options
+    Dnsmasq: add more support for verbosity level to lower syslog reporting of DHCP events
+
+#Refs 16850:  Software Development> ICE Client 5.3.6
+    ICE-client 5.3.6
+    - fix WAN traffic glitch for statistics
+    - change 'log suppressed' message to be more accurate
+    - Statistics of client ssid now average related to data transferred to improve detection of impacting clients in the network
+
+#Refs 16858:  Software Development> Client using stale IP address in WIFI Repeater environments 
+    DNSMASQ: fix connection issues in WiFi network with repeaters.
+
+#Refs 16868:  Bugg> EG200 & DG200 MAC changing
+    DG200/EG200: delay script that fixes port settings after the switch has been configured.
+    Fixes Issues with inconsistent MAC addresses.
+
+#Refs 16878:  Change request> Netmode Profile: Add untagged LAN1 bridge port profile to INT profiles
+    Inteno-netmodes: Add netmode that bridges LAN1 port with WAN.
+
+#Refs 16884:  Bugg> SECURITY: Privilege escalation and root filesystem acces via sambashare name configuration option
+    Improve security handling of the configuration of Samba file share 
+
+#Refs 17068:  Bugg> SECURITY: Privilege escalation via parental control configuration options
+    Firewall: parental rule: add input validation to block privilege escalation.
+
+#Refs 17069:  Bugg> SECURITY: Privilege escalation via samba user configuration
+    Improve security in generating Samba file share users
+
+#Refs 17070:  Bugg> SECURITY: Privilege escalation via snmpd nearly any configuration option
+    SNMPD: patch vulnerability using newlines in snmpd config.
+
+#Refs 17075:  Bugg> SECURITY: Code execution via dhcp-script by malicious code injection through DHCP/DNS configuration options
+    Improve security in reading dhcp configuration file
+
+==================================================================================================================================
+
 Release notes for Iopsys Software version 3.16.4 
 ================================================
 Inteno Broadband Technology AB
@@ -27,7 +147,8 @@ Inteno Broadband Technology AB
 
 #Refs 16760:  Software Development> DG400 Prime Production software with .y2 filesystem
     Production Updates
-================================================
+
+==================================================================================================
 
 Release notes for Iopsys Software version 3.16.3 
 ================================================
@@ -405,7 +526,7 @@ News:
 
 #Refs 15495:  Bugg> JUCI shouldn't have access to read and write the entire tmp folder (CVE ID for this issue is CVE-2018-14533)
     JUCI: Add limitation to juci file capabilities.
-JUCI can now only write/read from a specific folder outside of the normal system activity.
+    JUCI can now only write/read from a specific folder outside of the normal system activity.
 
 #Refs 15617:  Bugg> Cannot login into WebGUI, owsd crashes.
     owsd (JUCI web server related): deny use of invalid interface that causes JUCI to not start
