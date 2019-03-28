@@ -26,7 +26,8 @@
 						NoClean
 
 
-		Parallel_build	bolean
+		Parallel_build			bolean
+		brcm_force_single_thread	bolean		// set option to build the broadcom bcmkernel using only one thread.
 
 		Verbose_build		bolean
 		Verbose_download	bolean
@@ -80,8 +81,6 @@
    Try to sort the board list so that boards sharing the same broadcom profile number
    is in sequence to avoid recompile of bcmkernel package
 
-   special boards named stage_XXXX is used to trigger specail handlings.
-   ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
 */
 
 broadcom_boards = [
@@ -201,6 +200,19 @@ if (params.store_rootfs == null){
 }
 echo "Parameter store_rootfs set to [${store_rootfs}]"
 
+if (params.brcm_force_single_thread == null){
+	brcm_force_single_thread = false;
+}else{
+	if (params.brcm_force_single_thread){
+		brcm_force_single_thread = true;
+	}
+	else {
+		brcm_force_single_thread = false;
+	}
+}
+echo "Parameter brcm_force_single_thread set to [${brcm_force_single_thread}]"
+
+
 
 if (params.execute_on_node == null){
 	execute_on_node = 'build_default';
@@ -315,7 +327,11 @@ def our_stages(boards){
 
 		stage (" ${board} genconfig") {
 			echo "genconfig ${board} ${customer}"
-			sh "./iop genconfig -c ${board} ${customer}"
+			if ( brcm_force_single_thread ){
+				sh "./iop genconfig -S -c ${board} ${customer}"
+			}else{
+				sh "./iop genconfig -c ${board} ${customer}"
+			}
 		}
 
 		/*
@@ -332,7 +348,11 @@ def our_stages(boards){
 			if ( Verbose_download ){ extra="V=s"}else{extra=""}
 
 			try {
-				sh "make -j $node_cpus $extra download"
+				/* for some reason the parallel version do not report error on failure */
+				/* so untill that actually work just do one file at a time.            */
+				/* about half the speed for download step                              */
+//				sh "make -j $node_cpus $extra download"
+				sh "make  $extra download"
 			}
 			catch(error){
 				echo "Got error during Download. Redo make download one more time"
