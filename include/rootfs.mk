@@ -61,19 +61,22 @@ define prepare_rootfs
 		$(call file_copy,$(TOPDIR)/files/.,$(1)); \
 	fi
 	@mkdir -p $(1)/etc/rc.d
-	# Generate a script which in turn creates SysVinit symlinks.
-	# This replaces OpenWRT broken execution of target scripts in the host.
-	cd "$(TARGET_DIR)/etc/init.d" && \
-		grep -E "^START=" * | tr ":=" "  " | \
-		awk '{ printf "ln -sf ../init.d/%s S%d%s\n",$$1,$$3,$$1 }' \
-			>"$(TMP_DIR)/initd-symlinks" && \
-		grep -E "^STOP=" * | tr ":=" "  " | \
-		awk '{ printf "ln -sf ../init.d/%s K%d%s\n",$$1,$$3,$$1 }'\
-			>>"$(TMP_DIR)/initd-symlinks"
-	cd "$(TARGET_DIR)/etc/rc.d" && \
-		rm -f [KS][0-9]* && \
-		bash "$(TMP_DIR)/initd-symlinks"
-	@$(if $(SOURCE_DATE_EPOCH),sed -i "s/Installed-Time: .*/Installed-Time: $(SOURCE_DATE_EPOCH)/" $(TARGET_DIR)/usr/lib/opkg/status)
+	@( \
+		cd $(1); \
+		for script in ./usr/lib/opkg/info/*.postinst; do \
+			IPKG_INSTROOT=$(1) $$(which bash) $$script; \
+			ret=$$?; \
+			if [ $$ret -ne 0 ]; then \
+				echo "postinst script $$script has failed with exit code $$ret" >&2; \
+				exit 1; \
+			fi; \
+		done; \
+		for script in ./etc/init.d/*; do \
+			grep '#!/bin/sh /etc/rc.common' $$script >/dev/null || continue; \
+			IPKG_INSTROOT=$(1) $$(which bash) ./etc/rc.common $$script enable; \
+		done || true \
+	)
+	$(if $(SOURCE_DATE_EPOCH),sed -i "s/Installed-Time: .*/Installed-Time: $(SOURCE_DATE_EPOCH)/" $(1)/usr/lib/opkg/status)
 	@-find $(1) -name CVS   | $(XARGS) rm -rf
 	@-find $(1) -name .svn  | $(XARGS) rm -rf
 	@-find $(1) -name .git  | $(XARGS) rm -rf

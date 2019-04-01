@@ -181,14 +181,14 @@ sub update_feed_via($$$$$$) {
 	my ($base_branch, $branch) = split(/;/, $src, 2);
 	my ($base_commit, $commit) = split(/\^/, $src, 2);
 
-	# If this is an inteno repo and we are cloning as a developer
+	# If this is an iopsys repo and we are cloning as a developer
 	# rewrite the url to clone using ssh instead of http
 	if ( $rewrite_urls ) {
 		my $repo = basename($base_commit);
 		my $url = dirname($base_commit);
 
-		if( $url eq "http://public.inteno.se" ) {
-			$base_commit = 'git@public.inteno.se:' . $repo;
+		if( $url eq "https://dev.iopsys.eu/feed" ) {
+			$base_commit = 'git@dev.iopsys.eu:feed/' . $repo;
 			printf "Rewriting url to clone with ssh $base_commit\n";
 		}
 	}
@@ -702,6 +702,7 @@ sub update_feed($$$$$$)
 	my $skip=0;
 
 	my $feed_commit=`git -C feeds/$name rev-parse HEAD`;
+	my $developer=`git remote -v | grep git@`;
 
 	if( $force_relocate ) {
 		warn "Source of feed $name has changed, replacing copy\n";
@@ -716,6 +717,16 @@ sub update_feed($$$$$$)
 
 		    if (index($feedsrc, "^") != -1) {
 
+				# Skip repos with git@ url:s if user
+				# does not have developer access.
+			if ( ! $developer ) {
+				my ($git,$rest) = split(/\@/, $feedsrc, 2);
+				chomp($git);
+				if ( $git eq "git" ) {
+				    warn "Skipping private repo.\n";
+				    next;
+				}
+			}
 				# Feed points to a commit
 				my ($base_commit, $commit) = split(/\^/, $feedsrc, 2);
 				chomp($feed_commit);
@@ -729,7 +740,6 @@ sub update_feed($$$$$$)
 					next;
 				}
 		    }
-
 			warn "Updating feed '$name' from '$feedsrc' ...\n";
 			if (update_feed_via($type, $name, $feedsrc, $force_relocate, $force_update, $rewrite_urls) != 0) {
 				if ($force_update) {
@@ -782,7 +792,7 @@ sub update {
 	}
 
 	if ($opts{g}) {
-	    # clone with ssh instead of http for inteno url:s
+	    # clone with ssh instead of http for iopsys urls
 	    $rewrite_urls=1;
 	}
 
