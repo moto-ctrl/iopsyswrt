@@ -1,10 +1,48 @@
+Release notes for Iopsys Software version 4.1.6 (EX400 Only) 
+========================================================
+Inteno Broadband Technology AB
+
+#Refs 14813:  Feature request> DDNS is not working for non resolvable domains
+    DDNS: add a new option force_update to update even if lookup_host is unavailable.
+
+#Refs 15825:  Bugg> NTPD setting not applied after config change
+    NTPD: Reload ntpd when config changes.
+
+#Refs 16412:  Bugg> EX400: WIFI 160 MHz bandwidth, wrong channel selectable
+    JUCI: Fix incorrect Channel options for 160MHz.
+
+#Refs 16867:  Software Development> EX400: DNSProxy Enable/Disable configuration
+    Dnsmasq: add support for dns-relay.
+
+
+#Refs 16871:  Bugg> EX400 does not request DHCP option 225 in Repeater mode
+    Inteno-netmodes: add DHCP option 225 in wifi repeater/extender mode.
+
+#Refs 17086:  Bugg> SECURITY: Code execution via dhcp-script by malicious code injection through DHCP/DNS configuration options
+    Improve security in reading DHCP configuration file.
+
+#Refs 17087:  Bugg> SECURITY: Privilege escalation via snmpd nearly any configuration option
+    SNMPD: Increase security of configuration file parsing.
+
+#Refs 17088:  Bugg> SECURITY: Privilege escalation via samba user configuration
+    Samba: patch injection vulnerability.
+
+#Refs 17089:  Bugg> SECURITY: Privilege escalation via parental control configuration options
+    Firewall: parental rule: add input validation to block privilege escalation.
+
+#Refs 17090:  Bugg> SECURITY: Privilege escalation and root filesystem acces via sambashare name configuration option
+    Samba: patch injection vulnerability.
+
+#Refs 17094:  Bugg> EX400:Extender/Repeater Firmware update without keep seetings => web i/f show netmode-wizard
+    Repeaters that are upgraded now keep the value for JUCI homepage.
+
 Release notes for Iopsys Software version 4.1.5 (MTK only) 
 =========================================================
 Inteno Broadband Technology AB
 
 #Refs 13662:  Bugg> UPnP IGD not activiated until device is restarted
     - miniupnpd service is restarted in each modification made with GUI 
-- ON/OFF button is added in GUI page to enable and disable upnpd.config.enable option
+    - ON/OFF button is added in GUI page to enable and disable upnpd.config.enable option
 
 #Refs 14814:  Bugg> New DDNS config needs option  lookup_host set from web GUI
     JUCI, fix DDNS to match the new backend.
@@ -32,7 +70,7 @@ Inteno Broadband Technology AB
 
 #Refs 15519:  Bugg> CVE-2018-14533
     Security issue fixed:CVE-2018-14533
-JUCI is now only allowed to write/read from /tmp/juci and not from /tmp/.
+    JUCI is now only allowed to write/read from /tmp/juci and not from /tmp/.
 
 #Refs 15844:  Bugg> Adding hostname entry requires dnsmasq restart, reload is not enough
     Dnsmasq reload is now restarting the daemon.
@@ -93,7 +131,7 @@ JUCI is now only allowed to write/read from /tmp/juci and not from /tmp/.
 
 #Refs 16430:  Bugg> EX400 DDR Size improvements
     DDR config setting updated to enable more RAM. 
-The change will be activated after two reboots.
+    The change will be activated after two reboots.
 
 #Refs 16513:  Bugg> Extensive logging by  miniupnp
     Reduce logging of UPnP.
