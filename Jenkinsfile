@@ -227,6 +227,39 @@ node(execute_on_node){
 /*                                 helper functions                             */
 /********************************************************************************/
 
+def patchJuci(){
+	def patch = """--- a/scripts/po2js
++++ b/scripts/po2js
+@@ -102,7 +102,10 @@ for(var i = 2; i < process.argv.length; i++){
+ 	var meta = json[""]; 
+ 	var tbl = {}; 
+ 	if(meta instanceof Object){
+-		result[meta["language"]] = tbl; 
++		if(meta["language"])
++			result[meta["language"]] = tbl;
++		if(meta["Language"])
++			result[meta["Language"]] = tbl;
+ 	} else {
+ 		console.error("Missing po header!"); 
+ 		process.exit(1); 
+"""
+
+	def versions_to_patch = ["3.10.0","3.10.1","3.10.2","3.10.3","3.10.4","3.10.5","3.10.6","3.10.7","3.11.0","3.11.1","3.11.2","3.11.3","3.11.4","3.11.5","3.11.6","3.11.7","3.12.0","3.12.1","3.12.2","3.13.0","3.13.1","3.13.2","3.13.3","3.13.4","3.13.5","3.13.6","3.13.7","3.13.8","3.14.0","3.14.1","3.14.2","3.15.0","3.15.1","3.15.2","3.15.3","3.15.4","3.15.5","3.16.0","3.16.1","3.16.2","3.16.3","3.16.4","3.16.5","3.7.0","3.7.1","3.8.0","3.8.1","3.9.0","3.9.1","3.9.2","3.9.3","4.0.0","4.0.1","4.0.2","4.0.3","4.0.4","4.0.5","4.0.6","4.1.0","4.1.2","4.1.3","4.1.4","4.1.5","4.1.6","4.2.0"]
+
+	def parts = gitbranch.tokenize("[A-Za-z.]");
+	if(parts.size() < 3){
+		return;
+	}
+	def release = parts[0] + "." + parts[1] + "." + parts[2]
+	if(!versions_to_patch.contains(release))
+		return;
+
+	def dir = sh (script: 'find feeds/ -mindepth 2 -maxdepth 2 -name juci -type d', returnStdout: true).trim()
+
+	echo "juci folder is ${dir}"
+
+	sh (script: "mkdir -p ${dir}/patches && echo \'${patch}\' > ${dir}/patches/000-fix-po2js.patch")
+}
 
 /****************************************/
 /* Build all the boards                 */
@@ -278,6 +311,7 @@ def our_stages(boards){
 	stage ('Feeds') {
 		echo "feeds"
 		sh './iop feeds_update'
+		patchJuci()
 	}
 
 	for (String board : boards) {
