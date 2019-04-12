@@ -1,4 +1,18 @@
-Release notes for Iopsys Software version 3.16.5 
+Release notes for Iopsys Software version 3.16.6
+=================================================
+Inteno Broadband Technology AB
+
+#Refs 17170:  Software Development> PCIE: Spread-spectrum clocking enabled in PCIE0 and PCIE1
+    Optimizing PCIE bus setting to spread spektrum mode
+
+#Refs 17171:  Software Development> ICE Client 5.3.8
+    Ice-client:
+-Fix to allow disabling of reporting of client and GW stats.
+-Fix potential failure when large sets of devices were running script executions or firmware upgrades.
+
+======================================================================================================
+
+Release notes for Iopsys Software version 3.16.5
 =================================================
 Inteno Broadband Technology AB
 
@@ -28,7 +42,7 @@ Inteno Broadband Technology AB
 #Refs 15773:  Bugg> TR69: ACS stops communicating when CPE has 2 interfaces and only first interface receives ACS URL
     TR69: Connecting ACS URL is updated.
 
-#Refs 16074:  Bugg> MIPS based CPE used as WIFI Extender create hundreds of connections  
+#Refs 16074:  Bugg> MIPS based CPE used as WIFI Extender create hundreds of connections
     Inteno-netmodes: increase the time between fpings to allow previous fpings to time out.
 
 #Refs 16116:  Bugg> Voice: CBBS not working in IOP3 with default settings.
@@ -52,10 +66,10 @@ Inteno Broadband Technology AB
 #Refs 16634:  Software Development> DNSProxy Enable/Disable configuration
     Dnsmasq: add support for dns-relay.
 
-#Refs 16649:  Bugg> Voice: #43# functionality playback one beep 
+#Refs 16649:  Bugg> Voice: #43# functionality playback one beep
     Voice_client: add missing #43# configuration options.
 
-#Refs 16651:  Feature request> TR69: Add option for changing firewall zone 
+#Refs 16651:  Feature request> TR69: Add option for changing firewall zone
     ICWMP: New objects added for the management of zone and forwarding sections of the firewall configuration.
 
 #Refs 16662:  Bugg> Parameters DefaultConnectionService and ForwardNumberOfEntries must be under InternetGatewayDevice.Layer3Forwarding.
@@ -91,7 +105,7 @@ Inteno Broadband Technology AB
     - change 'log suppressed' message to be more accurate
     - Statistics of client ssid now average related to data transferred to improve detection of impacting clients in the network
 
-#Refs 16858:  Software Development> Client using stale IP address in WIFI Repeater environments 
+#Refs 16858:  Software Development> Client using stale IP address in WIFI Repeater environments
     DNSMASQ: fix connection issues in WiFi network with repeaters.
 
 #Refs 16868:  Bugg> EG200 & DG200 MAC changing
@@ -102,7 +116,7 @@ Inteno Broadband Technology AB
     Inteno-netmodes: Add netmode that bridges LAN1 port with WAN.
 
 #Refs 16884:  Bugg> SECURITY: Privilege escalation and root filesystem acces via sambashare name configuration option
-    Improve security handling of the configuration of Samba file share 
+    Improve security handling of the configuration of Samba file share
 
 #Refs 17068:  Bugg> SECURITY: Privilege escalation via parental control configuration options
     Firewall: parental rule: add input validation to block privilege escalation.
@@ -118,7 +132,7 @@ Inteno Broadband Technology AB
 
 ==================================================================================================================================
 
-Release notes for Iopsys Software version 3.16.4 
+Release notes for Iopsys Software version 3.16.4
 ================================================
 Inteno Broadband Technology AB
 
@@ -150,7 +164,7 @@ Inteno Broadband Technology AB
 
 ==================================================================================================
 
-Release notes for Iopsys Software version 3.16.3 
+Release notes for Iopsys Software version 3.16.3
 ================================================
 Inteno Broadband Technology AB
 
@@ -203,7 +217,7 @@ Target is set to ACCEPT by default.
     - Clear reconnect counter when captured by the cloud (needed for monitoring & alerting)
     - support new data model for temperature
     - large script execution return values supported
-    - use unknown_random for serial and 11:11:11:11:11 as MAC and 'unknown' as firmware when ubus fails to provide system information. 
+    - use unknown_random for serial and 11:11:11:11:11 as MAC and 'unknown' as firmware when ubus fails to provide system information.
     - This allows cloud server to still upgrade the box or reboot it.
     - add ethernet port names to interface data
     - fix to try to recover from logread pipe failure
@@ -224,8 +238,8 @@ Target is set to ACCEPT by default.
     - add iopsys default setting for log filtering
 
 #Refs 16177:  Support> ACSD FastChannel Switching Rules updates and startup issues
-    Automatic channel selection sometimes goes to Fast channel switch mode when it should be set to Slow Channel Switch mode. 
-    This makes WiFi unstable for user since the fast channel switching change channel regardless if STA er sending traffic or not. 
+    Automatic channel selection sometimes goes to Fast channel switch mode when it should be set to Slow Channel Switch mode.
+    This makes WiFi unstable for user since the fast channel switching change channel regardless if STA er sending traffic or not.
     Updated configuration for WiFi that Fast Channel Switch is disabled.
 
 #Refs 16213:  Bugg> BCM43602 WIFI Unstability
@@ -257,7 +271,7 @@ Target is set to ACCEPT by default.
 =========================================================================================
 
 
-Release notes for Iopsys Software version 3.16.2 
+Release notes for Iopsys Software version 3.16.2
 ==============================================
 Inteno Broadband Technology AB
 
@@ -268,7 +282,7 @@ Inteno Broadband Technology AB
     LAN IPv6 settings follow the WAN settings.
 
 
-Release notes for Iopsys Software version 3.16.1 
+Release notes for Iopsys Software version 3.16.1
 ================================================
 Inteno Broadband Technology AB
 
@@ -276,13 +290,13 @@ Inteno Broadband Technology AB
     DG200 not being set to configured port speed after reboot issue is fixed.
 
 #Refs 14951:  Bugg> After installing FW from USB the FW file is removed from the USB
-    Upgrading from USB stick keeps the binary image file in the storage. 
+    Upgrading from USB stick keeps the binary image file in the storage.
 
 #Refs 15331:  Bugg> FIx iup uplnk interface check
     IUP: Fix uplink interface check and made the interface configurable.
 
 #Refs 15404:  Support> What causes " Error_TransferFailed " when running UploadDiagnostics RPC on tr069
-    Update Curl command used for HTTP upload.  
+    Update Curl command used for HTTP upload.
 
 #Refs 15556:  Bugg> nand patch from broadcom for 4.16.05.
     Nand patches for broadcom 4.16L05 applied.
@@ -306,18 +320,18 @@ Inteno Broadband Technology AB
 #Refs 15788:  Bugg> MIPS wl1.1 authentication error when radio is 40MHz
     virtual interface wl1.1 reworks after reboot
 
-#Refs 15812:  Bugg> Voice:  *61*  cfbs - 'call forward no answer' not working 
+#Refs 15812:  Bugg> Voice:  *61*  cfbs - 'call forward no answer' not working
     Voice: CFBS *61* cal forward busy subscriber is now working.
 
 #Refs 15815:  Bugg> InternetGatewayDevice.UPnP.Device.Enable is broken
     Enable/Disable option enable_upnp instead of enabled.
 
 #Refs 15817:  Bugg> wireless macro not working using tr-069
-    Trigger wifi detect with wifi reload | UP for IOP3 and IOP4. 
+    Trigger wifi detect with wifi reload | UP for IOP3 and IOP4.
 
 #Refs 15818:  Feature request> TR-069: unmannged bridge have no way of setting p bits
     Modifications consits in adding new parameter X_INTENO_COM_VLANPriority which sets option vlan8021p of vlan_interface section from layer2_interface_vlan config.
-    If wan interface type is bridge so priority value is the value of 
+    If wan interface type is bridge so priority value is the value of
     InternetGatewayDevice.Layer2Bridging.Bridge.2.VLAN.1.X_INTENO_COM_VLAN Priority Otherwise it is the value of
     InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.X_INTENO_COM_VLAN.VLANPriority.
 
@@ -337,11 +351,11 @@ Inteno Broadband Technology AB
 #Refs 15874:  Feature request> tr-98 InternetGatewayDevice.X_INTENO_SE_Owsd.X_INTENO_SE_ListenObj.*. needs support for user
     Add new parameter to set owsd list user
     InternetGatewayDevice.X_INTENO_SE_Owsd.X_INTENO_SE_ListenObj.{i}.UserSupport
- 
+
 
 #Refs 15897:  Bugg> TR-098-1-2-1 specifies value to be Base64 encoded value but icwmp expects string
     - InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DHCPOption.{i}.Value type is base 64
-    - Set  Base64 encoded value 
+    - Set  Base64 encoded value
 
 #Refs 15905:  Bugg> kern.warn kernel: DFS_SW_VERSION=002.003.
     Not more redundant DFS system log
@@ -358,7 +372,7 @@ Features:
     - Changes parsing to support updated xavi_sw -t 20 API, fixing LAN topology map for XG6846
 
 #Refs 16068:  Bugg> TR069 VLAN management issue when adding multiple WAN interfaces  and setting VLAN paremeters
-    Fix issues related to VLAN settings through objects 
+    Fix issues related to VLAN settings through objects
     InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.InternetGatewayDevice.Layer2Bridging.Bridge.
 
 #Refs 16103:  Bugg> VOIP: ringing lines is different between EG400 and EG400-R1 (no DECT)
@@ -366,7 +380,7 @@ Features:
 
 =================================================================================================================================
 
-Release notes for Iopsys Software version 3.16.0 
+Release notes for Iopsys Software version 3.16.0
 ================================================
 Inteno Broadband Technology AB
 
@@ -381,7 +395,7 @@ Known Issues:
 #Refs 15712:  Bugg> Client in master - repeater network changes IP address
     Known Issue: When router is on a IPv6 enabled WAN network and client has global IPv6 address(es), then the client is not restarting its networking when it gets the new IPv4 address after moving from repeater to master.
     Workaround: Solution is deactivate ipv6 in LAN side if WAN6 not get valid ipv6 IP. (#15747)
-    
+
 
 News:
 #Refs 11786:  Bugg> DG400 Printer Server port configuration via WebGUI not working
@@ -418,7 +432,7 @@ News:
     Implement related functions (Get and Set)
     Target is set to ACCEPT by default.
 
-#Refs 14435:  Bugg> Box reboot when it sees multicast packet (wan is bridge, lan NAT). 
+#Refs 14435:  Bugg> Box reboot when it sees multicast packet (wan is bridge, lan NAT).
     Fix issue when box reboot in IPTV bridge.
 
 #Refs 14441:  Change request> Activate Beamforming default = ON
@@ -444,7 +458,7 @@ News:
     Add wifi.acs ubus object in broadcom arm/mips for displaying WiFi statistics.
 
 #Refs 14626:  Bugg> EG400 voice stops working after pair DECT and caller number containing country code
-    DECT phones can receive calls with long numbers 
+    DECT phones can receive calls with long numbers
 
 #Refs 14658:  Software Development> bcm963xx_4.16L.05_DSL_Patch5_data_full_release.tar.gz
     Broadcom 4.16L.05 patch level 5.
@@ -473,7 +487,7 @@ News:
 #Refs 14909:  Bugg> ethctl does not show speed if connection is half duplex
     ethctl command corrected, both for half and full duplex.
 
-#Refs 14953:  Bugg> Wrong Behavior for Object  InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPConditionalServingPool. TR098 
+#Refs 14953:  Bugg> Wrong Behavior for Object  InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPConditionalServingPool. TR098
     - Fix browse of InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPConditionalServingPool.
     - Fix management of object InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPConditionalServingPool.{i}.DHCPOption.
 
@@ -516,7 +530,7 @@ News:
 #Refs 15457:  Bugg> Permissions have to be fixed to be conform to standard TR098
     Set permissions of parameters to writable and implement set functions.
 
-#Refs 15458:  Bugg> Permission objects have to be fixed 
+#Refs 15458:  Bugg> Permission objects have to be fixed
     Fix permissions of listed object:
      InternetGatewayDevice.LANDevice. ==> Writable (Add/Del allowed)
      InternetGatewayDevice.LANDevice.{i}.WLANConfiguration. ==> Readable (No ADD/DEL)
@@ -531,7 +545,7 @@ News:
 #Refs 15617:  Bugg> Cannot login into WebGUI, owsd crashes.
     owsd (JUCI web server related): deny use of invalid interface that causes JUCI to not start
 
-#Refs 15680:  Bugg> Memory consumption ICE 5.1.8 
+#Refs 15680:  Bugg> Memory consumption ICE 5.1.8
     Memory consumption for ICE have been optimized in  5.1.10
 
 #Refs 15704:  Bugg> tmpfs on /mnt is missing on some HW
