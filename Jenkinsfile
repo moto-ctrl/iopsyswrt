@@ -52,11 +52,6 @@
 		dg200
 		dg200al
 
-		dg150
-
-		dg150v2
-		dg150alv2
-
 		dg400prime
 		eg400
 		dg400
@@ -88,9 +83,6 @@ broadcom_boards = [
 
 		"eg300", "cg300", "dg301", "dg301al", "vg50",
 		"eg200", "dg200", "dg200al",
-		"dg150",
-		"dg150v2",
-		"dg150alv2",
 ]
 
 mediatek_boards = [ "ex400","sdx810_ap"]
