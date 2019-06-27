@@ -46,7 +46,6 @@
 		eg300
 		dg301
 		dg301al
-		vg50
 
 		eg200
 		dg200
@@ -81,7 +80,7 @@
 broadcom_boards = [
 		"dg400prime","eg400","sdx810_rg","dg400","f104w",
 
-		"eg300", "cg300", "dg301", "dg301al", "vg50",
+		"eg300", "cg300", "dg301", "dg301al",
 		"eg200", "dg200", "dg200al",
 ]
 
