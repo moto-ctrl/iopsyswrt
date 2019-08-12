@@ -65,6 +65,10 @@
 		speedport_smart3
 		norrland
 
+		sphinx
+
+		yinyang
+
 */
 
 /*
