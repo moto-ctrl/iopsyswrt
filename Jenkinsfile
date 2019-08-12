@@ -82,6 +82,8 @@ broadcom_boards = [
 
 		"eg300", "cg300", "dg301", "dg301al",
 		"eg200", "dg200", "dg200al",
+		"sphinx",
+		"yinyang",
 ]
 
 mediatek_boards = [ "ex400","sdx810_ap"]
