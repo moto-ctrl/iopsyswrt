@@ -1,0 +1,12 @@
+diff --git a/cpp/examples/MinOZW/Makefile b/cpp/examples/MinOZW/Makefile
+index 8403bd7..003a116 100644
+--- a/cpp/examples/MinOZW/Makefile
++++ b/cpp/examples/MinOZW/Makefile
+@@ -9,6 +9,7 @@
+ .SUFFIXES:	.d .cpp .o .a
+ .PHONY:	default clean
+ 
++LDFLAGS+= $(UBUSFLAGS)
+ 
+ DEBUG_CFLAGS    := -Wall -Wno-format -ggdb -DDEBUG $(CPPFLAGS)
+ RELEASE_CFLAGS  := -Wall -Wno-unknown-pragmas -Wno-format -O3 $(CPPFLAGS)

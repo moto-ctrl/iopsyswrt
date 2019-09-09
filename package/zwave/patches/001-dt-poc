@@ -1,0 +1,18 @@
+diff --git a/cpp/examples/MinOZW/MinOZW.in b/cpp/examples/MinOZW/MinOZW.in
+index 216e2c0..ee597af 100644
+--- a/cpp/examples/MinOZW/MinOZW.in
++++ b/cpp/examples/MinOZW/MinOZW.in
+@@ -2,10 +2,10 @@
+ LD_PATH=@LDPATH@
+ if test $# -gt 0; then
+ 	if test $1 == "gdb"; then
+-		LD_LIBRARY_PATH="$LD_PATH:$LD_LIBRARY_PATH" gdb .lib/MinOZW
++		LD_LIBRARY_PATH="$LD_PATH:$LD_LIBRARY_PATH" gdb /lib/MinOZW
+ 	else
+-		LD_LIBRARY_PATH="$LD_PATH:$LD_LIBRARY_PATH" .lib/MinOZW $@
++		LD_LIBRARY_PATH="$LD_PATH:$LD_LIBRARY_PATH" /lib/MinOZW $@
+ 	fi
+ else 
+-	LD_LIBRARY_PATH="$LD_PATH:$LD_LIBRARY_PATH" .lib/MinOZW
++	LD_LIBRARY_PATH="$LD_PATH:$LD_LIBRARY_PATH" /lib/MinOZW
+ fi
