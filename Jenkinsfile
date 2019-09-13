@@ -38,7 +38,7 @@
 
 		customer	string	def	""
 
-		email		string	def	"dev_se@inteno.se"
+		email		string	def	"dev@iopsys.eu"
 		email_success	boolean def	false		// If true an email will be sent on success to $email
 
 
@@ -136,7 +136,7 @@ switch (build_type) {
 
 /* Set default value for email and customer if not set */
 if (params.email == null)
-	email = "dev_se@inteno.se";
+	email = "dev@iopsys.eu";
 
 echo "On error an email will be sent to [${email}]"
 
@@ -255,7 +255,7 @@ node(execute_on_node){
 		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
 		      body: "Build URL: ${env.BUILD_URL}.\n\n",
 		      to :"${email}"
-		      //to :"kenneth.johansson@inteno.se"
+		      //to :"dev@iopsys.eu"
 			)
 		throw error
 	}finally {
@@ -404,13 +404,13 @@ def our_stages(boards){
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 
-			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
-			def sw_host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
-			def sw_path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+			def sw_user = IOPSYS_FIRMWARE_PATH.split("@")[0]
+			def sw_host = IOPSYS_FIRMWARE_PATH.split("@")[1].split(":")[0]
+			def sw_path = IOPSYS_FIRMWARE_PATH.split("@")[1].split(":")[1]
 
-			def pkg_user = PACKAGE_UPLOAD_PATH.split("@")[0]
-			def pkg_host = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[0]
-			def pkg_path = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[1]
+			def pkg_user = IOPSYS_PACKAGES_PATH.split("@")[0]
+			def pkg_host = IOPSYS_PACKAGES_PATH.split("@")[1].split(":")[0]
+			def pkg_path = IOPSYS_PACKAGES_PATH.split("@")[1].split(":")[1]
 
 			/* If a private build copy images to software repository */
 			if ( access_level == "private" ) {
@@ -418,7 +418,7 @@ def our_stages(boards){
 				echo "Create the folder for the new image(s)"
 
 				def mkdir_path = "${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
-				if ( (customer != "") && (customer != "GNI") ) {
+				if (customer != "") {
 					def customers = customer.split(" ")
 					def folder = customers[customers.length -1]
 					mkdir_path = "${sw_path}/CUSTOMER/${folder}/${dirname}"
@@ -426,11 +426,11 @@ def our_stages(boards){
 
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
-				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
-				if ( (customer != "") && (customer != "GNI")  ) {
+				def img_upload_path = "${IOPSYS_FIRMWARE_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				if ( customer != "" ) {
 					def customers = customer.split(" ")
 					def folder = customers[customers.length -1]
-					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${folder}/${dirname}/"
+					img_upload_path = "${IOPSYS_FIRMWARE_PATH}/CUSTOMER/${folder}/${dirname}/"
 				}
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
@@ -446,7 +446,7 @@ def our_stages(boards){
 				}
 
 				/* packages if type is alpha || beta || rc || release */
-				if ( (customer == ""  || customer == "GNI" ) && (build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) ) {
+				if ( (customer == "" ) && (build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) ) {
 
 					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
 					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
@@ -464,13 +464,13 @@ def our_stages(boards){
 						).trim()
 
 						/* upload generic packages */
-						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 
 						/* upload target-specific packages */
-						sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 
 					} else if ( iopsys_version == "3" ) {
-						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 					}
 				}
 
@@ -478,7 +478,7 @@ def our_stages(boards){
 				/* This are for testing only it's images built from OpenSDK */
 
 				def mkdir_path = "${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
-				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
+				def img_upload_path = "${IOPSYS_FIRMWARE_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
