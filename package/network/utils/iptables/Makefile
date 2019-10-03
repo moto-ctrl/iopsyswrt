@@ -492,24 +492,6 @@ define KernelPackage/intel-iptables/description
  Extension mark support in iptables
 endef
 
-define KernelPackage/intel-ebtables
- TITLE:=Intel Ebtables
- SUBMENU:=Intel
- DEPENDS:=+kmod-nf-ipt
- KCONFIG:= \
-	CONFIG_BRIDGE_EBT_EXTMARK=m \
-	CONFIG_BRIDGE_EBT_EXTMARK_T=m
- FILES:= \
-	$(LINUX_DIR)/net/bridge/netfilter/ebt_extmark.ko \
-	$(LINUX_DIR)/net/bridge/netfilter/ebt_extmark_m.ko
- AUTOLOAD:= \
-	$(call AutoProbe,ebt_extmark) \
-	$(call AutoProbe,ebt_extmark_m)
-endef
-
-define KernelPackage/intel-ebtables/description
- Extension mark support in ebtables
-endef
 
 
 TARGET_CPPFLAGS := \
@@ -659,4 +641,3 @@ $(eval $(call BuildPackage,libip4tc))
 $(eval $(call BuildPackage,libip6tc))
 $(eval $(call BuildPackage,libxtables))
 $(eval $(call KernelPackage,intel-iptables))
-$(eval $(call KernelPackage,intel-ebtables))
