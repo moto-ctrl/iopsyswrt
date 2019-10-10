@@ -1,3 +1,31 @@
+Release notes for Iopsys Software version 3.16.7 
+================================================
+Inteno Broadband Technology AB
+
+#Refs 17038:  Bugg> Ålcom no DHCP request in VOIP VLAN
+    Assign correct MAC address for each VLAN
+
+#Refs 17259:  Software Development> ICE Client 6.0.4
+    ice-client version 6.0.4 compared to 5.3.8
+Features:
+add DSL monitoring parameters to systats of the device
+add BCM Wifi parameters like glitch and txop
+add monitor parameters for wifi (bw and rate)
+fix for component to always register for onconnect event, had impact on failing to request server info settings and getting rbac support corred
+new gloox version gloox-1.0.22 (mostly TLS fixes and improvements)
+
+Fixes:
+only check a few times for DSL stats if it is supported on the board
+only try 3 times to see if chanim is supported on the platform
+change gwstats names for DSL parameters
+fix events after box becomes registered (issue for example when iperf tests are run directly after the box is registered)
+improve backoff when connection to server takes a long time to establish
+fixed reset to use the defaultreset command
+fixes for file transfer, remove delay to start, fix socks5 receiving extra data on high load, threads only start when tunnel is available
+remove debug log from listdir
+
+==========================================================================================================
+
 Release notes for Iopsys Software version 3.16.6
 =================================================
 Inteno Broadband Technology AB
