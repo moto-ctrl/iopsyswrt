@@ -495,8 +495,9 @@ def our_stages(boards){
 
 def test_stages() {
 	stage ('Test') {
-                echo "starting test"
-                if ( access_level == "private" ) {
+                echo "starting test TBD"
+ /*
+                       if ( access_level == "private" ) {
                     
                    // FIXME create testjobs with naming convention below
                    //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
@@ -547,6 +548,7 @@ def test_stages() {
                 } //access_level == public
 
 	} //stage
+*/
 	echo "Done testing"
 } //test_stages()
 
