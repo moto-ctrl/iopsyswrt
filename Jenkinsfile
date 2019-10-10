@@ -530,7 +530,8 @@ def our_stages(boards){
 
 def test_stages() {
 	stage ('Test') {
-                echo "starting test"
+                echo "starting test TBD"
+/*
                 if ( access_level == "private" ) {
 
                    // FIXME create testjobs with naming convention below
@@ -581,6 +582,7 @@ def test_stages() {
                 } //access_level == public
 
 	} //stage
+*/
 	echo "Done testing"
 } //test_stages()
 
