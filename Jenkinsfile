@@ -546,9 +546,9 @@ def test_stages() {
                    //build job: ' test_01_OpenSDK_IOP"$iopsys_version"_"$build_type", wait : false
                    echo "start test OpenSDK"
                 } //access_level == public
+*/
 
 	} //stage
-*/
 	echo "Done testing"
 } //test_stages()
 
