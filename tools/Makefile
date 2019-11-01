@@ -32,12 +32,13 @@ tools-$(CONFIG_TARGET_x86) += qemu
 tools-$(CONFIG_TARGET_mxs) += elftosb sdimage
 tools-$(CONFIG_TARGET_ar71xx) += lzma-old squashfs
 tools-$(CONFIG_USES_MINOR) += kernel2minor
-tools-y += lzma qsdksquashfskit4 squashfskit4
+tools-y += lzma squashfskit4
 tools-$(BUILD_B43_TOOLS) += b43-tools
 tools-$(BUILD_ISL) += isl
 tools-$(CONFIG_USE_SPARSE) += sparse
 tools-$(CONFIG_TARGET_apm821xx) += genext2fs
 tools-y += ltq-nand
+tools-$(CONFIG_TARGET_ipq) += qsdksquashfskit4
 
 # builddir dependencies
 $(curdir)/bison/compile := $(curdir)/flex/compile
