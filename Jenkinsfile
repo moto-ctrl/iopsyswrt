@@ -435,14 +435,15 @@ def our_stages(boards){
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
-					sh "scp ./bin/targets/${target}/${subtarget}/${filename}-* ${img_upload_path}"
+			//		sh "scp ./bin/targets/${target}/${subtarget}/${filename}-* ${img_upload_path}"
 					/* store filesystem tar file also */
 					if (store_rootfs) {
 						img_name = sh (script: "find ./bin/targets/${target}/${subtarget}/ -name '${filename}-*' -printf %f", returnStdout: true ).trim()
-						sh "scp ./bin/targets/${target}/${subtarget}/*${board}-rootfs.tar.gz ${img_upload_path}/${img_name}-rootfs.tar.gz"
+			//			sh "scp ./bin/targets/${target}/${subtarget}/*${board}-rootfs.tar.gz ${img_upload_path}/${img_name}-rootfs.tar.gz"
 					}
 				} else if ( iopsys_version == "3" ) {
-					sh "scp ./bin/${target}/${filename}-* ${img_upload_path}"
+	//				sh "scp ./bin/${target}/${filename}-* ${img_upload_path}"
+						echo "Uploading the image(s)"
 				}
 
 				/* packages if type is alpha || beta || rc || release */
@@ -464,13 +465,14 @@ def our_stages(boards){
 						).trim()
 
 						/* upload generic packages */
-						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
+//						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 
 						/* upload target-specific packages */
-						sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
+	//					sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 
 					} else if ( iopsys_version == "3" ) {
-						sh "scp \$(find bin/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
+							echo "Upload packages"
+		//				sh "scp \$(find bin/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 					}
 				}
 
@@ -485,9 +487,11 @@ def our_stages(boards){
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
-					sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+						echo "Upload packages"
+		//			sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
 				} else if ( iopsys_version == "3" ) {
-					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
+						echo "Upload packages"
+			//		sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
 			}
 
@@ -517,10 +521,10 @@ def our_stages(boards){
 			if ( access_level == "public" ) {
 				echo "Copying tarballs to public mirror"
 				/* Copy tar files to mirror but skip tar files with a git commit id. */
-				sh 'for file in dl/*; do \
-				if [ ! $(echo $file | sed -nr \'/[-_][0-9a-f]{40}.tar.gz/p\') ]; then	\
-				scp -r $file god@download.iopsys.eu:/var/www/html/iopsys/mirror/; \
-			   fi;						\
+	//			sh 'for file in dl/*; do \
+	//			if [ ! $(echo $file | sed -nr \'/[-_][0-9a-f]{40}.tar.gz/p\') ]; then	\
+	//			scp -r $file god@download.iopsys.eu:/var/www/html/iopsys/mirror/; \
+	//		   fi;						\
 			done'
 		   	}
 			echo "Done"
@@ -601,4 +605,3 @@ def get_enabled(all){
 	}
 	return boards
 }
-
