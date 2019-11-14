@@ -494,6 +494,11 @@ def our_stages(boards){
 			//		sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
 			}
+			echo "doing Generate liceses report"
+			if ( [ "RELEASE", "RC" ].contains(build_type){
+			 echo "Generate liceses report"
+                        sh "./iop license_report"
+            }
 
 			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
 			if ( [ "NIGHTLY", "RELEASE", "ALPHA", "BETA", "RC" ].contains(build_type)){
