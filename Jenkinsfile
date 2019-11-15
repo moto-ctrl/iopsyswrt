@@ -99,7 +99,7 @@ def all_boards = broadcom_boards + mediatek_boards + intel_boards
 /* boards to build */
 def boards = get_enabled(all_boards)
 
-
+echo "STRHUAN HEJ"
 echo "enabled boards is $boards"
 
 /********************************************************************************/
