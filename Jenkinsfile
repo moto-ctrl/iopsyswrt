@@ -257,7 +257,7 @@ node(execute_on_node){
 		  //    body: "Build URL: ${env.BUILD_URL}.\n\n",
 		    //  to :"${email}"
 		      //to :"dev@iopsys.eu"
-			
+
 		throw error
 	}finally {
 	}
@@ -500,7 +500,7 @@ def our_stages(boards){
 			 echo "Generate liceses report"
                         sh "./iop license_report"
             }
-echo "heja Generating tarballs to public mirror"
+
 			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
 			if ( [ "NIGHTLY", "RELEASE", "ALPHA", "BETA", "RC" ].contains(build_type)){
 				if ( access_level == "private" ) {
