@@ -247,7 +247,7 @@ node(execute_on_node){
 			//body: "Build URL: ${env.BUILD_URL}.\n\n",
 			//to: "${email}"
 			echo "went okej"
-			
+
 		}
 
 	} catch(error){
@@ -257,7 +257,7 @@ node(execute_on_node){
 		  //    body: "Build URL: ${env.BUILD_URL}.\n\n",
 		    //  to :"${email}"
 		      //to :"dev@iopsys.eu"
-			)
+			
 		throw error
 	}finally {
 	}
