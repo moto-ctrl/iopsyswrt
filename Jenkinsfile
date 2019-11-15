@@ -523,7 +523,7 @@ def our_stages(boards){
 					}
 				}
 			}
-echo "Generating tarballs to public mirror DONE"
+
 			if ( access_level == "public" ) {
 				echo "Copying tarballs to public mirror"
 				/* Copy tar files to mirror but skip tar files with a git commit id. */
