@@ -496,7 +496,7 @@ def our_stages(boards){
 				}
 			}
 			echo "doing Generate liceses report"
-			if ( [ "RELEASE", "RC" ].contains(build_type){
+			if ( [ "RELEASE", "RC" ].contains(build_type)){
 			 echo "Generate liceses report"
                         sh "./iop license_report"
             }
