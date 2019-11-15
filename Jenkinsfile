@@ -531,7 +531,7 @@ def our_stages(boards){
 	//			if [ ! $(echo $file | sed -nr \'/[-_][0-9a-f]{40}.tar.gz/p\') ]; then	\
 	//			scp -r $file god@download.iopsys.eu:/var/www/html/iopsys/mirror/; \
 	//		   fi;						\
-			done'
+		//	done'
 		   	}
 			echo "Done"
 		}
