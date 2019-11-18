@@ -506,7 +506,7 @@ def our_stages(boards){
 												echo "sw_host${sw_host}"
 												echo "sw_target${target}"
 												sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
-												sh "scp ./reports/*.html ${sw_host}/var/www/html/iopsys/licensesreport"
+												sh "scp ./reports/*.html ${sw_user}@${sw_host}/var/www/html/iopsys/licensesreport"
             }
 
 			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
