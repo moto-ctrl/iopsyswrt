@@ -499,7 +499,7 @@ def our_stages(boards){
 			if ( [ "RELEASE", "RC" ].contains(build_type)){
 			 echo "Generate liceses report"
                         sh "./iop license_report"
-												echo "img_upload_path=${img_upload_path}"
+											
 												echo "IOPSYS_FIRMWARE_PATH=${IOPSYS_FIRMWARE_PATH}"
 												echo "IOPSYS_PACKAGES_PATH=${IOPSYS_PACKAGES_PATH}"
 
