@@ -515,7 +515,9 @@ def our_stages(boards){
 												sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
 												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes fetch --all --tags --prune"
 												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes checkout tags/${gitbranch} -B ${gitbranch}"
-												sh "cp ./reports/*.md docs-iopsys-release-notes/licenses/${build_type}/"
+												sh "cp ./reports/*.md docs-iopsys-release-notes/licenses/${target}/"
+												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes commit -am\"Added licenses Report to  ${target} for ${gitbranch} version \""
+												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes push origin ${gitbranch}"
             }
 
 			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
