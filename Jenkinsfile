@@ -506,8 +506,13 @@ def our_stages(boards){
 												echo "sw_host${sw_host}"
 												echo "sw_target${target}"
 												sh "rm -rf docs-iopsys-release-notes.git"
-												sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
+
 												sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
+												sh "scp ./reports/licenses-report/ ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport/"
+												sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
+												sh "git --git-dir ./docs-iopsys-release-notes.git fetch --all --tags --prune"
+												sh "git --git-dir ./docs-iopsys-release-notes.git checkout tags/${iopsys_version} -b ${iopsys_version}"
+												sh "cp ./reports/*.md docs-iopsys-release-notes.git/licenses/${build_type}/"
             }
 
 			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
