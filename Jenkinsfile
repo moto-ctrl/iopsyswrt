@@ -511,8 +511,8 @@ def our_stages(boards){
 												sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
 												sh "scp -r ./reports/licenses-report/ ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport/"
 												sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
-												sh "git --git-dir ./docs-iopsys-release-notes fetch --all --tags --prune"
-												sh "git --git-dir ./docs-iopsys-release-notes checkout tags/${iopsys_version} -b ${iopsys_version}"
+												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes fetch --all --tags --prune"
+												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes checkout tags/${iopsys_version} -b ${iopsys_version}"
 												sh "cp ./reports/*.md docs-iopsys-release-notes/licenses/${build_type}/"
             }
 
