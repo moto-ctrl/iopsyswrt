@@ -505,7 +505,8 @@ def our_stages(boards){
 												echo "sw_path${sw_path}"
 												echo "sw_host${sw_host}"
 												echo "sw_target${target}"
-												sh "rm -rf docs-iopsys-release-notes.git"
+												 echo "remove relse notes"
+												sh "rm -rf ./docs-iopsys-release-notes.git"
 
 												sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
 												sh "scp -r ./reports/licenses-report/ ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport/"
