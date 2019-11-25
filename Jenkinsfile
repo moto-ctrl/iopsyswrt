@@ -508,11 +508,11 @@ def our_stages(boards){
 												echo "build_type${build_type}"
 												echo "iopsys_version${iopsys_version}"
 												echo "BoardLicenses ${BoardLicenses}"
-											if ( [ "ex400" ].contains(BoardLicenses))
-											{
-												echo "HEJJA BoardLicenses ${BoardLicenses}"
-											}
-											if ( BoardLicenses.contains("ex400"))
+										//	if ( [ "ex400" ].contains(BoardLicenses))
+											//{
+												//echo "HEJJA BoardLicenses ${BoardLicenses}"
+											//}
+											if ( BoardLicenses.contains($boards))
 											{
 												echo "HEJJA BoardLicenses ${BoardLicenses}"
 											}
