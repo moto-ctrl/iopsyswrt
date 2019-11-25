@@ -512,7 +512,7 @@ def our_stages(boards){
 											//{
 												//echo "HEJJA BoardLicenses ${BoardLicenses}"
 											//}
-											if ( BoardLicenses.contains(boards))
+											if ( BoardLicenses.contains("${board}"))
 											{
 												echo "HEJJA BoardLicenses ${BoardLicenses}"
 											}
