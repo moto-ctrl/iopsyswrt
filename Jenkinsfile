@@ -507,7 +507,12 @@ def our_stages(boards){
 												echo "sw_target${target}"
 												echo "build_type${build_type}"
 												echo "iopsys_version${iopsys_version}"
-												 echo "remove relse notes"
+												echo "BoardLicenses ${BoardLicenses}"
+											if ( [ "ex400" ].contains(BoardLicenses))
+											{
+												echo "BoardLicenses ${BoardLicenses}"
+											}
+												 echo "remove relse notes  "
 												sh "rm -rf ./docs-iopsys-release-notes"
 
 												sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
