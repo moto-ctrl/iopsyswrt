@@ -510,7 +510,11 @@ def our_stages(boards){
 												echo "BoardLicenses ${BoardLicenses}"
 											if ( [ "ex400" ].contains(BoardLicenses))
 											{
-												echo "BoardLicenses ${BoardLicenses}"
+												echo "HEJJA BoardLicenses ${BoardLicenses}"
+											}
+											if ( BoardLicenses.contains("ex400"))
+											{
+												echo "HEJJA BoardLicenses ${BoardLicenses}"
 											}
 												 echo "remove relse notes  "
 												sh "rm -rf ./docs-iopsys-release-notes"
