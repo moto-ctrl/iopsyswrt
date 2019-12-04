@@ -21,7 +21,7 @@ include $(INCLUDE_DIR)/cmake.mk
 define Package/ubus
   SECTION:=base
   CATEGORY:=Base system
-  DEPENDS:=+libubus +libblobmsg-json +ubusd
+  DEPENDS:=+libubus +libblobmsg-json +ubusd +libjson-validator +libjson-schema-validator
   TITLE:=OpenWrt RPC client utility
 endef
 
@@ -29,13 +29,13 @@ define Package/ubusd
   SECTION:=base
   CATEGORY:=Base system
   TITLE:=OpenWrt RPC daemon
-  DEPENDS:=+libubox +libblobmsg-json
+  DEPENDS:=+libubox +libblobmsg-json +libjson-validator +libjson-schema-validator
 endef
 
 define Package/libubus
   SECTION:=libs
   CATEGORY:=Libraries
-  DEPENDS:=+libubox
+  DEPENDS:=+libubox +libjson-validator +libjson-schema-validator
   ABI_VERSION:=$(PKG_VERSION)
   TITLE:=OpenWrt RPC client library
 endef
