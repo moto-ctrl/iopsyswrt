@@ -26,15 +26,19 @@
 						NoClean
 
 
-		Parallel_build	bolean
+		Parallel_build			bolean
+		brcm_force_single_thread	bolean		// set option to build the broadcom bcmkernel using only one thread.
 
-		Verbose_build	bolean
+		Verbose_build		bolean
+		Verbose_download	bolean
+
+		store_rootfs	bolean				// if this is set also store the rootfs as a tar file.
 
 		execute_on_node	string	def	"build_default" // This is the jenkins node names to execute on.
 
 		customer	string	def	""
 
-		email		string	def	"dev_se@inteno.se"
+		email		string	def	"dev@iopsys.eu"
 		email_success	boolean def	false		// If true an email will be sent on success to $email
 
 
@@ -42,21 +46,15 @@
 		eg300
 		dg301
 		dg301al
-		vg50
 
 		eg200
 		dg200
 		dg200al
 
-		dg150
-
-		dg150v2
-		dg150alv2
-
-		dg400
-		eg400
-		f104w
 		dg400prime
+		eg400
+		dg400
+		f104w
 		sdx810_rg
 
 		ex400
@@ -77,18 +75,13 @@
    Try to sort the board list so that boards sharing the same broadcom profile number
    is in sequence to avoid recompile of bcmkernel package
 
-   special boards named stage_XXXX is used to trigger specail handlings.
-   ex going from mips to arm target require a full clean of all packages thus a stage_clean is inserted.
 */
 
 broadcom_boards = [
-		"dg400","eg400","sdx810_rg","dg400prime","f104w",
+		"dg400prime","eg400","sdx810_rg","dg400","f104w",
 
-		"cg300", "eg300", "dg301", "dg301al", "vg50",
+		"eg300", "cg300", "dg301", "dg301al",
 		"eg200", "dg200", "dg200al",
-		"dg150",
-		"dg150v2",
-		"dg150alv2",
 ]
 
 mediatek_boards = [ "ex400","sdx810_ap"]
@@ -135,9 +128,9 @@ switch (build_type) {
 		break;
 }
 
-/* set default value for email and customer if not set */
+/* Set default value for email and customer if not set */
 if (params.email == null)
-	email = "dev_se@inteno.se";
+	email = "dev@iopsys.eu";
 
 echo "On error an email will be sent to [${email}]"
 
@@ -147,8 +140,9 @@ if (params.customer == null)
 echo "Parameter customer set to [${customer}]"
 
 /* Make sure that bolean parameters are actually bolean and not strings */
-/* variables to check: Parallel_build , Verbose_build */
-
+/* variables to check: Parallel_build, Verbose_build, Verbose_download, store_rootfs */
+/* The variables needs to have a proper value if it's not set from jenkins or set to wrong type */
+/* is there a better way to do this ? less code using eval type of function over a list ?? */
 if (params.Parallel_build == null){
 	Parallel_build = false;
 }else {
@@ -172,6 +166,43 @@ if (params.Verbose_build == null){
 	}
 }
 echo "Parameter Verbose set to [${Verbose_build}]"
+
+if (params.Verbose_download == null){
+	Verbose_download = false;
+}else{
+	if (params.Verbose_download){
+		Verbose_download = true;
+	}
+	else {
+		Verbose_download = false;
+	}
+}
+echo "Parameter Verbose_download set to [${Verbose_download}]"
+
+if (params.store_rootfs == null){
+	store_rootfs = false;
+}else{
+	if (params.store_rootfs){
+		store_rootfs = true;
+	}
+	else {
+		store_rootfs = false;
+	}
+}
+echo "Parameter store_rootfs set to [${store_rootfs}]"
+
+if (params.brcm_force_single_thread == null){
+	brcm_force_single_thread = false;
+}else{
+	if (params.brcm_force_single_thread){
+		brcm_force_single_thread = true;
+	}
+	else {
+		brcm_force_single_thread = false;
+	}
+}
+echo "Parameter brcm_force_single_thread set to [${brcm_force_single_thread}]"
+
 
 
 if (params.execute_on_node == null){
@@ -199,7 +230,9 @@ node(execute_on_node){
 
 	// Do all the build stuff in stages.
 	try{
-		our_stages(boards)
+		ansiColor('xterm'){
+			our_stages(boards)
+		}
                 test_stages()
 
 		// Email on success
@@ -216,7 +249,7 @@ node(execute_on_node){
 		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
 		      body: "Build URL: ${env.BUILD_URL}.\n\n",
 		      to :"${email}"
-		      //to :"kenneth.johansson@inteno.se"
+		      //to :"dev@iopsys.eu"
 			)
 		throw error
 	}finally {
@@ -227,39 +260,6 @@ node(execute_on_node){
 /*                                 helper functions                             */
 /********************************************************************************/
 
-def patchJuci(){
-	def patch = """--- a/scripts/po2js
-+++ b/scripts/po2js
-@@ -102,7 +102,10 @@ for(var i = 2; i < process.argv.length; i++){
- 	var meta = json[""]; 
- 	var tbl = {}; 
- 	if(meta instanceof Object){
--		result[meta["language"]] = tbl; 
-+		if(meta["language"])
-+			result[meta["language"]] = tbl;
-+		if(meta["Language"])
-+			result[meta["Language"]] = tbl;
- 	} else {
- 		console.error("Missing po header!"); 
- 		process.exit(1); 
-"""
-
-	def versions_to_patch = ["3.10.0","3.10.1","3.10.2","3.10.3","3.10.4","3.10.5","3.10.6","3.10.7","3.11.0","3.11.1","3.11.2","3.11.3","3.11.4","3.11.5","3.11.6","3.11.7","3.12.0","3.12.1","3.12.2","3.13.0","3.13.1","3.13.2","3.13.3","3.13.4","3.13.5","3.13.6","3.13.7","3.13.8","3.14.0","3.14.1","3.14.2","3.15.0","3.15.1","3.15.2","3.15.3","3.15.4","3.15.5","3.16.0","3.16.1","3.16.2","3.16.3","3.16.4","3.16.5","3.7.0","3.7.1","3.8.0","3.8.1","3.9.0","3.9.1","3.9.2","3.9.3","4.0.0","4.0.1","4.0.2","4.0.3","4.0.4","4.0.5","4.0.6","4.1.0","4.1.2","4.1.3","4.1.4","4.1.5","4.1.6","4.2.0"]
-
-	def parts = gitbranch.tokenize("[A-Za-z.]");
-	if(parts.size() < 3){
-		return;
-	}
-	def release = parts[0] + "." + parts[1] + "." + parts[2]
-	if(!versions_to_patch.contains(release))
-		return;
-
-	def dir = sh (script: 'find feeds/ -mindepth 2 -maxdepth 2 -name juci -type d', returnStdout: true).trim()
-
-	echo "juci folder is ${dir}"
-
-	sh (script: "mkdir -p ${dir}/patches && echo \'${patch}\' > ${dir}/patches/000-fix-po2js.patch")
-}
 
 /****************************************/
 /* Build all the boards                 */
@@ -269,8 +269,9 @@ def our_stages(boards){
 	def brcm_last_profile=""
 	def last_arch=""
 
-
 	stage('Initial setup'){
+		/* example showing color putput */
+		//sh 'ls --color /'
 
 		/* should we start with a clean workspace */
 		try {
@@ -311,14 +312,17 @@ def our_stages(boards){
 	stage ('Feeds') {
 		echo "feeds"
 		sh './iop feeds_update'
-		patchJuci()
 	}
 
 	for (String board : boards) {
 
 		stage (" ${board} genconfig") {
 			echo "genconfig ${board} ${customer}"
-			sh "./iop genconfig -c ${board} ${customer}"
+			if ( brcm_force_single_thread ){
+				sh "./iop genconfig -S -c ${board} ${customer}"
+			}else{
+				sh "./iop genconfig -c ${board} ${customer}"
+			}
 		}
 
 		/*
@@ -331,7 +335,20 @@ def our_stages(boards){
 
 		stage (" ${board} Download") {
 			echo "make download"
-			sh 'make download V=s'
+
+			if ( Verbose_download ){ extra="V=s"}else{extra=""}
+
+			try {
+				/* for some reason the parallel version do not report error on failure */
+				/* so untill that actually work just do one file at a time.            */
+				/* about half the speed for download step                              */
+//				sh "make -j $node_cpus $extra download"
+				sh "make  $extra download"
+			}
+			catch(error){
+				echo "Got error during Download. Redo make download one more time"
+				sh "make download V=s"
+			}
 		}
 
 		stage ("${board} Tools") {
@@ -347,28 +364,31 @@ def our_stages(boards){
 		stage ("${board} Build") {
 			echo "make "
 
-			//if ( params.Clean_Method == "Clean" ){
+			if ( params.Clean_Method == "Clean" ){
 				echo "Doing a make clean"
 				sh "make clean"
-			//}
+			}
 
-			try {
+//			try {
 				if ( Verbose_build ){
 					sh "make -j$node_cpus V=s"
 				}else{
 					sh "make -j$node_cpus"
 				}
-			} /* if build fail rebuild non parallel and with verbose output */
-			catch(error){
+//			} /* if build fail rebuild non parallel and with verbose output */
+/* Do not do this for a while. */
+/* we get inconsistent build times.  */
+/* this forces us to look into why it fails, it should not really do that. */
+/*			catch(error){
 				sh 'make -j1 V=s'
 			}
-		}
+*/		}
+
 
 		stage ("${board} Result") {
 			def target = sh (script: 'sed -n \'s/^CONFIG_TARGET_BOARD="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
 			def subtarget = sh (script: 'sed -n \'s/^CONFIG_TARGET_SUBTARGET="\\(.*\\)"/\\1/p\' .config', returnStdout: true ).trim()
 
-			
                         iopsys_version = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\' | \
 				head -c 1', returnStdout: true).trim()
 
@@ -378,13 +398,13 @@ def our_stages(boards){
 			filename = board.toUpperCase()
 			dirname =  board.toUpperCase()
 
-			def sw_user = SOFTWARE_UPLOAD_PATH.split("@")[0]
-			def sw_host = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[0]
-			def sw_path = SOFTWARE_UPLOAD_PATH.split("@")[1].split(":")[1]
+			def sw_user = IOPSYS_FIRMWARE_PATH.split("@")[0]
+			def sw_host = IOPSYS_FIRMWARE_PATH.split("@")[1].split(":")[0]
+			def sw_path = IOPSYS_FIRMWARE_PATH.split("@")[1].split(":")[1]
 
-			def pkg_user = PACKAGE_UPLOAD_PATH.split("@")[0]
-			def pkg_host = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[0]
-			def pkg_path = PACKAGE_UPLOAD_PATH.split("@")[1].split(":")[1]
+			def pkg_user = IOPSYS_PACKAGES_PATH.split("@")[0]
+			def pkg_host = IOPSYS_PACKAGES_PATH.split("@")[1].split(":")[0]
+			def pkg_path = IOPSYS_PACKAGES_PATH.split("@")[1].split(":")[1]
 
 			/* If a private build copy images to software repository */
 			if ( access_level == "private" ) {
@@ -392,7 +412,7 @@ def our_stages(boards){
 				echo "Create the folder for the new image(s)"
 
 				def mkdir_path = "${sw_path}/${build_type}/IOP${iopsys_version}/${dirname}"
-				if ( (customer != "") && (customer != "GNI") ) {
+				if (customer != "") {
 					def customers = customer.split(" ")
 					def folder = customers[customers.length -1]
 					mkdir_path = "${sw_path}/CUSTOMER/${folder}/${dirname}"
@@ -400,22 +420,27 @@ def our_stages(boards){
 
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
-				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
-				if ( (customer != "") && (customer != "GNI")  ) {
+				def img_upload_path = "${IOPSYS_FIRMWARE_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
+				if ( customer != "" ) {
 					def customers = customer.split(" ")
 					def folder = customers[customers.length -1]
-					img_upload_path = "${SOFTWARE_UPLOAD_PATH}/CUSTOMER/${folder}/${dirname}/"
+					img_upload_path = "${IOPSYS_FIRMWARE_PATH}/CUSTOMER/${folder}/${dirname}/"
 				}
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 				if ( iopsys_version == "4" ) {
-					sh "scp ./bin/targets/${target}/${subtarget}/${filename}* ${img_upload_path}"
+					sh "scp ./bin/targets/${target}/${subtarget}/${filename}-* ${img_upload_path}"
+					/* store filesystem tar file also */
+					if (store_rootfs) {
+						img_name = sh (script: "find ./bin/targets/${target}/${subtarget}/ -name '${filename}-*' -printf %f", returnStdout: true ).trim()
+						sh "scp ./bin/targets/${target}/${subtarget}/*${board}-rootfs.tar.gz ${img_upload_path}/${img_name}-rootfs.tar.gz"
+					}
 				} else if ( iopsys_version == "3" ) {
-					sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
+					sh "scp ./bin/${target}/${filename}-* ${img_upload_path}"
 				}
 
 				/* packages if type is alpha || beta || rc || release */
-				if ( (customer == ""  || customer == "GNI" ) && (build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) ) {
+				if ( (customer == "" ) && (build_type == "ALPHA" || build_type == "BETA" || build_type == "RC" || build_type == "RELEASE" ) ) {
 
 					/* $folder_name is the name of the current release (major.minor.maintenance[TYPE]) */
 					def folder_name = sh (script: 'grep CONFIG_TARGET_VERSION= .config | cut -d \'=\' -f2 | tr -d \'"\'',
@@ -433,13 +458,13 @@ def our_stages(boards){
 						).trim()
 
 						/* upload generic packages */
-						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 
 						/* upload target-specific packages */
-						sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 
 					} else if ( iopsys_version == "3" ) {
-						sh "scp \$(find bin/${target}/ -name *.ipk) ${PACKAGE_UPLOAD_PATH}/${target}/${folder_name}/"
+						sh "scp \$(find bin/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 					}
 				}
 
@@ -447,7 +472,7 @@ def our_stages(boards){
 				/* This are for testing only it's images built from OpenSDK */
 
 				def mkdir_path = "${sw_path}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}"
-				def img_upload_path = "${SOFTWARE_UPLOAD_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
+				def img_upload_path = "${IOPSYS_FIRMWARE_PATH}/${build_type}-OPEN/IOP${iopsys_version}/${dirname}/"
 
 				sh "ssh ${sw_user}@${sw_host} mkdir -p ${mkdir_path}"
 
@@ -484,15 +509,14 @@ def our_stages(boards){
 			}
 
 			if ( access_level == "public" ) {
-			   echo "Copying tarballs to public mirror"
-			   /* Copy tar files to mirror but skip tar files with a git commit id. */
-		  	   sh 'for file in dl/*; do \
-		  	   	  if [ ! $(echo $file | sed -nr \'/-[0-9a-f]{40}.tar.gz/p\') ]; then \
-		  	 	  scp -r $file inteno@mirror.inteno.se:/var/www/mirror/; \
-			   fi; \
+				echo "Copying tarballs to public mirror"
+				/* Copy tar files to mirror but skip tar files with a git commit id. */
+				sh 'for file in dl/*; do \
+				if [ ! $(echo $file | sed -nr \'/[-_][0-9a-f]{40}.tar.gz/p\') ]; then	\
+				scp -r $file god@download.iopsys.eu:/var/www/html/iopsys/mirror/; \
+			   fi;						\
 			done'
 		   	}
-
 			echo "Done"
 		}
 	}
@@ -502,49 +526,48 @@ def test_stages() {
 	stage ('Test') {
                 echo "starting test"
                 if ( access_level == "private" ) {
-                    
+
                    // FIXME create testjobs with naming convention below
                    //build job: ' test_01_updateALLsimple_IOP"$iopsys_version"_"$build_type", wait : false
-                   // 
+                   //
                    echo "start test of $build_type, IOP$iopsys_version access_level_$access_level"
                    if ( build_type == "ALPHA") {
-                            if ( iopsys_version == "3" ){  
+                            if ( iopsys_version == "3" ){
                                 build job: 'test_01_updateALLsimple_IOP3_alpha', wait : false
                             }
-                            if ( iopsys_version == "4" ){  
+                            if ( iopsys_version == "4" ){
                                 build job: 'test_01_updateALLsimple_IOP4_alpha', wait : false
-                            }                    
+                            }
                     }
                     if ( build_type == "BETA") {
-                            if ( iopsys_version == "3" ){  
-                                build job: 'test_01_updateALLsimple_stage', wait : false
+                            if ( iopsys_version == "3" ){
+                                build job: 'test_01_updateALLsimple_IOP3_beta', wait : false
                             }
-                            if ( iopsys_version == "4" ){  
-                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
-                            }                                            
+                            if ( iopsys_version == "4" ){
+                                build job: 'test_01_updateALLsimple_IOP4_beta', wait : false
+                            }
                     }
                     if ( build_type == "RC") {
-                            if ( iopsys_version == "3" ){  
-                                build job: 'test_01_updateALLsimple_stage', wait : false
+                            if ( iopsys_version == "3" ){
+                                build job: 'test_01_updateALLsimple_IOP3_RC', wait : false
                             }
-                            if ( iopsys_version == "4" ){  
-                                build job: 'test_01_updateALLsimple_IOP4_brcm_stage', wait : false
-                            }                    
+                            if ( iopsys_version == "4" ){
+                                build job: 'test_01_updateALLsimple_IOP4_RC', wait : false
+                            }
                     }
                     if ( build_type == "RELEASE") {
-                            if ( iopsys_version == "3" ){  
-                                build job: 'test_01_updateALLsimple', wait : false
+                            if ( iopsys_version == "3" ){
+                                build job: 'test_01_updateALLsimple_IOP3_release', wait : false
                             }
-                            if ( iopsys_version == "4" ){  
+                            if ( iopsys_version == "4" ){
                                 build job: 'test_01_updateALLsimple_IOP4_release', wait : false
                             }
                     }
                     if ( build_type == "NIGHTLY") {
-                        
                         echo "NIGHTLY test jobs triggered from each project"
                     }
                } //access_level == private
-               
+
              if ( access_level == "public" ) {
                    // FIXME create testjobs for openSDK
                    //build job: ' test_01_OpenSDK_IOP"$iopsys_version"_"$build_type", wait : false

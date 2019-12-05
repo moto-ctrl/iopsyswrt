@@ -28,6 +28,7 @@ TAGS*~
 git-src
 .genconfig_config_bak
 .current_config_file
+.genconfig.config
 customerconfigs/
 target/linux/iopsys-brcm63xx-arm
 target/linux/iopsys-brcm63xx-mips
