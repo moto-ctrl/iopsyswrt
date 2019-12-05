@@ -38,7 +38,7 @@ index 19ccbb5..550367b 100644
  	str = blobmsg_format_json_indent(msg, true, simple_output ? -1 : 0);
  	printf("%s\n", str);
 diff --git a/libubus-req.c b/libubus-req.c
-index 92f80fa..f606f4c 100644
+index 92f80fa..d2fbc6a 100644
 --- a/libubus-req.c
 +++ b/libubus-req.c
 @@ -12,6 +12,11 @@
@@ -122,10 +122,13 @@ index 92f80fa..f606f4c 100644
  }
  
  static void __ubus_process_req_data(struct ubus_request *req)
-@@ -230,12 +285,31 @@ int ubus_invoke_fd(struct ubus_context *ctx, uint32_t obj, const char *method,
- 		   int timeout, int fd)
+@@ -212,17 +267,46 @@ int ubus_invoke_async_fd(struct ubus_context *ctx, uint32_t obj,
+ 			 const char *method, struct blob_attr *msg,
+ 			 struct ubus_request *req, int fd)
  {
- 	struct ubus_request req;
+-	blob_buf_init(&b, 0);
+-	blob_put_int32(&b, UBUS_ATTR_OBJID, obj);
+-	blob_put_string(&b, UBUS_ATTR_METHOD, method);
 +	struct {
 +		const char *method;
 +		struct blob_attr *msg;
@@ -139,21 +142,40 @@ index 92f80fa..f606f4c 100644
 +		.valid = true,
 +		.type = SCHEMA_INPUT_CALL
 +	};
- 	int rc;
- 
-+	schema_validator_init();
-+	ubus_lookup(ctx, NULL, parse_id, &priv_data);
-+	if (!priv_data.valid)
-+		return 11;
++	struct blob_buf bb = {0};
++	int rc = 0;
 +
- 	rc = ubus_invoke_async_fd(ctx, obj, method, msg, &req, fd);
- 	if (rc)
- 		return rc;
++	blob_buf_init(&bb, 0);
++	blob_put_int32(&bb, UBUS_ATTR_OBJID, obj);
++	blob_put_string(&bb, UBUS_ATTR_METHOD, method);
+ 	if (msg)
+-		blob_put(&b, UBUS_ATTR_DATA, blob_data(msg), blob_len(msg));
++		blob_put(&bb, UBUS_ATTR_DATA, blob_data(msg), blob_len(msg));
  
-+	req.method = method;
- 	req.data_cb = cb;
- 	req.priv = priv;
- 	return ubus_complete_request(ctx, &req, timeout);
+ 	memset(req, 0, sizeof(*req));
+ 	req->fd = fd;
+-	if (__ubus_start_request(ctx, req, b.head, UBUS_MSG_INVOKE, obj) < 0)
+-		return UBUS_STATUS_INVALID_ARGUMENT;
+-	return 0;
++	req->method = method;
++
++	ubus_lookup(ctx, NULL, parse_id, &priv_data);
++	if (!priv_data.valid) {
++		rc = UBUS_STATUS_INVALID_INPUT_FORMAT;
++		goto out;
++	}
++
++	if (__ubus_start_request(ctx, req, bb.head, UBUS_MSG_INVOKE, obj) < 0) {
++		rc = UBUS_STATUS_INVALID_ARGUMENT;
++		goto out;
++	}
++
++out:
++	blob_buf_free(&bb);
++	return rc;
+ }
+ 
+ int ubus_invoke_fd(struct ubus_context *ctx, uint32_t obj, const char *method,
 diff --git a/libubus.c b/libubus.c
 index 9463522..1179f12 100644
 --- a/libubus.c
