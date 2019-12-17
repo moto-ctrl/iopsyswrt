@@ -338,9 +338,11 @@ def our_stages(boards){
 		*/
 		echo "Doing bcmkernel clean"
 		try {sh 'make package/feeds/broadcom/bcmkernel/clean' } catch (error){}
-		echo "Doing bin clean "
-		try {sh 'rm -rf ./bin/*' } catch (error){}
 
+		if ( [ "RELEASE" ].contains(build_type)){
+		echo "Doing bin clean so that Licences reports can be generated "
+		sh 'rm -rf ./bin/*'
+		}
 		stage (" ${board} Download") {
 			echo "make download"
 
