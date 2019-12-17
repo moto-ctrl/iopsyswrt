@@ -495,41 +495,22 @@ def our_stages(boards){
 			//		sh "scp ./bin/${target}/${filename}* ${img_upload_path}"
 				}
 			}
-			echo "doing Generate liceses report"
-			if ( [ "RELEASE", "RC" ].contains(build_type)){
-			 echo "Generate liceses report"
-                        sh "./iop license_report"
 
-												echo "IOPSYS_FIRMWARE_PATH=${IOPSYS_FIRMWARE_PATH}"
-												echo "IOPSYS_PACKAGES_PATH=${IOPSYS_PACKAGES_PATH}"
-												echo "sw_path${sw_path}"
-												echo "sw_host${sw_host}"
-												echo "sw_target${target}"
-												echo "build_type${build_type}"
-												echo "iopsys_version${iopsys_version}"
-												echo "BoardLicenses ${BoardLicenses}"
-										//	if ( [ "ex400" ].contains(BoardLicenses))
-											//{
-												//echo "HEJJA BoardLicenses ${BoardLicenses}"
-											//}
-											if ( BoardLicenses.contains("${board}"))
-											{
-												echo "HEJJA BoardLicenses ${BoardLicenses}"
-											}
-												 echo "remove relse notes  "
-												sh "rm -rf ./docs-iopsys-release-notes"
-
-												sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
-												sh "scp -r ./reports/licenses-report ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport/"
-												sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
-												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes fetch --all --tags --prune"
-												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes pull origin ${gitbranch}"
-												//sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes checkout tags/${gitbranch} -B ${gitbranch}"
-												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes checkout  -B ${gitbranch}"
-												sh "cp ./reports/*.md docs-iopsys-release-notes/licenses/${target}/"
-												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes add licenses/${target}/*.md "
-												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes commit -am\"Added licenses Report to  ${target} for ${gitbranch} version \""
-												sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes push origin ${gitbranch}"
+				if ( [ "RELEASE", "RC" ].contains(build_type) &&  BoardLicenses.contains("${board}") ){
+						echo "Generate license report"
+        		sh "./iop license_report"
+						sh "rm -rf ./docs-iopsys-release-notes"
+						sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
+						sh "scp -r ./reports/licenses-report ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport/"
+						sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
+						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes fetch --all --tags --prune"
+						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes pull origin ${gitbranch}"
+						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes checkout  -B ${gitbranch}"
+						sh "cp ./reports/*.md docs-iopsys-release-notes/licenses/${target}/"
+						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes add licenses/${target}/*.md "
+						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes commit -am\"Added licenses Report to  ${target} for ${gitbranch} version \""
+						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes push origin ${gitbranch}"
+						rm -rf ./reports
             }
 
 			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
