@@ -338,7 +338,8 @@ def our_stages(boards){
 		*/
 		echo "Doing bcmkernel clean"
 		try {sh 'make package/feeds/broadcom/bcmkernel/clean' } catch (error){}
-
+		echo "Doing bin clean "
+		try {sh 'rm -rf ./bin/*' } catch (error){}
 
 		stage (" ${board} Download") {
 			echo "make download"
@@ -498,9 +499,10 @@ def our_stages(boards){
 
 				if ( [ "RELEASE", "RC" ].contains(build_type) &&  BoardLicenses.contains("${board}") ){
 						echo "Generate license report"
-						sh "rm -rf ./reports"
+						sh "rm -rfv ./reports"
+						sh "ls -l"
         		sh "./iop license_report"
-						sh "rm -rf ./docs-iopsys-release-notes"
+						sh "rm -rfv ./docs-iopsys-release-notes"
 						sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
 						sh "scp -r ./reports/licenses-report ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport/"
 						sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
@@ -511,7 +513,6 @@ def our_stages(boards){
 						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes add licenses/${target}/*.md "
 						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes commit -am\"Added licenses Report to  ${target} for ${gitbranch} version \""
 						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes push origin ${gitbranch}"
-
 					}
 
 			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
