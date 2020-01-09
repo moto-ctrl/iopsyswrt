@@ -245,7 +245,7 @@ node(execute_on_node){
 			mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} Done",
 			body: "Build URL: ${env.BUILD_URL}.\n\n",
 			to: "${email}"
-
+			)
 		}
 
 	} catch(error){
@@ -254,7 +254,9 @@ node(execute_on_node){
 		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
 		      body: "Build URL: ${env.BUILD_URL}.\n\n",
 		      to :"${email}"
+					)	
 		      //to :"dev@iopsys.eu"
+
 
 		throw error
 	}finally {
