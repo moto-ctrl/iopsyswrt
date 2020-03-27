@@ -396,7 +396,12 @@ function setup_host {
 
 }
 
+function license_report {
+	echo "Not available"
+}
+
 register_command "setup_host" "Install needed packets to host machine"
+register_command "license_report" "Available in 5.x and later"
 
 
 # Plugin scripts call register command to export their interface
