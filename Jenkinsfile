@@ -435,11 +435,11 @@ def our_stages(boards){
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 
-				sh "scp ./bin/targets/${target}/${subtarget}/${filename}-* ${img_upload_path}"
+				//sh "scp ./bin/targets/${target}/${subtarget}/${filename}-* ${img_upload_path}"
 				/* store filesystem tar file also */
 				if (store_rootfs) {
 					img_name = sh (script: "find ./bin/targets/${target}/${subtarget}/ -name '${filename}-*' -printf %f", returnStdout: true ).trim()
-					sh "scp ./bin/targets/${target}/${subtarget}/*${board}-rootfs.tar.gz ${img_upload_path}/${img_name}-rootfs.tar.gz"
+				//	sh "scp ./bin/targets/${target}/${subtarget}/*${board}-rootfs.tar.gz ${img_upload_path}/${img_name}-rootfs.tar.gz"
 				}
 
 				/* packages if type is alpha || beta || rc || release */
@@ -460,10 +460,10 @@ def our_stages(boards){
 					).trim()
 
 					/* upload generic packages */
-					sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
+			//		sh "scp \$(find bin/packages/${package_arch}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 
 					/* upload target-specific packages */
-					sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
+				//	sh "scp \$(find bin/targets/${target}/ -name *.ipk) ${IOPSYS_PACKAGES_PATH}/${target}/${folder_name}/"
 				}
 
 			} else {
@@ -476,10 +476,10 @@ def our_stages(boards){
 
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
-				sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
+			//	sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
 
 			}
-
+	echo "about to go into RC Generate license report"
 				if ( (params.LicenseReport) && [ "RC","RELEASE" ].contains(build_type) &&  BoardLicenses.contains("${board}") ){
 					/* Generate licenses report. this should only be done on relases */
 						echo "Generate license report"
