@@ -250,7 +250,7 @@ node(execute_on_node){
 		mail (subject: "Jenkins build ${env.JOB_NAME} #${env.BUILD_NUMBER} failed",
 		      body: "Build URL: ${env.BUILD_URL}.\n\n",
 		      to :"${email}"
-					)	
+					)
 		      //to :"dev@iopsys.eu"
 
 
@@ -480,7 +480,7 @@ def our_stages(boards){
 
 			}
 
-				if ( (params.LicenseReport) && [ "RELEASE" ].contains(build_type) &&  BoardLicenses.contains("${board}") ){
+				if ( (params.LicenseReport) && [ "RC","RELEASE" ].contains(build_type) &&  BoardLicenses.contains("${board}") ){
 					/* Generate licenses report. this should only be done on relases */
 						echo "Generate license report"
 						sh "rm -rfv ./reports"
@@ -489,14 +489,17 @@ def our_stages(boards){
 						sh "rm -rfv ./docs-iopsys-release-notes"
 						sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
 						sh "scp -r ./reports/licenses-report ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport/"
-						sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
-						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes fetch --all --tags --prune"
-						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes pull origin ${gitbranch}"
-						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes checkout  -B ${gitbranch}"
-						sh "cp ./reports/*.md docs-iopsys-release-notes/licenses/${target}/"
-						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes add licenses/${target}/*.md "
-						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes commit -am\"Added licenses Report to  ${target} for ${gitbranch} version \""
-						sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes push origin ${gitbranch}"
+						if ( (params.LicenseReport) && [ "RELEASE" ].contains(build_type))
+							{
+								sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
+								sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes fetch --all --tags --prune"
+								sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes pull origin ${gitbranch}"
+								sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes checkout  -B ${gitbranch}"
+								sh "cp ./reports/*.md docs-iopsys-release-notes/licenses/${target}/"
+								sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes add licenses/${target}/*.md "
+								sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes commit -am\"Added licenses Report to  ${target} for ${gitbranch} version \""
+								sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes push origin ${gitbranch}"
+							}
 					}
 
 			/* Generate tarballs. this should only be done on private NIGTHLY or private tag builds builds */
