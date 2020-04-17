@@ -479,18 +479,34 @@ def our_stages(boards){
 			//	sh "scp ./bin/targets/${target}/generic/${filename}* ${img_upload_path}"
 
 			}
-	echo "about to go into RC Generate license report"
-				if ( (params.LicenseReport) && [ "RC","RELEASE" ].contains(build_type) &&  BoardLicenses.contains("${board}") ){
+				if (params.CVEReport)
+				{
+					try {
+						/* This will fail if the working directory is already a git repo */
+						echo "Trying to clone "
+						sh "git clone git@dev.iopsys.eu:iopsys/cve-indicator.git "
+						} catch(error){
+
+							echo "directory did already exist doing a update"
+							sh "git --git-dir ./cve-indicator/.git --work-tree ./cve-indicator fetch --all --tags --prune"
+						}
+						sh "./cve-indicator/createreport.sh"
+						sh "scp ./reports/indicator*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/cve"
+						sh "scp -r ./reports/cve-indicator-report ${sw_user}@${sw_host}:/var/www/html/iopsys/cve"
+
+				}
+				if ( (params.LicenseReport) &&  BoardLicenses.contains("${board}") ){
 					/* Generate licenses report. this should only be done on relases */
 						echo "Generate license report"
 						sh "rm -rfv ./reports"
 						sh "ls -l"
 						sh "./iop license_report"
 						sh "rm -rfv ./docs-iopsys-release-notes"
-						sh "scp ./reports/*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
+						sh "scp ./reports/license*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport"
 						sh "scp -r ./reports/licenses-report ${sw_user}@${sw_host}:/var/www/html/iopsys/licensesreport/"
 						if ( (params.LicenseReport) && [ "RELEASE" ].contains(build_type))
 							{
+								echo "pushing License report to doc repository"
 								sh "git clone git@dev.iopsys.eu:docs/docs-iopsys-release-notes.git"
 								sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes fetch --all --tags --prune"
 								sh "git --git-dir ./docs-iopsys-release-notes/.git --work-tree ./docs-iopsys-release-notes pull origin ${gitbranch}"
