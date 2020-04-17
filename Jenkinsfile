@@ -490,7 +490,7 @@ def our_stages(boards){
 							echo "directory did already exist doing a update"
 							sh "git --git-dir ./cve-indicator/.git --work-tree ./cve-indicator fetch --all --tags --prune"
 						}
-						sh "./cve-indicator/createreport.sh"
+						sh "./cve-indicator/iopsys_script/createreport.sh"
 						sh "scp ./reports/indicator*.html ${sw_user}@${sw_host}:/var/www/html/iopsys/cve"
 						sh "scp -r ./reports/cve-indicator-report ${sw_user}@${sw_host}:/var/www/html/iopsys/cve"
 
