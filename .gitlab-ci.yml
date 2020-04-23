@@ -1,0 +1,15 @@
+image: registry.iopsys.eu:5000/iopsys/build
+variables:
+  GIT_STRATEGY: fetch
+stages:
+  - build
+build-iopsys:
+  stage: build
+  script:
+      - .gitlab-ci/build.sh
+  artifacts:
+      when: always
+      expire_in: 2 weeks
+      paths:
+          - ./bin/
+          - ./logs/
