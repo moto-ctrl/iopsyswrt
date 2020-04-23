@@ -179,15 +179,26 @@ uglify-js
 }
 
 check_brcm_tools(){
-
     local install_mips=0
     local install_arm=0
     local install_arm_uclib=0
     local install_arm_glib=0
+    local install_arm_gcc_55=0
+    local install_aarch64_gcc_55=0
 
     if [ ! -d /opt/toolchains/crosstools-mips-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL ]; then
 	install_mips=1
 	echo "Need to install broadcom MIPS toolchain"
+    fi
+
+	if [ ! -d /opt/toolchains/crosstools-arm-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1 ]; then
+        install_arm_gcc_55=1
+	echo "Need to install broadcom ARM gcc 5.5 toolchain"
+    fi
+
+	if [ ! -d /opt/toolchains/crosstools-aarch64-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1 ]; then
+        install_aarch64_gcc_55=1
+	echo "Need to install broadcom aarch64 gcc 5.5 toolchain"
     fi
 
     if [ ! -d /opt/toolchains/crosstools-arm-gcc-5.3-linux-4.1-uclibc-1.0.12-binutils-2.25-NPTL ]; then
@@ -200,7 +211,8 @@ check_brcm_tools(){
 	echo "Need to install broadcom ARM Glibc toolchain"
     fi
 
-    if [ $install_mips -eq 1 -o $install_arm_uclib -eq 1 -o $install_arm_glib -eq 1 ]; then
+    if [ $install_mips -eq 1 -o $install_arm_uclib -eq 1 -o $install_arm_glib -eq 1 \
+		 -o $install_aarch64_gcc_55 -eq 1 -o $install_arm_gcc_55 -eq 1 ]; then
 		read -p "Do you approve installation of missing toolchains (y/n): " ans
 		if [ "$ans" == "y" ]; then
 			echo "Downloading toolchain"
@@ -234,6 +246,20 @@ check_brcm_tools(){
 			tar -Pjxf crosstools-arm-gcc-5.3-linux-4.1-glibc-2.22-binutils-2.25.Rel1.8.tar.bz2
 			rm crosstools-arm-gcc-5.3-linux-4.1-glibc-2.22-binutils-2.25.Rel1.8.tar.bz2
 		fi
+		if [ $install_arm_gcc_55 -eq 1 ]; then
+			echo "Installing ARM gcc 5.5 toolchain"
+			wget http://iopsys.inteno.se/iopsys/toolchain/crosstools-arm-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1.tar.bz2
+			tar -Pjxf crosstools-arm-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1.tar.bz2
+			rm crosstools-arm-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1.tar.bz2
+		fi
+		if [ $install_aarch64_gcc_55 -eq 1 ]; then
+			echo "Installing aarch64 gcc 5.5 toolchain"
+			wget http://iopsys.inteno.se/iopsys/toolchain/crosstools-aarch64-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1.tar.bz2
+			tar -Pjxf crosstools-aarch64-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1.tar.bz2
+			rm crosstools-aarch64-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1.tar.bz2
+		fi
+
+
 	fi
 }
 
