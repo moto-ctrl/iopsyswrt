@@ -252,6 +252,16 @@ define Device/d-team_pbr-m1
 endef
 TARGET_DEVICES += d-team_pbr-m1
 
+define Device/genexis_ex400
+  DTS := GENEXIS-EX400
+  IMAGE_SIZE := $(ralink_default_fw_size_16M)
+  DEVICE_TITLE := GENEXIS-EX400
+  DEVICE_PACKAGES := kmod-ata-ahci kmod-mt7603 kmod-mt76x2 kmod-sdhci-mt7620 \
+       kmod-usb3 kmod-usb-ledtrig-usbport wpad-basic
+  SUPPORTED_DEVICES += genexis_ex400
+endef
+TARGET_DEVICES += genexis_ex400
+
 define Device/edimax_ra21s
   IMAGE_SIZE := 16064k
   DEVICE_VENDOR := Edimax
