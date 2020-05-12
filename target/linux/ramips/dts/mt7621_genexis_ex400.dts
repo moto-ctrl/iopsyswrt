@@ -9,45 +9,8 @@
 	compatible = "ex400", "mediatek,mt7621-soc";
 	model = "EX400";
 
-	aliases {
-		led-boot = &led_sys;
-		led-failsafe = &led_sys;
-		led-running = &led_sys;
-		led-upgrade = &led_sys;
-	};
-
 	chosen {
 		bootargs = "console=ttyS0,115200";
-	};
-
-	leds {
-		compatible = "gpio-leds";
-
-		power {
-			label = "pbr-m1:blue:power";
-			gpios = <&gpio 31 GPIO_ACTIVE_LOW>;
-			default-state = "on";
-		};
-
-		led_sys: sys {
-			label = "pbr-m1:blue:sys";
-			gpios = <&gpio 32 GPIO_ACTIVE_LOW>;
-		};
-
-		internet {
-			label = "pbr-m1:blue:internet";
-			gpios = <&gpio 29 GPIO_ACTIVE_LOW>;
-		};
-
-		wlan2g {
-			label = "pbr-m1:blue:wlan2g";
-			gpios = <&gpio 33 GPIO_ACTIVE_LOW>;
-		};
-
-		wlan5g {
-			label = "pbr-m1:blue:wlan5g";
-			gpios = <&gpio 28 GPIO_ACTIVE_LOW>;
-		};
 	};
 
 	keys {
@@ -60,24 +23,44 @@
 		};
 	};
 
+	leds {
+		compatible = "gpio-leds";
+
+		status_green {
+			label = "ex400:green:status";
+			gpios = <&gpio 8 GPIO_ACTIVE_LOW>;
+		};
+
+		status_red {
+			label = "ex400:red:status";
+			gpios = <&gpio 11 GPIO_ACTIVE_HIGH>;
+			default-state = "on";
+		};
+
+		wps {
+			label = "ex400:green:wps";
+			gpios = <&gpio 12 GPIO_ACTIVE_LOW>;
+		};
+	};
+
 	gpio_export {
 		compatible = "gpio-export";
 		#size-cells = <0>;
 
 		power_usb2 {
-			gpio-export,name = "power_usb2";
+			gpio-export,name = "check_this_power_usb2";
 			gpio-export,output = <1>;
 			gpios = <&gpio 22 GPIO_ACTIVE_HIGH>;
 		};
 
 		power_usb3 {
-			gpio-export,name = "power_usb3";
+			gpio-export,name = "check_this_power_usb3";
 			gpio-export,output = <1>;
 			gpios = <&gpio 25 GPIO_ACTIVE_HIGH>;
 		};
 
 		power_sata {
-			gpio-export,name = "power_sata";
+			gpio-export,name = "check_this_power_sata";
 			gpio-export,output = <1>;
 			gpios = <&gpio 27 GPIO_ACTIVE_HIGH>;
 		};
