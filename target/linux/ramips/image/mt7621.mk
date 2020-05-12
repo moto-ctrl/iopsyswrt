@@ -256,7 +256,7 @@ define Device/genexis_ex400
   DTS := GENEXIS-EX400
   IMAGE_SIZE := $(ralink_default_fw_size_16M)
   DEVICE_TITLE := GENEXIS-EX400
-  DEVICE_PACKAGES := kmod-ata-ahci kmod-mt7603 kmod-mt76x2 kmod-sdhci-mt7620 \
+  DEVICE_PACKAGES := kmod-ata-ahci kmod-mt7615e kmod-mt7603 kmod-mt76x2 kmod-sdhci-mt7620 \
        kmod-usb3 kmod-usb-ledtrig-usbport wpad-basic
   SUPPORTED_DEVICES += genexis_ex400
 endef
