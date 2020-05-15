@@ -334,6 +334,16 @@ define Device/pbr-m1
 endef
 TARGET_DEVICES += pbr-m1
 
+define Device/ex400
+  DTS := EX400
+  IMAGE_SIZE := $(ralink_default_fw_size_16M)
+  DEVICE_TITLE := EX400
+  DEVICE_PACKAGES := \
+	kmod-ata-core kmod-ata-ahci kmod-mt7603 kmod-mt76x2 kmod-sdhci-mt7620 \
+	kmod-usb3 kmod-usb-ledtrig-usbport wpad-basic
+endef
+TARGET_DEVICES += ex400
+
 define Device/r6220
   DTS := R6220
   BLOCKSIZE := 128k
