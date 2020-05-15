@@ -339,7 +339,7 @@ define Device/ex400
   IMAGE_SIZE := $(ralink_default_fw_size_16M)
   DEVICE_TITLE := EX400
   DEVICE_PACKAGES := \
-	kmod-ata-core kmod-ata-ahci kmod-mt7603 kmod-mt76x2 kmod-sdhci-mt7620 \
+	kmod-ata-core kmod-ata-ahci kmod-mt7603 kmod-mt7615e kmod-sdhci-mt7620 \
 	kmod-usb3 kmod-usb-ledtrig-usbport wpad-basic
 endef
 TARGET_DEVICES += ex400
