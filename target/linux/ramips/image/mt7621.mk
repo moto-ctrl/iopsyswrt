@@ -339,7 +339,7 @@ define Device/genexis_ex400
   IMAGE_SIZE := $(ralink_default_fw_size_16M)
   DEVICE_TITLE := GENEXIS-EX400
   DEVICE_PACKAGES := \
-	kmod-ata-core kmod-ata-ahci kmod-mt7603 kmod-mt7615e kmod-sdhci-mt7620 \
+	kmod-ata-core kmod-ata-ahci kmod-mt7603 kmod-mt7615e \
 	kmod-usb3 kmod-usb-ledtrig-usbport wpad-basic
   UBIFS_OPTS:=-m 2048 -e 126976 -c 4096
 endef
