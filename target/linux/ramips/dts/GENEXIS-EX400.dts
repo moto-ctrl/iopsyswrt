@@ -6,8 +6,8 @@
 #include <dt-bindings/input/input.h>
 
 / {
-	compatible = "ex400", "mediatek,mt7621-soc";
-	model = "EX400";
+	compatible = "genexis_ex400", "mediatek,mt7621-soc";
+	model = "GENEXIS-EX400";
 
 	aliases {
 		led-boot = &led_sys;
