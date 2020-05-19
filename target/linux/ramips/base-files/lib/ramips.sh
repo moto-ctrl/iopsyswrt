@@ -202,6 +202,9 @@ ramips_board_detect() {
 	*"FreeStation5")
 		name="freestation5"
 		;;
+	*"GENEXIS-EX400")
+		name="genexis_ex400"
+		;;
 	*"GL-MT300A")
 		name="gl-mt300a"
 		;;
