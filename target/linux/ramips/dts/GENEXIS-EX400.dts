@@ -182,3 +182,17 @@
 		};
 	};
 };
+
+&nand {
+	status = "okay";
+
+	partition@0 {
+		label = "uboot";
+		reg = <0x00000 0x100000>;
+	};
+
+	factory: partition@100000 {
+		label = "ubi";
+		reg = <0x100000 0x0ff00000>;
+	};
+};
