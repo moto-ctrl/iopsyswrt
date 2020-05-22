@@ -1,0 +1,42 @@
+#! /bin/sh
+# this file is used by /sbin/iopu
+
+function upd_finnish {
+	fw_setenv root_vol rootfs_${upd_vol}
+	fw_setenv boot_cnt_primary 0
+	fw_setenv boot_cnt_alt 0
+}
+
+function upd_program_boot {
+    local new_ver
+    local cur_ver
+
+    # do we need to compare versions before burning to flash?
+    if [ $upd_forceboot -eq 0 ]
+    then
+	json_init
+	json_load $(strings /dev/mtd0 | awk '/938f0820-2ffb-11e7-bbc9-2f21351ee6fb:/ {print $2}')
+	json_get_vars Major Minor
+	cur_Major=$Major
+	cur_Minor=$Minor
+
+	new_ver=$(strings /boot/uboot.img | awk '/938f0820-2ffb-11e7-bbc9-2f21351ee6fb:/ {print $2}')
+	json_get_vars Major Minor
+
+	if [ $Major -le $cur_Major -a $Minor -le $cur_Minor ]
+	then
+	    log "Skipping install of u-boot as version is not newer"
+	    return
+	fi
+    fi
+
+    # Now program u-boot
+    log "Doing upgrade of u-boot"
+    mtd erase /dev/mtd0
+    mtd write /boot/uboot.img /dev/mtd0
+
+    new_ver=$(strings  /dev/mtd0 | grep 938f0820-2ffb-11e7-bbc9-2f21351ee6fb)
+    mkdir -p /var/lock
+    [ -n "$new_ver" ] && fw_setenv uboot_inteno_version "$new_ver"
+    log "Version of u-boot programmed is [$new_ver]"
+}
