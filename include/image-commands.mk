@@ -368,8 +368,7 @@ endef
 define Build/iopsys-v3-ubifs
 # add components to rootfs and ubifs
 	mkdir -p  $(TARGET_DIR)/boot
-	$(CP) $(PLATFORM_DIR)/dts/$(DTS).dts $(TARGET_DIR)/boot/dts
-	$(CP) $(TARGET_DIR)/boot/dts $(TARGET_DIR)/boot/dtb
+	$(CP) $(KDIR)/image-$(DTS).dtb $(TARGET_DIR)/boot/dtb
 	$(STAGING_DIR_HOST)/bin/lzma e $(KDIR)/vmlinux -lc1 -lp2 -pb2 $(KDIR)/vmlinux.bin.lzma
 	mkimage -A mips -O linux -T kernel -C lzma -a $(loadaddr-y) -e $(loadaddr-y) \
 		-n "MIPS OpenWrt Linux-$(LINUX_VERSION)" \
