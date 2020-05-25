@@ -441,7 +441,7 @@ define Build/iopsys-v3-fw
 		    $(KDIR)/pkginfo > $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3
 #		# If build is signed also sign the cfe,kernel,fs part of the image.
 #		# Attach checksum to combined image (.y3)
-		md5sum $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3 |awk '{printf "%s",$$$$1}' \
+		md5sum $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3 |awk '{printf "%s",$$1}' \
 			>> $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3
 		ln -sf $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3 $(BIN_DIR)/last.y3
 endef
