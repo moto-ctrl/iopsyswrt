@@ -350,6 +350,104 @@ define Build/tplink-v2-image
 	rm -rf $@.new
 endef
 
+define Build/iopsys-v3-pkginfo
+# extract package info
+	cat $(TARGET_DIR)/usr/lib/opkg/status \
+	   | awk '/^Package:/ {printf "%s ",$$$$2} /^Version:/ {printf "%s\n",$$$$2}' \
+	   | sort \
+	   | awk '{printf "===Package start===\nPackage: %s\nVersion: %s\n",$$$$1,$$$$2}' \
+	   > $(KDIR)/pkginfo
+endef
+
+# add components to rootfs
+# $(call Image/BuildDTB,../dts/$(1).dts,$(KDIR)/$(IMG_PREFIX).dtb)
+# cp $(KDIR)/$(IMG_PREFIX).dtb $(TARGET_DIR)/boot/dtb
+# ? copy or link dts to dtb cp $(PLATFORM_DIR)/dts/$(DTS).dts $(TARGET_DIR)/boot/dtb
+# $(CP) $(KDIR)/uboot.img $(TARGET_DIR)/boot
+
+define Build/iopsys-v3-ubifs
+# add components to rootfs and ubifs
+	mkdir -p  $(TARGET_DIR)/boot
+	$(CP) $(PLATFORM_DIR)/dts/$(DTS).dts $(TARGET_DIR)/boot/dts
+	$(CP) $(TARGET_DIR)/boot/dts $(TARGET_DIR)/boot/dtb
+	$(STAGING_DIR_HOST)/bin/lzma e $(KDIR)/vmlinux -lc1 -lp2 -pb2 $(KDIR)/vmlinux.bin.lzma
+	mkimage -A mips -O linux -T kernel -C lzma -a $(loadaddr-y) -e $(loadaddr-y) \
+		-n "MIPS OpenWrt Linux-$(LINUX_VERSION)" \
+		-d $(KDIR)/vmlinux.bin.lzma $(KDIR)/uImage.lzma
+	$(CP) $(KDIR)/uImage.lzma $(BIN_DIR)/$(IMG_PREFIX).uImage
+	$(CP) $(KDIR)/uImage.lzma $(TARGET_DIR)/boot/uImage
+	$(STAGING_DIR_HOST)/bin/mkfs.ubifs $(UBIFS_OPTS) \
+	--space-fixup --compr=zlib --squash-uids \
+	-o $(KDIR)/root.ubifs -d $(call mkfs_target_dir,$(1))
+endef
+
+CONFIG_MEDIATEK_CHIP_ID=7621
+CONFIG_TARGET_FAMILY=EX400
+IHGSP_VERSION=$(CONFIG_TARGET_FAMILY)-X-$(CONFIG_TARGET_CUSTOMER)-$(CONFIG_TARGET_VERSION)-$(shell date '+%y%m%d_%H%M')
+IHGSP_BUILD_VERSION=$(shell echo $(IHGSP_VERSION) | sed s/\"//g)
+GIT_SHORT=$(shell cd $(TOPDIR);git rev-parse --short HEAD)
+
+define Build/iopsys-v3-header
+	# Args: $1=header $2=cfe $3=kernel $4=ubifs $5=ubi $6=pkginfo $7=upgrade script
+	# Any unused arguments should be passed as "void"
+
+	echo "In Image/Build/Header $(1) $(2) $(3) $(4) $(5) $(6) $(7)"
+
+	# Generate a .y3 header. Format .y3 is pretty much backwards
+	# compatible with .y2. However, enusure to keep the layout order
+	# of cfe, vmlinux, ubifs, ubi, pkginfo and md5 constant for
+	# backwards compatibillity! New sections can be added only in
+	# between pkginfo and sig (the signing). .y3 extends .y2 by
+	# adding precalculated section offsets in the header.
+	truncate --size 0 "$(KDIR)/void"
+	ubifs_ofs=1024								&& \
+	ubifs_sz=$$(find $(KDIR)/$(strip $(4)) -printf "%s")			&& \
+	pkg_ofs=$$(( ubifs_ofs + ubifs_sz ))					&& \
+	pkg_sz=$$(find $(KDIR)/$(strip $(6)) -printf "%s")			&& \
+	scr_ofs=$$(( pkg_ofs + pkg_sz ))					&& \
+	scr_sz=$$(find $(strip $(7)) -printf "%s")				&& \
+	sig_ofs=$$(( scr_ofs + scr_sz ))					&& \
+	sig_sz=$(if $(CONFIG_SMIMEOPT),256,0)					&& \
+	md5_ofs=$$(( sig_ofs + sig_sz ))					&& \
+	md5_sz=32								&& \
+	filesize=$$(( md5_ofs + md5_sz ))					&& \
+	echo "IntenoIopY" >$(KDIR)/hdr						&& \
+	echo "version 5" >>$(KDIR)/hdr						&& \
+	echo "integrity MD5SUM" >> $(KDIR)/hdr					&& \
+	echo "git $(GIT_SHORT)" >>$(KDIR)/hdr					&& \
+	echo "chip $(CONFIG_MEDIATEK_CHIP_ID)" >>$(KDIR)/hdr			&& \
+	echo "arch all $(CONFIG_TARGET_ARCH_PACKAGES)" >>$(KDIR)/hdr		&& \
+	echo "model $(CONFIG_TARGET_FAMILY)" >>$(KDIR)/hdr			&& \
+	echo "release $(IHGSP_VERSION)" >>$(KDIR)/hdr				&& \
+	echo "customer $(CONFIG_TARGET_CUSTOMER)" >>$(KDIR)/hdr			&& \
+	echo "ubifsofs $$ubifs_ofs" >>$(KDIR)/hdr				&& \
+	echo "ubifs $$ubifs_sz" >>$(KDIR)/hdr					&& \
+	echo "pkginfoofs $$pkg_ofs" >>$(KDIR)/hdr				&& \
+	echo "pkginfo $$pkg_sz" >>$(KDIR)/hdr					&& \
+	echo "scrofs $$scr_ofs" >>$(KDIR)/hdr					&& \
+	echo "scr $$scr_sz" >>$(KDIR)/hdr					&& \
+	echo "sigofs $$sig_ofs" >>$(KDIR)/hdr					&& \
+	echo "sig $$sig_sz" >>$(KDIR)/hdr					&& \
+	echo "md5ofs $$md5_ofs" >>$(KDIR)/hdr					&& \
+	echo "md5 $$md5_sz" >>$(KDIR)/hdr					&& \
+	echo "size $$filesize" >>$(KDIR)/hdr
+
+	cat $(KDIR)/hdr /dev/zero | head --bytes=1024 >$(KDIR)/$(1)
+endef
+
+define Build/iopsys-v3-fw
+		$(call Build/iopsys-v3-header,header.y3,void,void,root.ubifs,void,pkginfo,/dev/null)
+		cat $(KDIR)/header.y3 \
+		    $(KDIR)/root.ubifs \
+		    $(KDIR)/pkginfo > $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3
+#		# If build is signed also sign the cfe,kernel,fs part of the image.
+#		# Attach checksum to combined image (.y3)
+		md5sum $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3 |awk '{printf "%s",$$$$1}' \
+			>> $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3
+		ln -sf $(BIN_DIR)/$(IHGSP_BUILD_VERSION).y3 $(BIN_DIR)/last.y3
+endef
+
+
 json_quote=$(subst ','\'',$(subst ",\",$(1)))
 #")')
 metadata_devices=$(if $(1),$(subst "$(space)","$(comma)",$(strip $(foreach v,$(1),"$(call json_quote,$(v))"))))

@@ -338,6 +338,8 @@ define Device/genexis_ex400
   DTS := GENEXIS-EX400
   IMAGE_SIZE := $(ralink_default_fw_size_16M)
   DEVICE_TITLE := GENEXIS-EX400
+# # Try to call iopsys-v3-ubifs before Ubifs is generated ?
+  KERNEL := $(KERNEL_DTB) | iopsys-v3-pkginfo | iopsys-v3-ubifs | iopsys-v3-fw
   DEVICE_PACKAGES := \
 	kmod-ata-core kmod-ata-ahci kmod-mt7603 kmod-mt7615e \
 	kmod-usb3 kmod-usb-ledtrig-usbport wpad-basic uboot-ex400
