@@ -375,6 +375,7 @@ define Build/iopsys-v3-ubifs
 		-d $(KDIR)/vmlinux.bin.lzma $(KDIR)/uImage.lzma
 	$(CP) $(KDIR)/uImage.lzma $(BIN_DIR)/$(IMG_PREFIX).uImage
 	$(CP) $(KDIR)/uImage.lzma $(TARGET_DIR)/boot/uImage
+	$(CP) $(KDIR)/tmp/$(KERNEL_INITRAMFS_IMAGE) $(TARGET_DIR)/boot/uImage.initramfs
 	$(STAGING_DIR_HOST)/bin/mkfs.ubifs $(UBIFS_OPTS) \
 	--space-fixup --compr=zlib --squash-uids \
 	-o $(KDIR)/root.ubifs -d $(call mkfs_target_dir,$(1))
