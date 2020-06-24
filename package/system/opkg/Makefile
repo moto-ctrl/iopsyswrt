@@ -38,11 +38,25 @@ include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/host-build.mk
 include $(INCLUDE_DIR)/cmake.mk
 
+define Package/libbb
+  SECTION:=libs
+  CATEGORY:=Libraries
+  TITLE:=C library for opkg APIs bb
+  DEPENDS:=+libubox
+endef
+
+define Package/libopkg
+  SECTION:=libs
+  CATEGORY:=Libraries
+  TITLE:=C library for opkg APIs 
+  DEPENDS:=+libubox +libbb
+endef
+
 define Package/opkg
   SECTION:=base
   CATEGORY:=Base system
   TITLE:=opkg package manager
-  DEPENDS:=+uclient-fetch +libpthread +libubox
+  DEPENDS:=+uclient-fetch +libpthread +libubox +libopkg +libbb
   URL:=$(PKG_SOURCE_URL)
   MENU:=1
 endef
@@ -79,6 +93,16 @@ CMAKE_HOST_OPTIONS += \
 	-DLOCK_FILE=/tmp/opkg.lock \
 	-DVERSION="$(PKG_SOURCE_VERSION) ($(PKG_SOURCE_DATE))"
 
+define Package/libopkg/install
+	$(INSTALL_DIR) $(1)/lib
+	$(CP) $(PKG_BUILD_DIR)/libopkg/libopkg.so* $(1)/lib/
+endef
+
+define Package/libbb/install
+	$(INSTALL_DIR) $(1)/lib
+	$(CP) $(PKG_BUILD_DIR)/libbb/libbb.so* $(1)/lib/
+endef
+
 define Package/opkg/install
 	$(INSTALL_DIR) $(1)/usr/lib/opkg
 	$(INSTALL_DIR) $(1)/bin
@@ -99,5 +123,17 @@ define Host/Install
 	$(INSTALL_BIN) $(HOST_BUILD_DIR)/src/opkg-cl $(STAGING_DIR_HOST)/bin/opkg
 endef
 
+define Build/InstallDev
+	$(INSTALL_DIR) $(1)/usr/include/libopkg
+	$(INSTALL_DIR) $(1)/usr/include/libbb
+	$(CP) $(PKG_BUILD_DIR)/libopkg/*.h $(1)/usr/include/libopkg
+	$(CP) $(PKG_BUILD_DIR)/libbb/*.h $(1)/usr/include/libbb
+	$(INSTALL_DIR) $(1)/usr/lib
+	$(CP) $(PKG_BUILD_DIR)/libopkg/libopkg.so* $(1)/usr/lib
+	$(CP) $(PKG_BUILD_DIR)/libbb/libbb.so* $(1)/usr/lib
+endef
+
+$(eval $(call BuildPackage,libopkg))
+$(eval $(call BuildPackage,libbb))
 $(eval $(call BuildPackage,opkg))
 $(eval $(call HostBuild))

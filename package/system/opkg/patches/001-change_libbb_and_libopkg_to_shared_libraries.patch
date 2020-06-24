@@ -1,0 +1,142 @@
+diff --git a/libbb/CMakeLists.txt b/libbb/CMakeLists.txt
+index 0eb84fb..c91bcae 100644
+--- a/libbb/CMakeLists.txt
++++ b/libbb/CMakeLists.txt
+@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 2.6)
+ 
+ PROJECT(libbb C)
+ 
+-ADD_LIBRARY(bb STATIC
++ADD_LIBRARY(bb SHARED
+ 	all_read.c concat_path_file.c copy_file.c copy_file_chunk.c gzip.c
+ 	gz_open.c last_char_is.c make_directory.c mode_string.c parse_mode.c
+ 	safe_strncpy.c time_string.c unarchive.c unzip.c wfopen.c xfuncs.c
+diff --git a/libopkg/CMakeLists.txt b/libopkg/CMakeLists.txt
+index 1b2a949..88a06c6 100644
+--- a/libopkg/CMakeLists.txt
++++ b/libopkg/CMakeLists.txt
+@@ -5,7 +5,7 @@ PROJECT(libopkg C)
+ INCLUDE_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR};${CMAKE_CURRENT_SOURCE_DIR}/..)
+ LINK_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/../libbb)
+ 
+-ADD_LIBRARY(opkg STATIC
++ADD_LIBRARY(opkg SHARED
+ 	active_list.c conffile.c conffile_list.c file_util.c hash_table.c
+ 	nv_pair.c nv_pair_list.c opkg.c opkg_cmd.c opkg_conf.c opkg_configure.c
+ 	opkg_download.c opkg_install.c opkg_message.c opkg_remove.c
+@@ -14,3 +14,5 @@ ADD_LIBRARY(opkg STATIC
+ 	pkg_src_list.c pkg_vec.c sha256.c sprintf_alloc.c str_list.c
+ 	void_list.c xregex.c xsystem.c
+ )
++
++TARGET_LINK_LIBRARIES(opkg bb)
+diff --git a/libopkg/list.h b/libopkg/list.h
+index 2b9aac3..6495bb2 100644
+--- a/libopkg/list.h
++++ b/libopkg/list.h
+@@ -17,8 +17,8 @@
+    This is modified from Linux Kernel.
+ */
+ 
+-#ifndef _LINUX_LIST_H
+-#define _LINUX_LIST_H
++#ifndef _LINUX_LIST_H_
++#define _LINUX_LIST_H_
+ 
+ struct list_head {
+ 	struct list_head *next, *prev;
+diff --git a/libopkg/opkg.c b/libopkg/opkg.c
+index aba6364..d8c3ab4 100644
+--- a/libopkg/opkg.c
++++ b/libopkg/opkg.c
+@@ -211,15 +211,20 @@ opkg_install_package(const char *package_name,
+ 
+ 	opkg_assert(package_name != NULL);
+ 
++	if (opkg_prepare_url_for_install(package_name, &package_name))
++		return -1;
++
++	pkg_hash_load_package_details();
++	pkg_hash_load_status_files();
++
+ 	/* ... */
+ 	pkg_info_preinstall_check();
+ 
+ 	/* check to ensure package is not already installed */
+ 	old = pkg_hash_fetch_installed_by_name(package_name);
+ 	if (old) {
+-		opkg_msg(ERROR, "Package %s is already installed\n",
+-			 package_name);
+-		return -1;
++		opkg_msg(DEBUG2, "Old version from pkg_hash_fetch %s.\n",
++			 pkg_get_string(old, PKG_VERSION));
+ 	}
+ 
+ 	new = pkg_hash_fetch_best_installation_candidate_by_name(package_name);
+@@ -229,6 +234,38 @@ opkg_install_package(const char *package_name,
+ 	}
+ 
+ 	new->state_flag |= SF_USER;
++	if (old) {
++		char *old_version = pkg_version_str_alloc(old);
++		char *new_version = pkg_version_str_alloc(new);
++
++		int cmp = pkg_compare_versions(old, new);
++		opkg_msg(DEBUG, "Comparing visible versions of pkg %s:"
++			 "\n\t%s is installed "
++			 "\n\t%s is available "
++			 "\n\t%d was comparison result\n",
++			 package_name, old_version, new_version, cmp);
++		if (cmp == 0) {
++			opkg_msg(NOTICE,
++				 "Package %s (%s) installed in %s is up to date.\n",
++				 old->name, old_version, old->dest->name);
++			free(old_version);
++			free(new_version);
++			return -1;
++		} else if (cmp > 0) {
++			opkg_msg(NOTICE,
++				 "Not downgrading package %s on %s from %s to %s.\n",
++				 old->name, old->dest->name, old_version,
++				 new_version);
++			free(old_version);
++			free(new_version);
++			return -1;
++		} else if (cmp < 0) {
++			new->dest = old->dest;
++			old->state_want = SW_DEINSTALL;
++		}
++		free(old_version);
++		free(new_version);
++	}
+ 
+ 	pdata.action = -1;
+ 	pdata.pkg = new;
+diff --git a/libopkg/opkg_conf.c b/libopkg/opkg_conf.c
+index 08855eb..4fa0afb 100644
+--- a/libopkg/opkg_conf.c
++++ b/libopkg/opkg_conf.c
+@@ -656,14 +656,20 @@ void opkg_conf_deinit(void)
+ 	if (conf->tmp_dir)
+ 		rm_r(conf->tmp_dir);
+ 
+-	if (conf->lists_dir)
++	if (conf->lists_dir) {
+ 		free(conf->lists_dir);
++		conf->lists_dir = NULL;
++	}
+ 
+-	if (conf->dest_str)
++	if (conf->dest_str) {
+ 		free(conf->dest_str);
++		conf->dest_str = NULL;
++	}
+ 
+-	if (conf->conf_file)
++	if (conf->conf_file) {
+ 		free(conf->conf_file);
++		conf->conf_file = NULL;
++	}
+ 
+ 	pkg_src_list_deinit(&conf->pkg_src_list);
+ 	pkg_src_list_deinit(&conf->dist_src_list);
