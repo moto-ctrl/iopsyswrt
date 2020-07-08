@@ -667,7 +667,7 @@ hostapd_set_log_options() {
 _wpa_supplicant_common() {
 	local ifname="$1"
 
-	_rpath="/var/run/wpa_supplicant"
+	_rpath="/var/run/hostapd"
 	_config="${_rpath}-$ifname.conf"
 }
 
