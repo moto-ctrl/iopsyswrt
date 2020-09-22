@@ -87,15 +87,14 @@
 */
 
 broadcom_boards = [
-		"dg400prime","eg400","dg400","f104w","brcm_ref138_p502",
+		"dg400prime","eg400","dg400","f104w",
 		"dg301",
 		"dg200",
 		"tiger",
 		"panther",
-		"arc63158ref","smarthub3",
+		"arc63158ref",
 		"srcmm6752ref",
-		"xug534",
-		"disc"
+		"xug534"
 ]
 
 mediatek_boards = [ "ex400","sdx810_ap" ]
@@ -451,8 +450,7 @@ def our_stages(boards){
 				def img_upload_path = "${IOPSYS_FIRMWARE_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 
 				/* Used for stage Test */
-				def img_filename = sh (script: 'basename $(readlink ./bin/targets/'+target+'/'+subtarget+'/last.{y3,pkgtb} | head -n1)', returnStdout: true).trim()
-
+				def img_filename = sh (script: 'basename $(ls -t ./bin/targets/'+target+'/'+subtarget+'/'+filename+'-*.y3 | head -n1)', returnStdout: true).trim()
 				img_server_path = "${IOPSYS_FIRMWARE_URL}/${build_type}/IOP${iopsys_version}/${dirname}/${img_filename}"
 
 				if ( customer != "" ) {
@@ -463,7 +461,7 @@ def our_stages(boards){
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 
-				sh "scp ./bin/targets/${target}/${subtarget}/${img_filename} ${img_upload_path}"
+				sh "scp ./bin/targets/${target}/${subtarget}/${filename}-* ${img_upload_path}"
 				/* store filesystem tar file also */
 				if (store_rootfs) {
 					img_name = sh (script: "find ./bin/targets/${target}/${subtarget}/ -name '${filename}-*' -printf %f", returnStdout: true ).trim()
@@ -568,11 +566,15 @@ def our_stages(boards){
 				}
 			}
 
-			if ( access_level == "public" ) {
-				echo "Copying tarballs to public mirror"
-				/* Copy tar files to mirror but skip tar files with a git commit id. */
-				sh '( cd dl; find . -type f -regextype posix-extended ! -iregex ".*[-_][0-9a-f]{40}.tar.gz" | rsync -rv --files-from=- ./ god@download.iopsys.eu:/var/www/html/iopsys/mirror/ )'
-		   	}
+			// if ( access_level == "public" ) {
+			//	echo "Copying tarballs to public mirror"
+			//	/* Copy tar files to mirror but skip tar files with a git commit id. */
+			//	sh 'for file in dl/*; do \
+			//	if [ ! $(echo $file | sed -nr \'/[-_][0-9a-f]{40}.tar.gz/p\') ]; then	\
+			//	scp -r $file god@download.iopsys.eu:/var/www/html/iopsys/mirror/; \
+			//	fi;						\
+			//	done'
+			// }
 			echo "Done"
 		}
 
