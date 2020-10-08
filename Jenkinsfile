@@ -92,7 +92,7 @@ broadcom_boards = [
 		"dg200",
 		"tiger",
 		"panther",
-		"arc63158ref",
+		"arc63158ref","smarthub3",
 		"srcmm6752ref",
 		"xug534"
 ]
