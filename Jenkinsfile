@@ -64,7 +64,7 @@
 
 		srcmm6752ref
 
-		xue534
+		xug534
 
 		ex400
 		sdx810_ap
@@ -94,7 +94,7 @@ broadcom_boards = [
 		"panther",
 		"arc63158ref",
 		"srcmm6752ref",
-		"xue534"
+		"xug534"
 ]
 
 mediatek_boards = [ "ex400","sdx810_ap" ]
@@ -152,7 +152,7 @@ if (params.customer == null)
 echo "Parameter customer set to [${customer}]"
 
 /* Make sure that bolean parameters are actually bolean and not strings */
-/* variables to check: Parallel_build, Verbose_build, Verbose_download, store_rootfs */
+/* variables to check: Parallel_build, Verbose_build, Verbose_download, store_rootfs, RunTests */
 /* The variables needs to have a proper value if it's not set from jenkins or set to wrong type */
 /* is there a better way to do this ? less code using eval type of function over a list ?? */
 if (params.Parallel_build == null){
@@ -214,6 +214,18 @@ if (params.brcm_force_single_thread == null){
 	}
 }
 echo "Parameter brcm_force_single_thread set to [${brcm_force_single_thread}]"
+
+if (params.RunTests == null){
+	RunTests = false;
+}else{
+	if (params.RunTests){
+		RunTests = true;
+	}
+	else {
+		RunTests = false;
+	}
+}
+echo "Parameter RunTests set to [${RunTests}]"
 
 
 
@@ -385,20 +397,17 @@ def our_stages(boards){
 				sh "make clean"
 			}
 
-//			try {
+			try {
 				if ( Verbose_build ){
 					sh "make -j$node_cpus V=s"
 				}else{
 					sh "make -j$node_cpus"
 				}
-//			} /* if build fail rebuild non parallel and with verbose output */
-/* Do not do this for a while. */
-/* we get inconsistent build times.  */
-/* this forces us to look into why it fails, it should not really do that. */
-/*			catch(error){
+			} /* if build fail rebuild non parallel and with verbose output */
+			catch(error){
 				sh 'make -j1 V=s'
 			}
-*/		}
+		}
 
 
 		img_server_path = "";
@@ -560,21 +569,23 @@ def our_stages(boards){
 			if ( access_level == "public" ) {
 				echo "Copying tarballs to public mirror"
 				/* Copy tar files to mirror but skip tar files with a git commit id. */
-				sh 'for file in dl/*; do \
-				if [ ! $(echo $file | sed -nr \'/[-_][0-9a-f]{40}.tar.gz/p\') ]; then	\
-				scp -r $file god@download.iopsys.eu:/var/www/html/iopsys/mirror/; \
-			   fi;						\
-			done'
+				sh '( cd dl; find . -type f -regextype posix-extended ! -iregex ".*[-_][0-9a-f]{40}.tar.gz" | rsync -rv --files-from=- ./ god@download.iopsys.eu:/var/www/html/iopsys/mirror/ )'
 		   	}
 			echo "Done"
 		}
 
-		stage ("${board} Test") {
-			if ( access_level == "private" ) {
-				build job: 'iopsysWrt-Test', propagate: false, wait: false, parameters: [
-				string(name: 'BOARD_NAME_UPPERCASE', value: board.toUpperCase()),
-				string(name: 'PARAM_SUT_FIRMWARE', value: img_server_path),
-				string(name: 'BUILD_TYPE', value: build_type)]
+		if ( RunTests && access_level == "private" ) {
+			stage ("${board} Test") {
+				build(
+					job: 'iopsysWrt-Test',
+					propagate: false,
+					wait: false,
+					parameters: [
+						string(name: 'BOARD_NAME_UPPERCASE', value: board.toUpperCase()),
+						string(name: 'PARAM_SUT_FIRMWARE', value: img_server_path),
+						string(name: 'BUILD_TYPE', value: build_type)
+					]
+				)
 			}
 		}
 	}
