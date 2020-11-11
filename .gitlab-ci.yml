@@ -37,7 +37,7 @@ update_docker_image:
   tags:
     - docker
   image:
-    name: ${REGISTRY_REPOSITORY}
+    name: iopsys/sdk-builder:18.04 # Has an older toolchain that is required
   script:
     - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}" > ~/.git-credentials
     - ./iop bootstrap
