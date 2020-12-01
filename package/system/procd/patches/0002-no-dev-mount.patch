@@ -1,21 +1,27 @@
-From 56627c8abbd07bcee762dd2a5e0d40c41e07a112 Mon Sep 17 00:00:00 2001
-From: Ronny Nilsson <ronny.nilsson@iopsys.eu>
-Date: Tue, 19 Nov 2019 15:03:40 +0100
-Subject: [PATCH 2/2] no dev mount
-
----
- initd/early.c | 36 +++++++++++++++++++++++++++++-------
- 1 file changed, 29 insertions(+), 7 deletions(-)
-
 diff --git a/initd/early.c b/initd/early.c
-index 7b281b2..ecf78ee 100644
+index d69495e..38fd993 100644
 --- a/initd/early.c
 +++ b/initd/early.c
-@@ -52,30 +52,52 @@ early_console(const char *dev)
+@@ -39,44 +39,71 @@ early_console(const char *dev)
+ {
+ 	struct stat s;
+ 
+-	if (stat(dev, &s)) {
++	if (stat(dev, &s))
++	{
+ 		ERROR("Failed to stat %s: %m\n", dev);
+ 		return;
+ 	}
+ 
+-	if (patch_stdio(dev)) {
++	if (patch_stdio(dev))
++	{
+ 		ERROR("Failed to setup i/o redirection\n");
+ 		return;
+ 	}
+ 
  	fcntl(STDERR_FILENO, F_SETFL, fcntl(STDERR_FILENO, F_GETFL) | O_NONBLOCK);
  }
- 
-+// Mount dir if it's not yet mounted by a boot script. Print any error.
 +static int
 +conditional_mount(const char *source, const char *target,
 +				  const char *filesystemtype, unsigned long mountflags,
@@ -29,27 +35,30 @@ index 7b281b2..ecf78ee 100644
 +	if ((snprintf(parent, sizeof(parent), "%s/..", target) >= sizeof(parent) ||
 +		 stat(target, &targetStat) || stat(parent, &parentStat)) ||
 +		(targetStat.st_dev == parentStat.st_dev &&
-+		 mount(source, target, filesystemtype, mountflags, data))) {
++		 mount(source, target, filesystemtype, mountflags, data)))
++	{
 +		fprintf(stderr, "Error mounting %s: %s\n", target, strerror(errno));
 +		return -1;
 +	}
 +
 +	return 0;
 +}
-+
+ 
  static void
  early_mounts(void)
  {
  	unsigned int oldumask = umask(0);
  
- 	if (!is_container()) {
+-	if (!is_container()) {
 -		mount("proc", "/proc", "proc", MS_NOATIME | MS_NODEV | MS_NOEXEC | MS_NOSUID, 0);
 -		mount("sysfs", "/sys", "sysfs", MS_NOATIME | MS_NODEV | MS_NOEXEC | MS_NOSUID, 0);
--		mount("cgroup", "/sys/fs/cgroup", "cgroup",  MS_NODEV | MS_NOEXEC | MS_NOSUID, 0);
+-		mount("cgroup2", "/sys/fs/cgroup", "cgroup2",  MS_NODEV | MS_NOEXEC | MS_NOSUID | MS_RELATIME, "nsdelegate");
 -		mount("tmpfs", "/dev", "tmpfs", MS_NOATIME | MS_NOSUID, "mode=0755,size=512K");
++	if (!is_container())
++	{
 +		conditional_mount("proc", "/proc", "proc", MS_NOATIME | MS_NODEV | MS_NOEXEC | MS_NOSUID, 0);
 +		conditional_mount("sysfs", "/sys", "sysfs", MS_NOATIME | MS_NODEV | MS_NOEXEC | MS_NOSUID, 0);
-+		conditional_mount("cgroup", "/sys/fs/cgroup", "cgroup",  MS_NODEV | MS_NOEXEC | MS_NOSUID, 0);
++		conditional_mount("cgroup2", "/sys/fs/cgroup", "cgroup2", MS_NODEV | MS_NOEXEC | MS_NOSUID | MS_RELATIME, "nsdelegate");
 +		conditional_mount("tmpfs", "/dev", "tmpfs", MS_NOATIME | MS_NOSUID, "mode=0755,size=512K");
  		ignore(symlink("/tmp/shm", "/dev/shm"));
  		mkdir("/dev/pts", 0755);
@@ -60,17 +69,31 @@ index 7b281b2..ecf78ee 100644
  	}
  
  	early_console("/dev/console");
- 	if (mount_zram_on_tmp()) {
+-	if (mount_zram_on_tmp()) {
 -		mount("tmpfs", "/tmp", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOATIME, "mode=01777");
++	if (mount_zram_on_tmp())
++	{
 +		conditional_mount("tmpfs", "/tmp", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOATIME, "mode=01777");
  		mkdir("/tmp/shm", 01777);
- 	} else {
+-	} else {
++	}
++	else
++	{
  		mkdir("/tmp/shm", 01777);
 -		mount("tmpfs", "/tmp/shm", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOATIME,
+-				"mode=01777");
 +		conditional_mount("tmpfs", "/tmp/shm", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOATIME,
- 				"mode=01777");
++						  "mode=01777");
  	}
  	mkdir("/tmp/run", 0755);
--- 
-2.7.4
-
+ 	mkdir("/tmp/lock", 0755);
+@@ -90,8 +117,7 @@ early_env(void)
+ 	setenv("PATH", EARLY_PATH, 1);
+ }
+ 
+-void
+-early(void)
++void early(void)
+ {
+ 	if (getpid() != 1)
+ 		return;
