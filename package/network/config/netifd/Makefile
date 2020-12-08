@@ -44,3 +44,4 @@ define Package/netifd/install
 endef
 
 $(eval $(call BuildPackage,netifd))
+
