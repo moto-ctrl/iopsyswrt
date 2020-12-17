@@ -6,7 +6,12 @@ RUN dpkg --add-architecture i386 && \
     apt-get -y install \
         locales \
         sudo \
-        wget
+        wget \
+        expect \
+        socat \
+        curl \
+        sshpass \
+        trickle
 
 # 1. Create new unprivileged user "dev"
 # 2. Install fixuid to accomodate for the host machine UID/GID
