@@ -243,7 +243,36 @@ proto_pppoe_setup() {
 		"nic-$iface"
 }
 
+reconnect_helper() {
+	local interface="$1"
+	local device="$2"
+	local file=$(mktemp)
+	local waiting=true
+	local maxtime=5
+	local polltime=1
+	local parent
+
+	(ubus -t $((maxtime*polltime)) listen ethport > $file) &
+
+	parent=$(devstatus "$device" | grep "parent") && {
+			parent=${parent%\"*}
+			device=${parent##*\"}
+		}
+
+	while [ "$waiting" = true ]; do
+		grep -q "\"ifname\"\:\"$device\",\"link\"\:\"down\"" $file && waiting=false || sleep $polltime
+		maxtime=$((maxtime-1))
+		[ "$maxtime" -le "0" ] && waiting=false
+	done
+	proto_set_available "$interface" 1
+	rm $file
+}
+
 proto_pppoe_teardown() {
+	# manual retry due to timing issue
+	reconnect_helper "$@" &
+	proto_set_available "$1" 0
+
 	ppp_generic_teardown "$@"
 }
 
