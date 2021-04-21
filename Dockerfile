@@ -27,7 +27,7 @@ COPY --chown=dev:dev docker/gitconfig /home/dev/.gitconfig
 # Run "iop setup_host" inside image to install necessary SDK dependencies
 COPY iop /
 
-RUN yes | /iop setup_host && \
+RUN yes | DEBIAN_FRONTEND=noninteractive /iop setup_host && \
     rm /iop
 
 RUN echo "dev ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/10-dev
