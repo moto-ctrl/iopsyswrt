@@ -129,9 +129,9 @@ $(eval $(call Download,start4x_elf))
 define Package/bcm27xx-gpu-fw
   SECTION:=boot
   CATEGORY:=Boot Loaders
-  DEPENDS:=@TARGET_bcm27xx
+  DEPENDS:=@TARGET_iopsys_bcm27xx
   TITLE:=bcm27xx-gpu-fw
-  DEFAULT:=y if TARGET_bcm27xx
+  DEFAULT:=y if TARGET_iopsys-bcm27xx
 endef
 
 define Package/bcm27xx-gpu-fw/description
