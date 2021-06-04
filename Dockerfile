@@ -42,12 +42,13 @@ WORKDIR /home/dev/iopsyswrt
 VOLUME ["/home/dev/iopsyswrt"]
 
 # install node
-ENV NODE_VERSION=14.16.1
-RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
+ARG NODE_VERSION=14.16.1
 ENV NVM_DIR=/home/dev/.nvm
-RUN . "$NVM_DIR/nvm.sh" && \
+ENV PATH="/home/dev/.nvm/versions/node/v${NODE_VERSION}/bin/:${PATH}"
+
+RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash && \
+    . "$NVM_DIR/nvm.sh" && \
     nvm install ${NODE_VERSION} && \
     nvm use v${NODE_VERSION} && \
-    nvm alias default v${NODE_VERSION}
-ENV PATH="/home/dev/.nvm/versions/node/v${NODE_VERSION}/bin/:${PATH}"
-RUN npm install --global typescript yarn
+    nvm alias default v${NODE_VERSION} && \
+    npm install --global typescript yarn
