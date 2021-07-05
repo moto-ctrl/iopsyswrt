@@ -47,27 +47,25 @@
 
 
          Boards:
-		dg301
+		smarthub3
 
-		dg200
+		disc
+
+		eagle
+
+		panther
+
+		panda
+
+		tiger
+
+		xug534
 
 		dg400prime
 		eg400
 		dg400
-		f104w
-
-		tiger
-
-		panther
-
-		arc63158ref
-
-		srcmm6752ref
-
-		xug534
 
 		ex400
-		sdx810_ap
 
 		easy350
 		norrland
@@ -87,17 +85,17 @@
 */
 
 broadcom_boards = [
-		"dg400prime","eg400","dg400","f104w",
-		"dg301",
-		"dg200",
-		"tiger",
+		"smarthub3",
+		"disc",
+		"eagle",
+		"panda",
 		"panther",
-		"arc63158ref",
-		"srcmm6752ref",
-		"xug534"
+		"tiger",
+		"xug534",
+		"dg400prime","eg400","dg400","f104w"
 ]
 
-mediatek_boards = [ "ex400","sdx810_ap" ]
+mediatek_boards = [ "ex400" ]
 
 intel_boards = [ "easy350", "norrland", "easy550", "speedport_smart3" ]
 
@@ -351,11 +349,22 @@ def our_stages(boards){
 		}
 
 		/*
-		  clean the
-		  bcmkernel package, if there is no bcmkernel package just ignore the error.
+		  clean the  bcmkernel package, if there is no bcmkernel package just ignore the error.
 		*/
 		echo "Doing bcmkernel clean"
 		try {sh 'make package/feeds/broadcom/bcmkernel/clean' } catch (error){}
+
+		/*
+		  clean the endptmngr package, if there is no endptmngr package just ignore the error.
+		*/
+		echo "Doing endptmngr clean"
+		try {sh 'make package/feeds/iopsys/endptmngr/clean' } catch (error){}
+
+		/*
+		  clean the asterisk package, if there is no asterisk package just ignore the error.
+		*/
+		echo "Doing asterisk clean"
+		try {sh 'make package/feeds/openwrt_telephony/asterisk/clean' } catch (error){}
 
 		if ( [ "RELEASE" ].contains(build_type)){
 		echo "Doing bin clean so that Licences reports can be generated "
@@ -450,7 +459,8 @@ def our_stages(boards){
 				def img_upload_path = "${IOPSYS_FIRMWARE_PATH}/${build_type}/IOP${iopsys_version}/${dirname}/"
 
 				/* Used for stage Test */
-				def img_filename = sh (script: 'basename $(ls -t ./bin/targets/'+target+'/'+subtarget+'/'+filename+'-*.y3 | head -n1)', returnStdout: true).trim()
+				def img_filename = sh (script: 'basename $(readlink ./bin/targets/'+target+'/'+subtarget+'/last.{y3,pkgtb} | head -n1)', returnStdout: true).trim()
+
 				img_server_path = "${IOPSYS_FIRMWARE_URL}/${build_type}/IOP${iopsys_version}/${dirname}/${img_filename}"
 
 				if ( customer != "" ) {
@@ -461,7 +471,7 @@ def our_stages(boards){
 				/* firmware file */
 				echo "Uploading the image(s) to ${img_upload_path}"
 
-				sh "scp ./bin/targets/${target}/${subtarget}/${filename}-* ${img_upload_path}"
+				sh "scp ./bin/targets/${target}/${subtarget}/${img_filename} ${img_upload_path}"
 				/* store filesystem tar file also */
 				if (store_rootfs) {
 					img_name = sh (script: "find ./bin/targets/${target}/${subtarget}/ -name '${filename}-*' -printf %f", returnStdout: true ).trim()

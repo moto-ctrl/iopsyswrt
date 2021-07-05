@@ -1,15 +1,14 @@
-# Use the default kernel version if the Makefile doesn't override it
 
+# Use the default kernel version if the Makefile doesn't override it
 LINUX_RELEASE?=1
 
 ifdef CONFIG_TESTING_KERNEL
   KERNEL_PATCHVER:=$(KERNEL_TESTING_PATCHVER)
 endif
 
-LINUX_VERSION-4.14 = .171
+LINUX_VERSION-5.4 = .119
 
-LINUX_KERNEL_HASH-4.14.171 = 8c46e833b4ff2bd2d4f35472e55f82c677d84d2373dbbfa6400825e7ced60663
-LINUX_KERNEL_HASH-4.9.58 = abfa302da40b11b8944c73f749c7ba886a3692291b066ec6803b052c60bd8e60
+LINUX_KERNEL_HASH-5.4.119 = 2c0c6aae2fc892fd3a84ce50c4476ff96471833fe37a7c4cf2a6cdfc1111a2a4
 
 remove_uri_prefix=$(subst git://,,$(subst http://,,$(subst https://,,$(1))))
 sanitize_uri=$(call qstrip,$(subst @,_,$(subst :,_,$(subst .,_,$(subst -,_,$(subst /,_,$(1)))))))

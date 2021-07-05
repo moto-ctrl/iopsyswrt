@@ -1,48 +1,21 @@
-stages:
-  - sdk
-  - firmware
+include:
+  - project: devops/iopsyswrt
+    file: top.yml
 
-sdk:
-  stage: sdk
-  tags:
-    - docker
-  image:
-    name: gcr.io/kaniko-project/executor:debug-v1.0.0
-    entrypoint: [""]
-  variables:
-    GIT_DEPTH: 1
-  script:
-    - mkdir -p /kaniko/.docker
-    - echo "{\"auths\":{\"${REGISTRY_URL}\":{\"auth\":\"${REGISTRY_AUTH}\"}}}" > /kaniko/.docker/config.json
-    - /kaniko/executor --context ${CI_PROJECT_DIR} --dockerfile ${CI_PROJECT_DIR}/Dockerfile --destination ${REGISTRY_REPOSITORY}:${CI_COMMIT_SHORT_SHA} --destination ${REGISTRY_REPOSITORY}:latest
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "devel"'
-      changes:
-        - Dockerfile
-        - docker/**
-        - iop
-      when: on_success
-  interruptible: true
+DG400PRIME:
+  extends: .supported_board
 
-dg400prime:
-  stage: firmware
-  tags:
-    - docker
-  image:
-    name: ${REGISTRY_REPOSITORY}
-  script:
-    - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}" > ~/.git-credentials
-    - ./iop bootstrap
-    - ./iop feeds_update
-    - ./iop genconfig_min dg400prime
-    - make -j$(nproc)
-  artifacts:
-    paths:
-      - bin/targets/*/*/*.y3
-    expire_in: 2 week
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: on_success
-  interruptible: true
+EX400:
+  extends: .supported_board
+
+SMARTHUB3:
+  extends: .supported_board
+
+DISC:
+  extends: .supported_board
+
+EAGLE:
+  extends: .supported_board
+
+PANTHER:
+  extends: .supported_board
