@@ -1,22 +1,7 @@
 include:
   - project: devops/iopsyswrt
+    ref: roman-itb-test
     file: top.yml
 
 EX400:
   extends: .supported_board
-
-SMARTHUB3:
-  extends: .supported_board
-
-DISC:
-  extends: .supported_board
-
-EAGLE:
-  extends: .supported_board
-
-PANTHER:
-  extends: .supported_board
-
-PANDA:
-  extends: .supported_board
-
