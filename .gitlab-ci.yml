@@ -9,6 +9,3 @@ include:
 
 DG400PRIME:
   extends: .supported_board_old_toolchain
-
-EG400:
-  extends: .supported_board_old_toolchain
