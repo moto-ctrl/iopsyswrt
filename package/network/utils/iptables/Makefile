@@ -248,6 +248,19 @@ define Package/iptables-mod-nflog/description
 
 endef
 
+define Package/iptables-mod-skiplog
+$(call Package/iptables/Module, @TARGET_iopsys_brcm63xx_arm)
+  TITLE:=Netfilter SKIPLOG target
+endef
+
+define Package/iptables-mod-skiplog/description
+ iptables extension for the Broadcom-specific "SKIPLOG" target.
+
+ Includes:
+  - libxt_SKIPLOG
+
+endef
+
 define Package/iptables-mod-trace
 $(call Package/iptables/Module, +kmod-ipt-debug)
   TITLE:=Netfilter TRACE target
@@ -682,6 +695,7 @@ $(eval $(call BuildPlugin,iptables-mod-tproxy,$(IPT_TPROXY-m)))
 $(eval $(call BuildPlugin,iptables-mod-tee,$(IPT_TEE-m)))
 $(eval $(call BuildPlugin,iptables-mod-u32,$(IPT_U32-m)))
 $(eval $(call BuildPlugin,iptables-mod-nflog,$(IPT_NFLOG-m)))
+$(eval $(call BuildPlugin,iptables-mod-skiplog,xt_SKIPLOG))
 $(eval $(call BuildPlugin,iptables-mod-trace,$(IPT_DEBUG-m)))
 $(eval $(call BuildPlugin,iptables-mod-nfqueue,$(IPT_NFQUEUE-m)))
 $(eval $(call BuildPlugin,iptables-mod-checksum,$(IPT_CHECKSUM-m)))
