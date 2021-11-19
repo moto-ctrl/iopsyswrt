@@ -37,7 +37,7 @@ endif
 define Package/base-files
   SECTION:=base
   CATEGORY:=Base system
-  DEPENDS:=+netifd +libc +jsonfilter +SIGNED_PACKAGES:usign +SIGNED_PACKAGES:openwrt-keyring +NAND_SUPPORT:ubi-utils +fstools +fwtool
+  DEPENDS:=+libc +jsonfilter
   TITLE:=Base filesystem for OpenWrt
   URL:=http://openwrt.org/
   VERSION:=$(PKG_RELEASE)-$(REVISION)
@@ -126,19 +126,11 @@ endif
 
 define Package/base-files/install
 	$(CP) ./files/* $(1)/
-	$(Package/base-files/install-key)
-	$(Package/base-files/nand-support)
-	if [ -d $(GENERIC_PLATFORM_DIR)/base-files/. ]; then \
-		$(CP) $(GENERIC_PLATFORM_DIR)/base-files/* $(1)/; \
-	fi
-	if [ -d $(PLATFORM_DIR)/base-files/. ]; then \
-		$(CP) $(PLATFORM_DIR)/base-files/* $(1)/; \
-	fi
-	$(if $(filter-out $(PLATFORM_DIR),$(PLATFORM_SUBDIR)), \
-		if [ -d $(PLATFORM_SUBDIR)/base-files/. ]; then \
-			$(CP) $(PLATFORM_SUBDIR)/base-files/* $(1)/; \
-		fi; \
-	)
+
+	# TODO Make conditional for LXC builds
+	$(RM) \
+		$(1)/lib/preinit/99_10_run_init \
+		$(1)/etc/init.d/done
 
 	$(VERSION_SED_SCRIPT) \
 		$(1)/etc/banner \
