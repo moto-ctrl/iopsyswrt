@@ -127,6 +127,11 @@ endif
 define Package/base-files/install
 	$(CP) ./files/* $(1)/
 
+	# TODO Make conditional for LXC builds
+	$(RM) \
+		$(1)/lib/preinit/99_10_run_init \
+		$(1)/etc/init.d/done
+
 	$(VERSION_SED_SCRIPT) \
 		$(1)/etc/banner \
 		$(1)/etc/openwrt_version \
