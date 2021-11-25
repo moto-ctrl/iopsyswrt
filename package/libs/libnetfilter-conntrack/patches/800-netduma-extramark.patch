@@ -227,11 +227,12 @@ This patch is a combination of Netduma patches provided in NG-204909.
  enum nfct_filter_dump_attr {
 --- a/include/libnetfilter_conntrack/linux_nfnetlink_conntrack.h
 +++ b/include/libnetfilter_conntrack/linux_nfnetlink_conntrack.h
-@@ -58,6 +58,9 @@ enum ctattr_type {
+@@ -58,6 +58,10 @@ enum ctattr_type {
  	CTA_LABELS,
  	CTA_LABELS_MASK,
  	CTA_SYNPROXY,
 +	CTA_DPI,
++	CTA_SGS,
 +	CTA_EXTRA_MARK,
 +	CTA_EXTRA_MARK_MASK,
  	__CTA_MAX
