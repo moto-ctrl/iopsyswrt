@@ -37,6 +37,7 @@ while [ -n "$1" -a -n "$2" ]; do
 	echo \
 "		${name} {
 			description = \"${name}\";
+			iopsys_bootloader_version = \"1337\";
 			data = /incbin/(\"${file}\");
 			compression = \"none\";
 			hash@1 {
