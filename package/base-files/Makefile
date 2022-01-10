@@ -129,8 +129,9 @@ define Package/base-files/install
 
 	# TODO Make conditional for LXC builds
 	$(RM) \
-		$(1)/lib/preinit/99_10_run_init \
-		$(1)/etc/init.d/done
+		$(1)/lib/preinit/* \
+		$(1)/etc/init.d/done \
+		$(1)/etc/init.d/sysctl
 
 	$(VERSION_SED_SCRIPT) \
 		$(1)/etc/banner \
