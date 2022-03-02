@@ -204,6 +204,29 @@ proto_wireguard_setup() {
 		done
 	fi
 
+	if [ -x /usr/sbin/fcctl ]; then
+		iptables -w -D INPUT -i "${config}" -j SKIPLOG > /dev/null 2>&1
+		iptables -w -I INPUT -i "${config}" -j SKIPLOG
+		ip6tables -w -D INPUT -i "${config}" -j SKIPLOG > /dev/null 2>&1
+		ip6tables -w -I INPUT -i "${config}" -j SKIPLOG
+
+		iptables -w -D FORWARD -i "${config}" -j SKIPLOG > /dev/null 2>&1
+		iptables -w -I FORWARD -i "${config}" -j SKIPLOG
+		ip6tables -w -D FORWARD -i "${config}" -j SKIPLOG > /dev/null 2>&1
+		ip6tables -w -I FORWARD -i "${config}" -j SKIPLOG
+
+		iptables -w -D OUTPUT -o "${config}" -j SKIPLOG > /dev/null 2>&1
+		iptables -w -I OUTPUT -o "${config}" -j SKIPLOG
+		ip6tables -w -D OUTPUT -o "${config}" -j SKIPLOG > /dev/null 2>&1
+		ip6tables -w -I OUTPUT -o "${config}" -j SKIPLOG
+
+		iptables -w -D FORWARD -o "${config}" -j SKIPLOG > /dev/null 2>&1
+		iptables -w -I FORWARD -o "${config}" -j SKIPLOG
+		ip6tables -w -D FORWARD -o "${config}" -j SKIPLOG > /dev/null 2>&1
+		ip6tables -w -I FORWARD -o "${config}" -j SKIPLOG
+		/usr/sbin/fcctl flush
+	fi
+
 	proto_send_update "${config}"
 
 	if [ -x /userfs/bin/ppemgr ]; then
@@ -221,6 +244,19 @@ proto_wireguard_teardown() {
 	fi
 
 	ip link del dev "${config}" >/dev/null 2>&1
+
+	if [ -x /usr/sbin/fcctl ]; then
+		iptables -w -D INPUT -i "${config}" -j SKIPLOG > /dev/null 2>&1
+		ip6tables -w -D INPUT -i "${config}" -j SKIPLOG > /dev/null 2>&1
+		iptables -w -D FORWARD -i "${config}" -j SKIPLOG > /dev/null 2>&1
+		ip6tables -w -D FORWARD -i "${config}" -j SKIPLOG > /dev/null 2>&1
+
+		iptables -w -D OUTPUT -o "${config}" -j SKIPLOG > /dev/null 2>&1
+		ip6tables -w -D OUTPUT -o "${config}" -j SKIPLOG > /dev/null 2>&1
+		iptables -w -D FORWARD -o "${config}" -j SKIPLOG > /dev/null 2>&1
+		ip6tables -w -D FORWARD -o "${config}" -j SKIPLOG > /dev/null 2>&1
+		/usr/sbin/fcctl flush
+	fi
 }
 
 [ -n "$INCLUDE_ONLY" ] || {
