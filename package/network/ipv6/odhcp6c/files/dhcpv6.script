@@ -139,11 +139,10 @@ setup_interface () {
 			# workaround for netifd issue with renewal of routes
 			ip -6 route replace "$addr"/"$mask" via "$gw" dev "$device" proto ra metric "$metric" expires "$valid"
 			for prefix in $PREFIXES $ADDRESSES; do
-				local paddr="${prefix%%,*}"
 				# if the source is valid this will replace any previous route with same destination and metric
-				proto_add_ipv6_route "$addr" "$mask" "$gw" "$metric" "$valid" "$paddr"
+				proto_add_ipv6_route "$addr" "$mask" "$gw" "$metric" "$valid" "$addr"
 				# workaround for netifd issue with renewal of routes
-				ip -6 route replace "$addr"/"$mask" via "$gw" dev "$device" proto ra metric "$metric" expires "$valid" src "$paddr"
+				ip -6 route replace "$addr"/"$mask" via "$gw" dev "$device" proto ra metric "$metric" expires "$valid" src "$addr"
 			done
 		fi
 	done
