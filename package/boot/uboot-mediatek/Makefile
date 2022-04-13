@@ -1,53 +1,105 @@
+#
+# Copyright (C) 2022 IOPSYS Software Solutions AB
+#
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+
 include $(TOPDIR)/rules.mk
-include $(INCLUDE_DIR)/kernel.mk
 
-PKG_VERSION:=2020.10
-PKG_HASH:=0d481bbdc05c0ee74908ec2f56a6daa53166cc6a78a0e4fac2ac5d025770a622
+PKG_NAME:=u-boot
+PKG_VERSION:=2021.10
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL:=https://dev.iopsys.eu/fork/uboot.git
+PKG_SOURCE_VERSION:=a3c45e7c7407d962f888b4d9396f42bb1b5f90ef
 
-include $(INCLUDE_DIR)/u-boot.mk
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(BUILD_VARIANT)/$(PKG_NAME)-$(PKG_VERSION)
+PKG_SOURCE_SUBDIR:=$(PKG_NAME)-$(PKG_VERSION)
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(PKG_SOURCE_VERSION).tar.gz
+PKG_MIRROR_HASH:=skip
+
+PKG_LICENSE:=GPL-2.0-or-later
+
 include $(INCLUDE_DIR)/package.mk
-include $(INCLUDE_DIR)/host-build.mk
 
-define U-Boot/Default
-  BUILD_TARGET:=mediatek
-  UBOOT_IMAGE:=u-boot-mtk.bin
-  DEFAULT:=y
+# prevent openwrt source date to be used as build date by u-boot
+unexport SOURCE_DATE_EPOCH
+
+
+define uboot/Default
+  TITLE:=
+  CONFIG:=
+  IMAGE:=
 endef
 
-define U-Boot/mt7622
-  NAME:=MT7622
-  BUILD_SUBTARGET:=mt7622
-  UBOOT_CONFIG:=mt7622_rfb
+UBOOT_IMG:=u-boot.bin
+
+define uboot/mtk_panther
+  TITLE:=U-Boot for the mtk_panther
+  DEPENDS:=@TARGET_iopsys_mediatek
+  PKG_RELEASE:=1
+  CONFIG:=mt7986_spim_nand_rfb_defconfig
 endef
 
-define U-Boot/mt7623a_unielec_u7623
-  NAME:=UniElec U7623 (mt7623)
-  BUILD_SUBTARGET:=mt7623
-  UBOOT_CONFIG:=mt7623a_unielec_u7623_02
+UBOOTS := mtk_panther
+
+define Package/uboot/template
+define Package/uboot-$(1)
+  SECTION:=boot
+  CATEGORY:=Boot Loaders
+  TITLE:=$(2)
+  URL:=http://www.denx.de/wiki/U-Boot
+  VARIANT:=$(1)
+endef
 endef
 
-define U-Boot/mt7623n_bpir2
-  NAME:=Banana Pi R2 (mt7623)
-  BUILD_SUBTARGET:=mt7623
-  UBOOT_IMAGE:=u-boot.bin
-  UBOOT_CONFIG:=mt7623n_bpir2
+define BuildUBootPackage
+	$(eval $(uboot/Default))
+	$(eval $(uboot/$(1)))
+	$(call Package/uboot/template,$(1),$(TITLE))
 endef
 
-define U-Boot/mt7629
-  NAME:=MT7629
-  BUILD_SUBTARGET:=mt7629
-  UBOOT_CONFIG:=mt7629_rfb
+ifdef BUILD_VARIANT
+$(eval $(call uboot/$(BUILD_VARIANT)))
+UBOOT_CONFIG:=$(if $(CONFIG),$(CONFIG),$(BUILD_VARIANT))
+UBOOT_IMAGE:=$(if $(IMAGE),$(IMAGE),openwrt-$(BOARD)-$(BUILD_VARIANT)-u-boot.bin)
+UBOOT_IOPSYS_VERSION:=$(PKG_RELEASE)
+endif
+
+define Build/Configure
+	+$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) $(UBOOT_CONFIG)
 endef
 
-UBOOT_TARGETS := mt7629 mt7622 mt7623n_bpir2 mt7623a_unielec_u7623
-
-UBOOT_MAKE_FLAGS += $(UBOOT_IMAGE)
-
-Build/Exports:=$(Host/Exports)
-
-define Build/InstallDev
-	$(INSTALL_DIR) $(STAGING_DIR_IMAGE)
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/$(UBOOT_IMAGE) $(STAGING_DIR_IMAGE)/$(BUILD_VARIANT)-$(UBOOT_IMAGE)
+define Build/Compile
+	+$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) CROSS_COMPILE=$(TARGET_CROSS)
+	+$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) CROSS_COMPILE=$(TARGET_CROSS) env
 endef
 
-$(eval $(call BuildPackage/U-Boot))
+define Package/uboot/install/default
+	$(INSTALL_DIR) $(BIN_DIR)/u-boot
+	$(CP) \
+		$(PKG_BUILD_DIR)/$(UBOOT_IMG) \
+		$(BIN_DIR)/u-boot
+	$(CP) \
+		$(PKG_BUILD_DIR)/$(UBOOT_IMG) \
+		$(wildcard $(BUILD_DIR)/linux-$(BOARD)*)/
+
+#	$(INSTALL_DIR) $$(1)/usr/sbin
+#	$(INSTALL_BIN) $(PKG_BUILD_DIR)/tools/env/fw_printenv $$(1)/usr/sbin/
+#	ln -s /usr/sbin/fw_printenv $$(1)/usr/sbin/fw_setenv
+endef
+
+define Package/uboot/install/template
+define Package/uboot-$(1)/install
+	$(call Package/uboot/install/default,$(2))
+endef
+endef
+
+$(foreach u,$(UBOOTS), \
+	$(eval $(call Package/uboot/install/template,$(u),$(u))) \
+)
+
+$(foreach u,$(UBOOTS), \
+	$(eval $(call BuildUBootPackage,$(u))) \
+	$(eval $(call BuildPackage,uboot-$(u))) \
+)
