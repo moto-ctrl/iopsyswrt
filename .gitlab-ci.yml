@@ -24,9 +24,7 @@ stages:
     project: devops/iopsyswrt
     strategy: depend
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "devel"'
-      changes:
-        - feeds.conf
+    - if: '$CI_PIPELINE_SOURCE == "push"'
 
 Update Docker Image:
   stage: Update docker image
@@ -59,10 +57,11 @@ Update Docker Image:
   interruptible: true
 
 # Continuous Build
-SMARTHUB3_continuous:
+TIGER_continuous:
   extends: .continuous
   variables:
-    BOARD_NAME: "SMARTHUB3"
+    IMAGE_NAME: "iopsys/sdk-builder:c3ddae85"
+    BOARD_NAME: "TIGER"
 
 # Nightly
 EX400:
