@@ -2,10 +2,5 @@ include:
   - project: devops/iopsyswrt
     file: top.yml
 
-.supported_board_old_toolchain:
-  extends: .supported_board
-  variables:
-    REGISTRY_REPOSITORY: iopsys/sdk-builder:18.04 # This contains an older toolchain that is required
-
 DG400PRIME:
-  extends: .supported_board_old_toolchain
+  extends: .supported_board
