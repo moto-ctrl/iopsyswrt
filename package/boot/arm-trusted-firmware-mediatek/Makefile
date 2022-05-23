@@ -12,7 +12,8 @@ PKG_RELEASE:=$(AUTORELEASE)
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL=https://dev.iopsys.eu/mediatek/arm-trusted-firmware.git
-PKG_SOURCE_VERSION:=612d7626dd921d33b0e3673cd51a437c66d42dde
+PKG_SOURCE_VERSION:=7f3bca61f2647840930732d761155381b12e8053
+#PKG_SOURCE_VERSION:=612d7626dd921d33b0e3673cd51a437c66d42dde
 
 include $(INCLUDE_DIR)/trusted-firmware-a.mk
 include $(INCLUDE_DIR)/package.mk
@@ -23,7 +24,7 @@ define Trusted-Firmware-A/mt7986-snand
   BUILD_SUBTARGET:=mt7986
   PLAT:=mt7986
   TFA_IMAGE:=bl2.img fip.bin
-  TFA_PLAT_MAKE_FLAGS:=NAND_TYPE=spim:2k+64 DRAM_USE_DDR4=0 NMBM=1
+  TFA_PLAT_MAKE_FLAGS:=NAND_TYPE=spim:2k+64 DRAM_USE_DDR4=0
   BOOT_DEVICE:=spim-nand
 endef
 

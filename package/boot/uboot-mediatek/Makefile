@@ -11,7 +11,7 @@ PKG_NAME:=u-boot
 PKG_VERSION:=2021.10
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://dev.iopsys.eu/fork/uboot.git
-PKG_SOURCE_VERSION:=a3c45e7c7407d962f888b4d9396f42bb1b5f90ef
+PKG_SOURCE_VERSION:=889f9081c4174ffa13352acf85d423422c1e9cd9
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(BUILD_VARIANT)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_SOURCE_SUBDIR:=$(PKG_NAME)-$(PKG_VERSION)
@@ -38,7 +38,9 @@ define uboot/mtk_panther
   TITLE:=U-Boot for the mtk_panther
   DEPENDS:=@TARGET_iopsys_mediatek
   PKG_RELEASE:=1
-  CONFIG:=mt7986_spim_nand_rfb_defconfig
+  CONFIG:=mtk_panther_spim_nand_rfb_defconfig
+#  CONFIG:=mtk_panther_nonmbm_spim_nand_rfb_defconfig
+#  CONFIG:=mtk_panther_nmbm_spim_nand_rfb_defconfig
 endef
 
 UBOOTS := mtk_panther
