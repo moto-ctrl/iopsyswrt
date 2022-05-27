@@ -131,7 +131,8 @@ define Package/base-files/install
 	$(RM) \
 		$(1)/lib/preinit/* \
 		$(1)/etc/init.d/done \
-		$(1)/etc/init.d/sysctl
+		$(1)/etc/init.d/sysctl \
+		$(1)/etc/init.d/system
 
 	$(VERSION_SED_SCRIPT) \
 		$(1)/etc/banner \
