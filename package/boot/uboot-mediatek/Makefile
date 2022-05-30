@@ -11,7 +11,7 @@ PKG_NAME:=u-boot
 PKG_VERSION:=2021.10
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://dev.iopsys.eu/fork/uboot.git
-PKG_SOURCE_VERSION:=889f9081c4174ffa13352acf85d423422c1e9cd9
+PKG_SOURCE_VERSION:=aeae3eb93cde32103588bfd3716be5fb4e5a28ab
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(BUILD_VARIANT)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_SOURCE_SUBDIR:=$(PKG_NAME)-$(PKG_VERSION)
@@ -39,8 +39,6 @@ define uboot/mtk_panther
   DEPENDS:=@TARGET_iopsys_mediatek
   PKG_RELEASE:=1
   CONFIG:=mtk_panther_spim_nand_rfb_defconfig
-#  CONFIG:=mtk_panther_nonmbm_spim_nand_rfb_defconfig
-#  CONFIG:=mtk_panther_nmbm_spim_nand_rfb_defconfig
 endef
 
 UBOOTS := mtk_panther
@@ -74,7 +72,7 @@ endef
 
 define Build/Compile
 	+$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) CROSS_COMPILE=$(TARGET_CROSS)
-	+$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) CROSS_COMPILE=$(TARGET_CROSS) env
+	+$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) CROSS_COMPILE=$(TARGET_CROSS) envtools
 endef
 
 define Package/uboot/install/default
@@ -86,9 +84,11 @@ define Package/uboot/install/default
 		$(PKG_BUILD_DIR)/$(UBOOT_IMG) \
 		$(wildcard $(BUILD_DIR)/linux-$(BOARD)*)/
 
-#	$(INSTALL_DIR) $$(1)/usr/sbin
-#	$(INSTALL_BIN) $(PKG_BUILD_DIR)/tools/env/fw_printenv $$(1)/usr/sbin/
-#	ln -s /usr/sbin/fw_printenv $$(1)/usr/sbin/fw_setenv
+	$(INSTALL_DIR) $$(1)/usr/sbin
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/tools/env/fw_printenv $$(1)/usr/sbin/
+	ln -s /usr/sbin/fw_printenv $$(1)/usr/sbin/fw_setenv
+	$(INSTALL_DIR) $$(1)/etc
+	$(INSTALL_CONF) $(PKG_BUILD_DIR)/tools/env/fw_env.config $$(1)/etc/
 endef
 
 define Package/uboot/install/template
