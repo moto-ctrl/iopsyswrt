@@ -12,8 +12,7 @@ PKG_RELEASE:=$(AUTORELEASE)
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL=https://dev.iopsys.eu/mediatek/arm-trusted-firmware.git
-PKG_SOURCE_VERSION:=7f3bca61f2647840930732d761155381b12e8053
-#PKG_SOURCE_VERSION:=612d7626dd921d33b0e3673cd51a437c66d42dde
+PKG_SOURCE_VERSION:=e43514abf1f32a4cb5ad100de02b05a646ed2d57
 
 include $(INCLUDE_DIR)/trusted-firmware-a.mk
 include $(INCLUDE_DIR)/package.mk
