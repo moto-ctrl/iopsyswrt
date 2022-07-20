@@ -285,9 +285,12 @@ function ssh_upgrade {
 	[ $upd_noreboot -eq 1 ] && extra_args="$extra_args -d"
 	[ $upd_keepconf -eq 0 ] && extra_args="$extra_args -n"
 
-	scp $upd_fw root@$upd_host:/tmp/ &&
-		ssh -o ConnectTimeout=60 root@$upd_host "sysupgrade -v $extra_args /tmp/$upd_fw_base" &&
-		echo "sysupgrade done!"
+	pv "$upd_fw" |
+		ssh \
+			-o ConnectTimeout=60 \
+			root@"$upd_host" \
+			sh -c "cat > '/tmp/$upd_fw_base' && (set -x && sysupgrade -v $extra_args /tmp/$upd_fw_base)" ||
+		echo "Sysupgrade failed" >&2 && return 1
 }
 
 register_command "ssh_upgrade" "-h <host> -f <file> [opts]  Install firmware on remote host with SSH"
