@@ -187,7 +187,7 @@ function upd_select {
 function upd_select_start {
 	lines=$(tput lines)
 	cols=$(tput cols)
-	tempfile=$(tempfile 2>/dev/null) || tempfile=/tmp/test$$
+	tempfile="$(mktemp)"
 	trap "rm -f $tempfile" 0 1 2 5 15
 	upd_select
 
