@@ -8,7 +8,7 @@ function upd_usage {
 	echo "   Default is to not keep configuration"
 	echo "opts:"
 	echo ""
-	echo "	-i	Interactive use, Allows to select firmware file"
+	echo "	-i	Interactive use, allows to select firmware file"
 	echo "	-n	Do not do the final reboot of the target board"
 	echo "	-c	Keep configuration"
 	echo "	-x	Force install even if firmware is not for this board"
@@ -20,10 +20,10 @@ function set_config_string {
 }
 
 function upd_ask_ok {
-	echo "Will Continue with the following settings"
+	echo "Will continue with the following settings:"
 	echo "-----------------------------------------"
-	printf "%20s: %s\n" "Firmare file" "$upd_fw_base"
-	printf "%20s: %s\n" "Host ip" "$upd_host"
+	printf "%20s: %s\n" "Firmware file" "$upd_fw_base"
+	printf "%20s: %s\n" "Host IP" "$upd_host"
 	printf "%20s: " "Reboot"
 	if [ "$upd_noreboot" == "0" ]; then printf "Yes\n"; else printf "No\n"; fi
 	printf "%20s: " "Keep config"
@@ -51,7 +51,7 @@ function upd_ask_ok {
 }
 
 function upd_select_file {
-	dialog --keep-tite --title "To select file use TAB/ARROW to hilight then press SPACEBAR -> RETURN" \
+	dialog --keep-tite --title "To select a file, use TAB/ARROW to highlight then press SPACEBAR -> RETURN" \
 		--fselect "${upd_fw:-bin/targets/$CONFIG_TARGET_BOARD/$CONFIG_TARGET_SUBTARGET/}" \
 		$((lines - 10)) $((cols - 5)) \
 		2>$tempfile
@@ -64,8 +64,7 @@ function upd_select_file {
 }
 
 function upd_select_target {
-
-	dialog --keep-tite --title "Input the name/ip number of target board" \
+	dialog --keep-tite --title "Input the hostname/IP of the target board" \
 		--inputbox "Name/IP" \
 		$((lines - 10)) $((cols - 5)) \
 		"$upd_host" \
@@ -96,7 +95,7 @@ function upd_select_reboot {
 }
 
 function upd_select_config {
-	dialog --keep-tite --radiolist "Should the configuration be keept" \
+	dialog --keep-tite --radiolist "Should the configuration be kept" \
 		$((lines - 5)) $((cols - 5)) $((lines - 5 - 5)) \
 		"Keep" "Keep the config from old system" $(if [ "$upd_keepconf" == "1" ]; then echo "ON"; else echo "OFF"; fi) \
 		"Default" "Use default config for new system" $(if [ "$upd_keepconf" == "0" ]; then echo "ON"; else echo "OFF"; fi) \
@@ -114,9 +113,9 @@ function upd_select_config {
 }
 
 function upd_select_forceboot {
-	dialog --keep-tite --radiolist "Should the boot loader be updated reagardless of version installed" \
+	dialog --keep-tite --radiolist "Should the boot loader be updated regardless of the version installed" \
 		$((lines - 5)) $((cols - 5)) $((lines - 5 - 5)) \
-		"Force" "Alwasy update boot loader" $(if [ "$upd_forceboot" == "1" ]; then echo "ON"; else echo "OFF"; fi) \
+		"Force" "Always update boot loader" $(if [ "$upd_forceboot" == "1" ]; then echo "ON"; else echo "OFF"; fi) \
 		"Version check" "Only upgrade if version is newer" $(if [ "$upd_forceboot" == "0" ]; then echo "ON"; else echo "OFF"; fi) \
 		2>$tempfile
 
@@ -134,7 +133,7 @@ function upd_select_forceboot {
 function upd_select_forceimage {
 	dialog --keep-tite --radiolist "Should the image be stored in flash even if sanity checks would reject it" \
 		$((lines - 5)) $((cols - 5)) $((lines - 5 - 5)) \
-		"Force" "Dissable sanity check and force use of image (dangerous)" $(if [ "$upd_forceimage" == "1" ]; then echo "ON"; else echo "OFF"; fi) \
+		"Force" "Disable sanity check and force use of image (dangerous)" $(if [ "$upd_forceimage" == "1" ]; then echo "ON"; else echo "OFF"; fi) \
 		"Only compatible" "Normal checks apply" $(if [ "$upd_forceimage" == "0" ]; then echo "ON"; else echo "OFF"; fi) \
 		2>$tempfile
 
@@ -150,11 +149,10 @@ function upd_select_forceimage {
 }
 
 function upd_select {
-
-	dialog --keep-tite --ok-label "Select" --cancel-label "Done" --menu "Select Item to change" \
+	dialog --keep-tite --ok-label "Select" --cancel-label "Done" --menu "Select item to change" \
 		$((lines - 5)) $((cols - 5)) $((lines - 5 - 5)) \
-		"Firmare file" "$upd_fw_base" \
-		"Host ip" "$upd_host" \
+		"Firmware file" "$upd_fw_base" \
+		"Host IP" "$upd_host" \
 		"Reboot" $(if [ "$upd_noreboot" == "0" ]; then printf "Yes\n"; else printf "No\n"; fi) \
 		"Keep config" $(if [ "$upd_keepconf" == "1" ]; then printf "Yes\n"; else printf "No\n"; fi) \
 		"Force bootloader" $(if [ "$upd_forceboot" == "1" ]; then printf "Yes\n"; else printf "No\n"; fi) \
@@ -162,10 +160,10 @@ function upd_select {
 		2>$tempfile
 
 	case $(cat $tempfile) in
-	"Firmare file")
+	"Firmware file")
 		upd_select_file
 		;;
-	"Host ip")
+	"Host IP")
 		upd_select_target
 		;;
 	"Reboot")
@@ -263,7 +261,7 @@ function ssh_upgrade {
 	fi
 
 	if [ ! -f $upd_fw ]; then
-		echo "firmware file $firmware do not exist"
+		echo "Firmware file $firmware does not exist."
 		exit 1
 	fi
 
