@@ -282,8 +282,10 @@ function ssh_upgrade {
 	fi
 
 	extra_args=""
-	[ $upd_noreboot -eq 1 ] && extra_args="$extra_args -d"
+	[ $upd_noreboot -eq 1 ] && extra_args="$extra_args --no-reboot"
+	[ $upd_forceimage -eq 1 ] && extra_args="$extra_args --force"
 	[ $upd_keepconf -eq 0 ] && extra_args="$extra_args -n"
+	[ $upd_forceboot -eq 1 ] && extra_args="$extra_args --force-loader-upgrade"
 
 	pv "$upd_fw" |
 		ssh \
