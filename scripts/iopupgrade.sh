@@ -1,10 +1,10 @@
 # this is a developer helper script to install firmware on a remote host with SSH
 
 function upd_usage {
-	echo "usage: $0 iopupgrade -t <host> -f <file> [opts] "
+	echo "usage: $0 ssh_upgrade [-t <host>] [-f <file>] [opts] "
 	echo ""
 	echo "   Default host is 192.168.1.1"
-	echo "   Default firmware file is the newest one found"
+	echo "   Default firmware file is the latest one (last.{itb,pkgtb})"
 	echo "   Default is to not keep configuration"
 	echo "opts:"
 	echo ""
