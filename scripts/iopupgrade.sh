@@ -279,4 +279,4 @@ function ssh_upgrade {
 		echo "Sysupgrade failed" >&2 && return 1
 }
 
-register_command "ssh_upgrade" "-h <host> -f <file> [opts]  Install firmware on remote host with SSH"
+register_command "ssh_upgrade" "-t <host> -f <file> [opts]  Install firmware on remote host with SSH"
