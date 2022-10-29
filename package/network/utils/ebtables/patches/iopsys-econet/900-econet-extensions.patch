@@ -1,0 +1,270 @@
+--- a/communication.c
++++ b/communication.c
+@@ -481,6 +481,16 @@ ebt_translate_entry(struct ebt_entry *e,
+ 		memcpy(new->sourcemsk, e->sourcemsk, sizeof(new->sourcemsk));
+ 		memcpy(new->destmac, e->destmac, sizeof(new->destmac));
+ 		memcpy(new->destmsk, e->destmsk, sizeof(new->destmsk));
++#if 1//defined(TCSUPPORT_PON_MAC_FILTER)
++		memset(new->sourcemacstart, 0, sizeof(new->sourcemacstart));
++		memset(new->sourcestartmsk, 0, sizeof(new->sourcestartmsk));
++		memset(new->sourcemacend, 0, sizeof(new->sourcemacend));
++		memset(new->sourceendmsk, 0, sizeof(new->sourceendmsk));
++		memset(new->destmacstart, 0, sizeof(new->destmacstart));
++		memset(new->deststartmsk, 0, sizeof(new->deststartmsk));
++		memset(new->destmacend, 0, sizeof(new->destmacend));
++		memset(new->destendmsk, 0, sizeof(new->destendmsk));
++#endif
+ 		if (*totalcnt >= u_repl->nentries)
+ 			ebt_print_bug("*totalcnt >= u_repl->nentries");
+ 		new->cnt = u_repl->counters[*totalcnt];
+--- a/extensions/ebt_ip.c
++++ b/extensions/ebt_ip.c
+@@ -221,9 +221,17 @@ static int parse(int c, char **argv, int
+ 				ipinfo->invflags |= EBT_IP_DEST;
+ 		}
+ 		if (c == IP_SOURCE)
+-			ebt_parse_ip_address(optarg, &ipinfo->saddr, &ipinfo->smsk);
++		{
++			ebt_parse_ip_address(optarg, &ipinfo->saddr[0], &ipinfo->smsk[0]);
++			memcpy(&ipinfo->saddr[1], &ipinfo->saddr[0], sizeof(ipinfo->saddr[0]));
++			memcpy(&ipinfo->smsk[1], &ipinfo->smsk[0], sizeof(ipinfo->smsk[0]));
++		}
+ 		else
+-			ebt_parse_ip_address(optarg, &ipinfo->daddr, &ipinfo->dmsk);
++		{
++			ebt_parse_ip_address(optarg, &ipinfo->daddr[0], &ipinfo->dmsk[0]);
++			memcpy(&ipinfo->daddr[1], &ipinfo->daddr[0], sizeof(ipinfo->daddr[0]));
++			memcpy(&ipinfo->dmsk[1], &ipinfo->dmsk[0], sizeof(ipinfo->dmsk[0]));
++		}
+ 		break;
+ 
+ 	case IP_SPORT:
+@@ -287,9 +295,11 @@ static int parse(int c, char **argv, int
+ 			pe = getprotobyname(optarg);
+ 			if (pe == NULL)
+ 				ebt_print_error("Unknown specified IP protocol - %s", argv[optind - 1]);
+-			ipinfo->protocol = pe->p_proto;
++			ipinfo->protocol[0] = pe->p_proto;
++			ipinfo->protocol[1] = ipinfo->protocol[0];
+ 		} else {
+-			ipinfo->protocol = (unsigned char) i;
++			ipinfo->protocol[0] = (unsigned char) i;
++			ipinfo->protocol[1] = (unsigned char) i;
+ 		}
+ 		ipinfo->bitmask |= EBT_IP_PROTO;
+ 		break;
+@@ -311,23 +321,23 @@ static void final_check(const struct ebt
+ 	} else if (ipinfo->bitmask & (EBT_IP_SPORT|EBT_IP_DPORT) &&
+ 		(!(ipinfo->bitmask & EBT_IP_PROTO) ||
+ 		ipinfo->invflags & EBT_IP_PROTO ||
+-		(ipinfo->protocol!=IPPROTO_TCP &&
+-		 ipinfo->protocol!=IPPROTO_UDP &&
+-		 ipinfo->protocol!=IPPROTO_SCTP &&
+-		 ipinfo->protocol!=IPPROTO_DCCP))) {
++		(ipinfo->protocol[0]!=IPPROTO_TCP &&
++		 ipinfo->protocol[0]!=IPPROTO_UDP &&
++		 ipinfo->protocol[0]!=IPPROTO_SCTP &&
++		 ipinfo->protocol[0]!=IPPROTO_DCCP))) {
+ 		ebt_print_error("For port filtering the IP protocol must be "
+ 				"either 6 (tcp), 17 (udp), 33 (dccp) or "
+ 				"132 (sctp)");
+ 	} else if ((ipinfo->bitmask & EBT_IP_ICMP) &&
+ 	         (!(ipinfo->bitmask & EBT_IP_PROTO) ||
+ 	            ipinfo->invflags & EBT_IP_PROTO ||
+-	            ipinfo->protocol != IPPROTO_ICMP)) {
++	            ipinfo->protocol[0] != IPPROTO_ICMP)) {
+ 		ebt_print_error("For ICMP filtering the IP protocol must be "
+ 				"1 (icmp)");
+ 	} else if ((ipinfo->bitmask & EBT_IP_IGMP) &&
+ 	         (!(ipinfo->bitmask & EBT_IP_PROTO) ||
+ 	            ipinfo->invflags & EBT_IP_PROTO ||
+-	            ipinfo->protocol != IPPROTO_IGMP)) {
++	            ipinfo->protocol[0] != IPPROTO_IGMP)) {
+ 		ebt_print_error("For IGMP filtering the IP protocol must be "
+ 				"2 (igmp)");
+ 	}
+@@ -344,18 +354,18 @@ static void print(const struct ebt_u_ent
+ 		if (ipinfo->invflags & EBT_IP_SOURCE)
+ 			printf("! ");
+ 		for (j = 0; j < 4; j++)
+-			printf("%d%s",((unsigned char *)&ipinfo->saddr)[j],
++			printf("%d%s", ((unsigned char *)(&ipinfo->saddr[0]))[j],
+ 			   (j == 3) ? "" : ".");
+-		printf("%s ", ebt_mask_to_dotted(ipinfo->smsk));
++		printf("%s ", ebt_mask_to_dotted(ipinfo->smsk[0]));
+ 	}
+ 	if (ipinfo->bitmask & EBT_IP_DEST) {
+ 		printf("--ip-dst ");
+ 		if (ipinfo->invflags & EBT_IP_DEST)
+ 			printf("! ");
+ 		for (j = 0; j < 4; j++)
+-			printf("%d%s", ((unsigned char *)&ipinfo->daddr)[j],
++			printf("%d%s", ((unsigned char *)(&ipinfo->daddr[0]))[j],
+ 			   (j == 3) ? "" : ".");
+-		printf("%s ", ebt_mask_to_dotted(ipinfo->dmsk));
++		printf("%s ", ebt_mask_to_dotted(ipinfo->dmsk[0]));
+ 	}
+ 	if (ipinfo->bitmask & EBT_IP_TOS) {
+ 		printf("--ip-tos ");
+@@ -369,9 +379,9 @@ static void print(const struct ebt_u_ent
+ 		printf("--ip-proto ");
+ 		if (ipinfo->invflags & EBT_IP_PROTO)
+ 			printf("! ");
+-		pe = getprotobynumber(ipinfo->protocol);
++		pe = getprotobynumber(ipinfo->protocol[0]);
+ 		if (pe == NULL) {
+-			printf("%d ", ipinfo->protocol);
++			printf("%d ", ipinfo->protocol[0]);
+ 		} else {
+ 			printf("%s ", pe->p_name);
+ 		}
+@@ -415,15 +425,15 @@ static int compare(const struct ebt_entr
+ 	if (ipinfo1->invflags != ipinfo2->invflags)
+ 		return 0;
+ 	if (ipinfo1->bitmask & EBT_IP_SOURCE) {
+-		if (ipinfo1->saddr != ipinfo2->saddr)
++		if (ipinfo1->saddr[0] != ipinfo2->saddr[0])
+ 			return 0;
+-		if (ipinfo1->smsk != ipinfo2->smsk)
++		if (ipinfo1->smsk[0] != ipinfo2->smsk[0])
+ 			return 0;
+ 	}
+ 	if (ipinfo1->bitmask & EBT_IP_DEST) {
+-		if (ipinfo1->daddr != ipinfo2->daddr)
++		if (ipinfo1->daddr[0] != ipinfo2->daddr[0])
+ 			return 0;
+-		if (ipinfo1->dmsk != ipinfo2->dmsk)
++		if (ipinfo1->dmsk[0] != ipinfo2->dmsk[0])
+ 			return 0;
+ 	}
+ 	if (ipinfo1->bitmask & EBT_IP_TOS) {
+@@ -431,7 +441,7 @@ static int compare(const struct ebt_entr
+ 			return 0;
+ 	}
+ 	if (ipinfo1->bitmask & EBT_IP_PROTO) {
+-		if (ipinfo1->protocol != ipinfo2->protocol)
++		if (ipinfo1->protocol[0] != ipinfo2->protocol[0])
+ 			return 0;
+ 	}
+ 	if (ipinfo1->bitmask & EBT_IP_SPORT) {
+--- a/include/linux/netfilter_bridge/ebt_ip.h
++++ b/include/linux/netfilter_bridge/ebt_ip.h
+@@ -32,12 +32,24 @@
+ 
+ /* the same values are used for the invflags */
+ struct ebt_ip_info {
++/* xyzhu_nj_20100413*/
++#if 1
++	__be32 saddr[2];
++	__be32 daddr[2];
++	__be32 smsk[2];
++	__be32 dmsk[2];
++#else
+ 	__be32 saddr;
+ 	__be32 daddr;
+ 	__be32 smsk;
+ 	__be32 dmsk;
++#endif
+ 	__u8  tos;
+-	__u8  protocol;
++#if 1 /*Rodney_20090724*/
++	uint8_t  protocol[2];
++#else
++	uint8_t  protocol;
++#endif
+ 	__u8  bitmask;
+ 	__u8  invflags;
+ 	union {
+@@ -49,6 +61,10 @@ struct ebt_ip_info {
+ 		__u16 dport[2];
+ 		__u8 icmp_code[2];
+ 	};
++#if 1  /*Rodney_20090724*/
++	uint8_t  ipp[2];
++	uint8_t  dscp[2];
++#endif
+ };
+ 
+ #endif
+--- a/include/ebtables_u.h
++++ b/include/ebtables_u.h
+@@ -130,6 +130,16 @@ struct ebt_u_entry
+ 	unsigned char sourcemsk[ETH_ALEN];
+ 	unsigned char destmac[ETH_ALEN];
+ 	unsigned char destmsk[ETH_ALEN];
++#if 1//defined(TCSUPPORT_PON_MAC_FILTER)
++	unsigned char sourcemacstart[ETH_ALEN];
++	unsigned char sourcestartmsk[ETH_ALEN];
++	unsigned char sourcemacend[ETH_ALEN];
++	unsigned char sourceendmsk[ETH_ALEN];
++	unsigned char destmacstart[ETH_ALEN];
++	unsigned char deststartmsk[ETH_ALEN];
++	unsigned char destmacend[ETH_ALEN];
++	unsigned char destendmsk[ETH_ALEN];
++#endif
+ 	struct ebt_u_match_list *m_list;
+ 	struct ebt_u_watcher_list *w_list;
+ 	struct ebt_entry_target *t;
+--- a/include/linux/netfilter_bridge/ebtables.h
++++ b/include/linux/netfilter_bridge/ebtables.h
+@@ -106,8 +106,21 @@ struct ebt_entries {
+ #define EBT_802_3 0x04
+ #define EBT_SOURCEMAC 0x08
+ #define EBT_DESTMAC 0x10
++#if 1//defined(TCSUPPORT_PON_MAC_FILTER)
++#define EBT_SOURCEMACSTART 0x100
++#define EBT_SOURCEMACEND 0x200
++#define EBT_DESTMACSTART 0x400
++#define EBT_DESTMACEND 0x800
++#endif
++
++#if 1//defined(TCSUPPORT_PON_MAC_FILTER)
++#define EBT_F_MASK (EBT_NOPROTO | EBT_802_3 | EBT_SOURCEMAC | EBT_DESTMAC \
++   | EBT_SOURCEMACSTART |EBT_SOURCEMACEND |EBT_DESTMACSTART |EBT_DESTMACEND \
++   | EBT_ENTRY_OR_ENTRIES)
++#else
+ #define EBT_F_MASK (EBT_NOPROTO | EBT_802_3 | EBT_SOURCEMAC | EBT_DESTMAC \
+    | EBT_ENTRY_OR_ENTRIES)
++#endif
+ 
+ #define EBT_IPROTO 0x01
+ #define EBT_IIN 0x02
+@@ -116,8 +129,21 @@ struct ebt_entries {
+ #define EBT_IDEST 0x10
+ #define EBT_ILOGICALIN 0x20
+ #define EBT_ILOGICALOUT 0x40
++#if 1//defined(TCSUPPORT_PON_MAC_FILTER)
++#define EBT_ISOURCESTART 0x100
++#define EBT_ISOURCEEND 0x200
++#define EBT_IDESTSTART 0x400
++#define EBT_IDESTEND 0x800
++#endif
++
++#if 1//defined(TCSUPPORT_PON_MAC_FILTER)
++#define EBT_INV_MASK (EBT_IPROTO | EBT_IIN | EBT_IOUT | EBT_ILOGICALIN \
++   | EBT_ISOURCESTART |EBT_ISOURCEEND |EBT_IDESTSTART |EBT_IDESTEND \
++   | EBT_ILOGICALOUT | EBT_ISOURCE | EBT_IDEST)
++#else
+ #define EBT_INV_MASK (EBT_IPROTO | EBT_IIN | EBT_IOUT | EBT_ILOGICALIN \
+    | EBT_ILOGICALOUT | EBT_ISOURCE | EBT_IDEST)
++#endif
+ 
+ struct ebt_entry_match {
+ 	union {
+@@ -182,6 +208,16 @@ struct ebt_entry {
+ 	unsigned char sourcemsk[ETH_ALEN];
+ 	unsigned char destmac[ETH_ALEN];
+ 	unsigned char destmsk[ETH_ALEN];
++#if 1//defined(TCSUPPORT_PON_MAC_FILTER)
++	unsigned char sourcemacstart[ETH_ALEN];
++	unsigned char sourcestartmsk[ETH_ALEN];
++	unsigned char sourcemacend[ETH_ALEN];
++	unsigned char sourceendmsk[ETH_ALEN];
++	unsigned char destmacstart[ETH_ALEN];
++	unsigned char deststartmsk[ETH_ALEN];
++	unsigned char destmacend[ETH_ALEN];
++	unsigned char destendmsk[ETH_ALEN];
++#endif
+ 	/* sizeof ebt_entry + matches */
+ 	unsigned int watchers_offset;
+ 	/* sizeof ebt_entry + matches + watchers */
