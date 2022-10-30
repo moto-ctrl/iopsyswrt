@@ -20,6 +20,11 @@ PKG_LICENSE:=GPL-2.0
 
 include $(INCLUDE_DIR)/package.mk
 
+define Build/Patch
+	$(call Build/Patch/Default)
+	$(call PatchDir,$(PKG_BUILD_DIR),$(PATCH_DIR)/$(CONFIG_TARGET_BOARD),$(CONFIG_TARGET_BOARD))
+endef
+
 define Package/ebtables-legacy
   SECTION:=net
   CATEGORY:=Network
