@@ -185,7 +185,9 @@ def setup_feeds(profile, no_delete: bool):
 def generate_config(profile):
     config_output = f"""CONFIG_TARGET_{profile["target"]}=y
 CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}=y
-CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profile"]}=y
+CONFIG_DEFAULT_TARGET_{profile["target"]}_{profile["subtarget"]}=y
+CONFIG_TARGET_DEVICE_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profile"]}=y
+CONFIG_TARGET_DEVICE_PACKAGES_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profile"]}=""
 """
 
     config_output += f"{profile.get('diffconfig', '')}"
