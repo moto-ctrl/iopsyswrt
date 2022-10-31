@@ -922,7 +922,7 @@ sub setup {
 
 	if (-e "feeds.conf") {
 		warn "The file feeds.conf already exists.\n";
-		return 1;
+#		return 1;
 	}
 
 	open(my $fd, ">>feeds.conf");

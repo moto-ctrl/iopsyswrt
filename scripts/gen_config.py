@@ -31,6 +31,7 @@ def usage(code: int = 0):
 
     clean           Remove feeds before setup
     list            List available profiles
+    --no-delete     Do not delete feeds
     help            Print this message
     """
     )
@@ -95,16 +96,19 @@ def load_yaml(fname: str, profile: dict, include=True):
     return profile
 
 
-def clean_tree():
-    print("Cleaning tree")
-    rmtree("./tmp", ignore_errors=True)
-    rmtree("./packages/feeds/", ignore_errors=True)
-    rmtree("./tmp/", ignore_errors=True)
-    rmtree(".git/rebase-apply/", ignore_errors=True)
-    if Path("./feeds.conf").is_file():
-        Path("./feeds.conf").unlink()
-    if Path("./.config").is_file():
-        Path("./.config").unlink()
+def clean_tree(no_delete: bool):
+    if no_delete:
+      print("Skipping clean_tree due to --no-delete")
+    else:
+      print("Cleaning tree")
+      rmtree("./tmp", ignore_errors=True)
+      rmtree("./packages/feeds/", ignore_errors=True)
+      rmtree("./tmp/", ignore_errors=True)
+      rmtree(".git/rebase-apply/", ignore_errors=True)
+      if Path("./feeds.conf").is_file():
+          Path("./feeds.conf").unlink()
+      if Path("./.config").is_file():
+          Path("./.config").unlink()
 
 
 def merge_profiles(profiles, include=True):
@@ -116,10 +120,12 @@ def merge_profiles(profiles, include=True):
     return profile
 
 
-def setup_feeds(profile):
+def setup_feeds(profile, no_delete: bool):
     feeds_conf = Path("feeds.conf")
-    if feeds_conf.is_file():
-        feeds_conf.unlink()
+
+    if not no_delete:
+      if feeds_conf.is_file():
+          feeds_conf.unlink()
 
     feeds = []
     for p in profile.get("feeds", []):
@@ -193,6 +199,7 @@ CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profil
 
 
 if __name__ == "__main__":
+    no_delete = False
     if "list" in sys.argv:
         print(f"Profiles in {profile_folder}")
 
@@ -212,18 +219,24 @@ if __name__ == "__main__":
 
     if "recovery" in sys.argv:
         profile = merge_profiles([ "ucentral-recovery", sys.argv[1] ], False)
+    elif "--no-delete" in sys.argv:
+        profile = merge_profiles(sys.argv[2:])
+        no_delete = True
     else:
         profile = merge_profiles(sys.argv[1:])
 
-    if run(["rm", "-rf", "feeds/", "package/feeds"]).returncode:
-        die("Failed to delete old feeds")
+    if no_delete:
+      print("no-delete given, skipping rm feeeds/")
+    else:
+      if run(["rm", "-rf", "feeds/", "package/feeds"]).returncode:
+          die("Failed to delete old feeds")
 
     print("Using the following profiles:")
     for d in profile.get("description"):
         print(f" - {d}")
 
-    clean_tree()
-    setup_feeds(profile)
+    clean_tree(no_delete)
+    setup_feeds(profile, no_delete)
     generate_config(profile)
     run(["rm", "-rf", "tmp/"])
     print("Running make defconfig")
