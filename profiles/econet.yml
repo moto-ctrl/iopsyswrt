@@ -1,0 +1,122 @@
+---
+description: Add iopsys-econet dependencies (old feeds/targets/iopsys-econet/config/config
+feeds:
+  - name: airoha
+    uri: https://dev.iopsys.eu/feed/airoha.git
+    revision: e491bd9314afe02b790b8c827006ba5bf5ff6b63
+packages:
+  - kmod-ether
+  - kmod-ae_wan
+  - kmod-econet_bob
+  - kmod-fe
+  - kmod-gpon_flow
+  - kmod-hsgmii_lan
+  - kmod-hw_nat
+  - kmod-ifc
+  - kmod-pon_vlan
+  - kmod-pon_mac_filter
+  - kmod-qdma_lan
+  - kmod-qdma_wan
+  - kmod-tccicmd
+  - kmod-sif
+  - kmod-tcphy
+  - kmod-voip_driver
+  - compileoption_lib
+  - ecnt_api
+  - ecnt_bsp
+  - ecnt_prepare
+  - ecnt_prolinecmd
+  - ecnt_sys
+  - ecnt_wl_e2p_chk
+  - ethcmd
+  - hwnat_7510
+  - voip_app
+  - sysstat
+  - hostapd-openssl
+  - hostapd-utils
+  - wpa-supplicant-openssl
+  - wpa-cli
+  - kmod-i2c-core
+  - kmod-usb-storage
+  - i2c-tools
+  - kmod-ebtables
+  - kmod-ebtables-ipv4
+  - kmod-ebtables-ipv6
+  - coreutils
+  - coreutils-stdbuf
+  - xxd
+  - igmpproxy
+  - wireless-regdb
+  - kmod-cfg80211
+  - kmod-mac80211
+  - MAC80211_DEBUGFS
+  - MAC80211_MESH
+  - iw
+  - kmod-mt76-core
+  - kmod-mt7615-common
+  - kmod-mt7915e
+  - fdtextract
+  - ethmngr
+  - libethernet
+  - libqos
+  - qosmngr
+  - kmod-gpio-button-hotplug
+  - kmod-gpio-nxp-74hc164
+  - kmod-leds-gpio
+  - kmod-spi-gpio
+  - kmod-tcledctrl_stub
+
+diffconfig: |
+  CONFIG_KERNEL_GIT_CLONE_URI="https://dev.iopsys.eu/airoha/linux.git"
+  CONFIG_KERNEL_GIT_REF="e88c32b81ac019234df3dcddab831441cd6c69ea"
+
+  #Econet drivers
+  
+  # CONFIG_PACKAGE_kmod-xpon_1g is not set
+  # CONFIG_PACKAGE_kmod-xpon_igmp is not set
+  # CONFIG_PACKAGE_kmod-xpon_int is not set
+  # CONFIG_PACKAGE_kmod-xpon_map is not set
+  # CONFIG_PACKAGE_kmod-xpon_phy is not set
+
+  #Econet apps
+  CONFIG_ECNT_API_FE=y
+  # CONFIG_PACKAGE_xpon_app is not set
+  # CONFIG_PACKAGE_xpon_bsp is not set
+  # CONFIG_PACKAGE_uboot-envtools is not set
+
+  #Target default configs
+  CONFIG_TARGET_MULTI_PROFILE=y
+  CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+  CONFIG_TARGET_ROOTFS_SQUASHFS=y
+  # CONFIG_TARGET_ROOTFS_JFFS2_NAND is not set
+  # CONFIG_TARGET_ROOTFS_UBIFS is not set
+
+  CONFIG_BUSYBOX_CONFIG_VCONFIG=y
+  CONFIG_BUSYBOX_CONFIG_TASKSET=y
+
+  CONFIG_WPA_MSG_MIN_PRIORITY=0
+  CONFIG_LIBWIFI_USE_CTRL_IFACE=y
+
+
+  #Wireless drivers config
+
+  # CONFIG_PACKAGE_CFG80211_TESTMODE is not set
+  # CONFIG_PACKAGE_MAC80211_TRACING is not set
+  # CONFIG_PACKAGE_mt76-test is not set
+  CONFIG_DRIVER_11AC_SUPPORT=y
+  CONFIG_DRIVER_11AX_SUPPORT=y
+
+  # Look for an included upgrade bundle in the FIT
+
+  CONFIG_TARGET_UPGRADE_BUNDLE=y
+  # disable peripheral manager 
+  # CONFIG_PACKAGE_peripheral_manager is not set
+
+  # Other (Fix compilation issues)
+  # CONFIG_PACKAGE_kmod-ipt-offload is not set
+  # CONFIG_PACKAGE_kmod-nf-flow is not set
+  
+  # CONFIG_PACKAGE_kmod-tcledctrl is not set
+
+
+
