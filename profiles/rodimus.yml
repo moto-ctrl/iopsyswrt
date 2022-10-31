@@ -1,0 +1,13 @@
+---
+profile: rodimus
+target: iopsys_econet
+subtarget: en7523
+description: Build image for the Rodimus en7523 board
+feeds:
+  - name: profile
+    uri: https://dev.iopsys.eu/feed/openwrt-core.git
+    revision: fabfd85475c010c425fb15d5b424864ac8dac252
+image:
+include:
+  - iop
+  - econet
