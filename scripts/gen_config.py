@@ -150,7 +150,7 @@ def setup_feeds(profile):
     if run(["./scripts/feeds", "setup", "-b", *feeds]).returncode:
         die(f"Error setting up feeds")
 
-    if run(["./scripts/feeds", "update"]).returncode:
+    if run(["./scripts/feeds", "update", "-g"]).returncode:
         die(f"Error updating feeds")
 
     for p in profile.get("feeds", []):
