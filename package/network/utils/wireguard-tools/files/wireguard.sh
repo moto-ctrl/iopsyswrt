@@ -205,10 +205,21 @@ proto_wireguard_setup() {
 	fi
 
 	proto_send_update "${config}"
+
+	if [ -x /userfs/bin/ppemgr ]; then
+		listen_port="$(wg show "${config}" listen-port)"
+		/userfs/bin/ppemgr localin add dport $((listen_port))
+	fi
 }
 
 proto_wireguard_teardown() {
 	local config="$1"
+
+	if [ -x /userfs/bin/ppemgr ]; then
+		local listen_port="$(wg show "${config}" listen-port)"
+		/userfs/bin/ppemgr localin del dport $((listen_port))
+	fi
+
 	ip link del dev "${config}" >/dev/null 2>&1
 }
 
