@@ -1,3 +1,7 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event"'
+
 variables:
   SKIP_TEST: "false"
 
@@ -27,15 +31,17 @@ Update Docker Image:
     - if [ "${CI_COMMIT_REF_NAME:-}" = "${CI_DEFAULT_BRANCH}" ]; then IS_DEFAULT_BRANCH=1; fi
     - |
         /kaniko/executor \
-          --context ${CI_PROJECT_DIR} \
-          --dockerfile ${CI_PROJECT_DIR}/Dockerfile \
-          --destination ${REGISTRY_REPOSITORY}:"${CI_COMMIT_SHORT_SHA}" \
-          --destination ${REGISTRY_REPOSITORY}:"${CI_COMMIT_REF_SLUG}" \
-          ${IS_DEFAULT_BRANCH:+--destination ${REGISTRY_REPOSITORY}:latest --destination ${CI_REGISTRY}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/sdk-builder:latest}
+          --context "${CI_PROJECT_DIR}" \
+          --cache \
+          --cache-copy-layers \
+          --cache-repo "${CI_REGISTRY_IMAGE}/sdk-builder" \
+          --dockerfile "${CI_PROJECT_DIR}/Dockerfile" \
+          --destination "${REGISTRY_REPOSITORY}:${CI_COMMIT_SHA}" \
+          --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_SHA}" \
+          --destination "${REGISTRY_REPOSITORY}:${CI_COMMIT_REF_SLUG}" \
+          --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_REF_SLUG}" \
+          ${IS_DEFAULT_BRANCH:+--destination "${REGISTRY_REPOSITORY}:latest" --destination "${CI_REGISTRY_IMAGE}/sdk-builder:latest"}
 
-# change config for work with our registry
-#    - export REGISTRY_AUTH=$(echo -n $CI_REGISTRY_USER:$CI_JOB_TOKEN | base64)
-#    - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"${REGISTRY_AUTH}\"}}}" > /kaniko/.docker/config.json
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
