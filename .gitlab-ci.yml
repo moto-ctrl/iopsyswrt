@@ -1,6 +1,0 @@
-include:
-  - project: devops/iopsyswrt
-    file: top.yml
-
-DG400PRIME:
-  extends: .supported_board
