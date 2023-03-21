@@ -66,6 +66,6 @@ RUN echo "dev ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/10-dev
 USER dev:dev
 ENTRYPOINT ["/usr/local/bin/fixuid", "-q"]
 CMD ["bash"]
-RUN mkdir -p /home/dev/iopsyswrt /home/dev/.ssh
+RUN ls -la /home/dev && id && mkdir -p /home/dev/iopsyswrt /home/dev/.ssh
 WORKDIR /home/dev/iopsyswrt
 VOLUME ["/home/dev/iopsyswrt"]
