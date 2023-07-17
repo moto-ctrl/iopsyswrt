@@ -31,7 +31,7 @@ def usage(code: int = 0):
 
     clean           Remove feeds before setup
     list            List available profiles
-    --no-delete     Do not delete feeds
+    keep-feeds      Do not delete feeds
     help            Print this message
     """
     )
@@ -96,9 +96,9 @@ def load_yaml(fname: str, profile: dict, include=True):
     return profile
 
 
-def clean_tree(no_delete: bool):
-    if no_delete:
-      print("Skipping clean_tree due to --no-delete")
+def clean_tree(keep_feeds: bool):
+    if keep_feeds:
+      print("Skipping clean_tree due to keep-feeds")
     else:
       print("Cleaning tree")
       rmtree("./tmp", ignore_errors=True)
@@ -120,10 +120,10 @@ def merge_profiles(profiles, include=True):
     return profile
 
 
-def setup_feeds(profile, no_delete: bool):
+def setup_feeds(profile, keep_feeds: bool):
     feeds_conf = Path("feeds.conf")
 
-    if not no_delete:
+    if not keep_feeds:
       if feeds_conf.is_file():
           feeds_conf.unlink()
 
@@ -153,7 +153,7 @@ def setup_feeds(profile, no_delete: bool):
         except:
             print(f"Badly configured feed: {f}")
 
-    if run(["./scripts/feeds", "setup", "-b", *feeds]).returncode:
+    if run(["./scripts/feeds", "setup", "-i", *feeds]).returncode:
         die(f"Error setting up feeds")
 
     if run(["./scripts/feeds", "update", "-g"]).returncode:
@@ -201,7 +201,7 @@ CONFIG_TARGET_DEVICE_PACKAGES_{profile["target"]}_{profile["subtarget"]}_DEVICE_
 
 
 if __name__ == "__main__":
-    no_delete = False
+    keep_feeds = False
     if "list" in sys.argv:
         print(f"Profiles in {profile_folder}")
 
@@ -221,14 +221,14 @@ if __name__ == "__main__":
 
     if "recovery" in sys.argv:
         profile = merge_profiles([ "ucentral-recovery", sys.argv[1] ], False)
-    elif "--no-delete" in sys.argv:
+    elif "keep-feeds" in sys.argv:
         profile = merge_profiles(sys.argv[2:])
-        no_delete = True
+        keep_feeds = True
     else:
         profile = merge_profiles(sys.argv[1:])
 
-    if no_delete:
-      print("no-delete given, skipping rm feeeds/")
+    if keep_feeds:
+      print("keep-feeds given, skipping rm feeeds/")
     else:
       if run(["rm", "-rf", "feeds/", "package/feeds"]).returncode:
           die("Failed to delete old feeds")
@@ -237,8 +237,8 @@ if __name__ == "__main__":
     for d in profile.get("description"):
         print(f" - {d}")
 
-    clean_tree(no_delete)
-    setup_feeds(profile, no_delete)
+    clean_tree(keep_feeds)
+    setup_feeds(profile, keep_feeds)
     generate_config(profile)
     run(["rm", "-rf", "tmp/"])
     print("Running make defconfig")
