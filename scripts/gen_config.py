@@ -31,6 +31,7 @@ def usage(code: int = 0):
 
     clean           Remove feeds before setup
     list            List available profiles
+    keep-feeds      Do not delete feeds
     help            Print this message
     """
     )
@@ -95,7 +96,7 @@ def load_yaml(fname: str, profile: dict, include=True):
     return profile
 
 
-def clean_tree():
+def clean_tree(keep_feeds: bool):
     print("Cleaning tree")
     rmtree("./tmp", ignore_errors=True)
     rmtree("./packages/feeds/", ignore_errors=True)
@@ -116,10 +117,12 @@ def merge_profiles(profiles, include=True):
     return profile
 
 
-def setup_feeds(profile):
+def setup_feeds(profile, keep_feeds: bool):
     feeds_conf = Path("feeds.conf")
-    if feeds_conf.is_file():
-        feeds_conf.unlink()
+
+    if not keep_feeds:
+      if feeds_conf.is_file():
+          feeds_conf.unlink()
 
     feeds = []
     for p in profile.get("feeds", []):
@@ -150,7 +153,7 @@ def setup_feeds(profile):
     if run(["./scripts/feeds", "setup", "-b", *feeds]).returncode:
         die(f"Error setting up feeds")
 
-    if run(["./scripts/feeds", "update"]).returncode:
+    if run(["./scripts/feeds", "update", "-g"]).returncode:
         die(f"Error updating feeds")
 
     for p in profile.get("feeds", []):
@@ -175,7 +178,12 @@ def setup_feeds(profile):
 def generate_config(profile):
     config_output = f"""CONFIG_TARGET_{profile["target"]}=y
 CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}=y
-CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profile"]}=y
+CONFIG_DEFAULT_TARGET_{profile["target"]}_{profile["subtarget"]}=y
+CONFIG_TARGET_DEVICE_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profile"]}=y
+CONFIG_TARGET_DEVICE_PACKAGES_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profile"]}=""
+CONFIG_TARGET_VERSION="7.3.0alpha1"
+CONFIG_VERSION_CODE="7.3.0alpha1"
+CONFIG_VERSION_PRODUCT="{profile["profile"]}"
 """
 
     config_output += f"{profile.get('diffconfig', '')}"
@@ -189,10 +197,11 @@ CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profil
 
 
 if __name__ == "__main__":
+    keep_feeds = False
     if "list" in sys.argv:
         print(f"Profiles in {profile_folder}")
 
-        print("\n".join(map(lambda p: str(p.stem), profile_folder.glob("*.yml"))))
+        print("\n".join(map(lambda p: str(p.stem), profile_folder.glob("[a-z,A-Z]*.yml"))))
         quit(0)
 
     if "help" in sys.argv:
@@ -208,18 +217,24 @@ if __name__ == "__main__":
 
     if "recovery" in sys.argv:
         profile = merge_profiles([ "ucentral-recovery", sys.argv[1] ], False)
+    elif "keep-feeds" in sys.argv:
+        profile = merge_profiles(sys.argv[2:])
+        keep_feeds = True
     else:
         profile = merge_profiles(sys.argv[1:])
 
-    if run(["rm", "-rf", "feeds/", "package/feeds"]).returncode:
-        die("Failed to delete old feeds")
+    if keep_feeds:
+      print("keep-feeds given, skipping rm -rf feeds/ package/feeds")
+    else:
+      if run(["rm", "-rf", "feeds/", "package/feeds"]).returncode:
+          die("Failed to delete old feeds")
 
     print("Using the following profiles:")
     for d in profile.get("description"):
         print(f" - {d}")
 
-    clean_tree()
-    setup_feeds(profile)
+    clean_tree(keep_feeds)
+    setup_feeds(profile, keep_feeds)
     generate_config(profile)
     run(["rm", "-rf", "tmp/"])
     print("Running make defconfig")
