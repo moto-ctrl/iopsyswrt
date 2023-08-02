@@ -1,0 +1,7 @@
+---
+description: Developer
+packages:
+  - bootchart2   
+diffconfig: |
+  CONFIG_DEVEL=y
+  CONFIG_GITMIRROR_REWRITE=y

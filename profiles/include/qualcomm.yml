@@ -1,0 +1,7 @@
+---
+description: Qualcomm
+feeds:
+  - name: qualcomm
+    uri: https://dev.iopsys.eu/feed/qualcomm.git
+    revision: 647cb87313fe7f9d178ae7b77874cd100d024aa3
+#diffconfig: |

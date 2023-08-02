@@ -1,0 +1,7 @@
+---
+description: IPQ95XX
+external_target: ipq95xx
+include:
+ - qualcomm
+diffconfig: |
+  CONFIG_BUSYBOX_CONFIG_DEVMEM=y

@@ -1,0 +1,11 @@
+---
+description: Broadcom
+external_target: brcmbca
+feeds:
+  - name: broadcom
+    uri: https://dev.iopsys.eu/feed/broadcom.git
+    revision: d31c8ea3edf8271158175ac5841cec43072bdcae
+diffconfig: |
+  # These are required by broadcom wifi drivers
+  CONFIG_BUSYBOX_CONFIG_TASKSET=y
+  CONFIG_BUSYBOX_CONFIG_CHRT=y

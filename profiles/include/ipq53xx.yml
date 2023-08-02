@@ -1,0 +1,5 @@
+---
+description: IPQ53XX
+external_target: ipq53xx
+include:
+ - qualcomm
