@@ -1,0 +1,9 @@
+---
+profile: rodimus
+target: airoha
+subtarget: en7523
+description: Rodimus
+image:
+include:
+  - _airoha
+  - _iop

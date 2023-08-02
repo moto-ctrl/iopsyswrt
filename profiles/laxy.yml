@@ -1,0 +1,9 @@
+---
+profile: laxy
+target: airoha
+subtarget: en7523
+description: Laxy
+image:
+include:
+  - _airoha
+  - _iop

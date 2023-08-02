@@ -1,0 +1,11 @@
+---
+description: IPQ95XX
+external_target: ipq95xx
+include:
+ - _qualcomm
+packages:
+# QCA WiFi Firmware
+  - qca-firmware-ipq95xx
+  - qca-wifi-firmware-ipq95xx  
+diffconfig: |
+  CONFIG_TARGET_OPTIMIZATION="-Os -pipe -march=armv8-a -mcpu=cortex-a73+crypto"

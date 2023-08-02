@@ -1,0 +1,80 @@
+---
+description: Qualcomm
+feeds:
+  - name: qualcomm
+    uri: https://dev.iopsys.eu/feed/qualcomm.git
+    revision: 2110e8f3bf94fafe6fcb075e0cf2c31b2b04a597
+packages:
+  - fdtextract
+#
+# QCA WiFi Drivers
+#  
+  - kmod-qca-cfg80211
+  - kmod-qca-mac80211
+  - kmod-qca-ath11k
+  - kmod-qca-ath12k
+  - ATH_DEBUG
+  - kmod-qca-psdk
+  - qca-psdk-cli
+  - kmod-qca-nss-sfe
+  - kmod-qca-nss-ecm-premium
+  - kmod-qca-ovsmgr
+#
+# QCA Packages
+#
+  - kmod-ipt-offload
+  - kmod-qseecom
+  - kmod-emesh-sp
+  - kmod-macvlan
+#
+# ebtables
+#
+  - kmod-ebtables
+  - kmod-ebtables-ipv4
+  - kmod-ebtables-ipv6
+  - ebtables-legacy
+  - ebtables-legacy-utils  
+#
+# QoS
+#
+  - tc-full
+  - kmod-sched-flower
+  - kmod-ipt-u32  
+#
+# IOPSYS Easy-SoC-HAL
+#
+  - ethmngr
+  - mcastmngr  
+# workaround for weird dependency problem when   - kmod-hwmon-core=m
+# * satisfy_dependencies_for: Cannot satisfy the following dependencies for kmod-qca-ath12k:
+#    *    kmod-hwmon-core
+  - kmod-hwmon-core
+diffconfig: |
+  CONFIG_KERNEL_GIT_CLONE_URI="https://git.codelinaro.org/clo/qsdk/oss/kernel/linux-ipq-5.4.git"
+  CONFIG_KERNEL_GIT_REF="3ef173130c1097b1a748c27104709928b8a28433"
+
+  CONFIG_TARGET_OPTIONS=y
+  CONFIG_TARGET_MULTI_PROFILE=y
+  CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+
+  # Kernel Debug
+  CONFIG_KERNEL_DYNAMIC_DEBUG=y
+  CONFIG_BUSYBOX_CONFIG_DEVMEM=y
+
+  # QCA WiFi
+  CONFIG_ATH_USER_REGD=y
+
+  # Virtual Device Support
+  CONFIG_KERNEL_DEVMEM=y
+
+  # Disabled Configs
+  # CONFIG_PACKAGE_dnsmasq is not set
+  # CONFIG_PACKAGE_luci is not set
+  # CONFIG_PACKAGE_luci-app-samba4 is not set
+  # CONFIG_PACKAGE_samba4-server is not set
+  # CONFIG_PACKAGE_samba4-libs is not set
+
+  # CTRL socket
+
+  # hostap dbg
+  CONFIG_WPA_MSG_MIN_PRIORITY=0

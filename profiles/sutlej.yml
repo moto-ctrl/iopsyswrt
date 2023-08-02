@@ -1,0 +1,9 @@
+---
+profile: sutlej
+target: airoha
+subtarget: en7523
+description: Sutlej
+image:
+include:
+  - _airoha
+  - _iop

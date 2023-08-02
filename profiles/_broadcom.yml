@@ -1,0 +1,23 @@
+---
+description: Broadcom
+external_target: brcmbca
+feeds:
+  - name: broadcom
+    uri: https://dev.iopsys.eu/feed/broadcom.git
+    revision: 964d77938b18523372c4cdb99d2f70c659857f15
+packages:
+  - bcmkernel
+  - fdtextract
+  - power-control
+  - peripheral_manager
+  - kmod-gpio-button-hotplug
+  - ethmngr
+  - mcastmngr
+  - qosmngr      
+diffconfig: |
+  CONFIG_TARGET_MULTI_PROFILE=y
+  CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+
+  # These are required by broadcom wifi drivers
+  CONFIG_BUSYBOX_CONFIG_TASKSET=y
+  CONFIG_BUSYBOX_CONFIG_CHRT=y

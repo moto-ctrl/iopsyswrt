@@ -1,0 +1,30 @@
+---
+profile: smarthub3
+target: brcmbca
+subtarget: bcm963158
+description: SH3
+image:
+include:
+  - _broadcom
+  - _custom-devices
+  - _iop
+packages:
+  - device-files-smarthub3
+  - bcm-fscrypt-key-migration
+# For eMMC and block device support.
+  - blkid
+  - e2fsprogs
+  - e4crypt
+  - resize2fs
+  - tune2fs
+# DSL
+  - dslmngr
+diffconfig: |
+  CONFIG_TARGET_FAMILY="SMARTHUB3"
+  CONFIG_BCM_KERNEL_PROFILE="963158GW_WL22D1GA"
+  CONFIG_BCM_CHIP_ID="63158"
+  CONFIG_BCM_FIRMWARE_TYPE_EMMC_SQUASHFS=y
+  CONFIG_BCM_DSL_GFAST=y
+  CONFIG_BCM_VOICE=y
+  CONFIG_BCM_FLASH_LAYOUT_OPTIONS="options_63158_emmc"
+  CONFIG_BCM_SECURE_BOOT_SUPPORT=y

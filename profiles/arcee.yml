@@ -1,0 +1,9 @@
+---
+profile: arcee
+target: airoha
+subtarget: en7523
+description: Arcee
+image:
+include:
+  - _airoha
+  - _iop

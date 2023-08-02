@@ -1,0 +1,9 @@
+---
+profile: nvg578m
+target: airoha
+subtarget: en7523
+description: NVG578M
+image:
+include:
+  - _airoha
+  - _iop

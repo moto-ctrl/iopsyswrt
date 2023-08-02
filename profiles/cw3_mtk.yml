@@ -1,0 +1,10 @@
+---
+profile: cw3_mtk
+target: mediatek
+subtarget: mt7986
+description: CW3 MTK
+image:
+include:
+  - _mediatek
+  - _custom-devices  
+  - _iop

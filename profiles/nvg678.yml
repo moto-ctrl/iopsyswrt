@@ -1,0 +1,27 @@
+---
+profile: nvg678
+target: brcmbca
+subtarget: bcm968880
+description: NVG678
+image:
+include:
+  - _broadcom
+  - _iop
+packages:
+# For eMMC and block device support.
+  - blkid
+  - e2fsprogs
+  - e4crypt
+  - gdisk
+  - parted
+  - resize2fs
+  - tune2fs
+diffconfig: |
+  CONFIG_TARGET_FAMILY="NVG678"
+  CONFIG_BCM_KERNEL_PROFILE="968880GWO_WL22D1GA"
+  CONFIG_BCM_CHIP_ID="68880"
+  CONFIG_BCM_FIRMWARE_TYPE_VFLASH_SQUASHFS=y
+  CONFIG_BCM_VOICE=y
+  CONFIG_BCM_XPON=y
+  # CONFIG_BCM_DSL is not set
+

@@ -1,0 +1,26 @@
+---
+description: MediaTek
+external_target: mediatek
+packages:
+  - hostapd-openssl
+  - hostapd-utils
+  - wpa-supplicant-openssl
+  - wpa-cli
+  - ebtables-legacy
+  - ebtables-legacy-utils
+  - ethmngr
+  - mcastmngr
+  - qosmngr
+  - libqos
+  - tc-full
+  - tc-mod-iptables
+  - kmod-sched
+  - kmod-sched-connmark
+  - kmod-sched-core
+  - kmod-sched-flower
+  - kmod-ipt-u32
+  - kmod-ipt-nathelper-rtsp
+  - kmod-mt7986-firmware
+diffconfig: |
+  CONFIG_TARGET_MULTI_PROFILE=y
+  CONFIG_TARGET_PER_DEVICE_ROOTFS=y

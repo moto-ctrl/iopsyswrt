@@ -1,0 +1,9 @@
+---
+profile: tapir
+target: airoha
+subtarget: en7523
+description: Tapir
+image:
+include:
+  - _airoha
+  - _iop

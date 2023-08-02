@@ -1,0 +1,30 @@
+---
+profile: sh31b
+target: brcmbca
+subtarget: bcm963146
+description: SH3.1B
+image:
+include:
+  - _broadcom
+  - _custom-devices
+  - _iop
+packages:
+  - extra-files-customer-1
+# For eMMC and block device support.
+  - blkid
+  - e2fsprogs
+  - e4crypt
+  - resize2fs
+  - tune2fs
+# DSL
+  - dslmngr
+diffconfig: |
+  CONFIG_TARGET_FAMILY="SMARTHUB31B"
+  CONFIG_BCM_KERNEL_PROFILE="963146GW_WL22D1GA"
+  CONFIG_BCM_CHIP_ID="63146"
+  CONFIG_BCM_FIRMWARE_TYPE_EMMC_SQUASHFS=y
+  CONFIG_BCM_DSL_GFAST=y
+  CONFIG_BCM_VOICE=y
+  CONFIG_BCM_FLASH_LAYOUT_OPTIONS="options_63146_emmc"
+  CONFIG_BCM_SECURE_BOOT_SUPPORT=y
+
