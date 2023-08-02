@@ -943,7 +943,7 @@ sub update {
 sub setup {
 	my %opts;
 
-	getopts('bh', \%opts);
+	getopts('bhi', \%opts);
 
 	if ($opts{h}) {
 		usage();
@@ -959,6 +959,10 @@ sub setup {
 
 	if ($opts{b}) {
 		printf $fd "src-include defaults feeds.conf.default\n";
+	}
+
+	if ($opts{i}) {
+		printf $fd "src-include defaults feeds.conf.io\n";
 	}
 
 	while (my $entry = shift @ARGV) {

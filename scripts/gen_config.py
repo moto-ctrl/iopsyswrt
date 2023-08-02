@@ -150,7 +150,7 @@ def setup_feeds(profile, keep_feeds: bool):
         except:
             print(f"Badly configured feed: {f}")
 
-    if run(["./scripts/feeds", "setup", "-b", *feeds]).returncode:
+    if run(["./scripts/feeds", "setup", "-i", *feeds]).returncode:
         die(f"Error setting up feeds")
 
     if run(["./scripts/feeds", "update", "-g"]).returncode:
