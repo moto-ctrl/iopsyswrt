@@ -3,7 +3,7 @@
 from os import getenv
 from pathlib import Path
 from shutil import rmtree, which
-from subprocess import run
+from subprocess import run, check_output
 import sys
 import yaml
 
@@ -181,10 +181,12 @@ CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}=y
 CONFIG_DEFAULT_TARGET_{profile["target"]}_{profile["subtarget"]}=y
 CONFIG_TARGET_DEVICE_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profile"]}=y
 CONFIG_TARGET_DEVICE_PACKAGES_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["profile"]}=""
-CONFIG_TARGET_VERSION="7.3.0alpha1"
-CONFIG_VERSION_CODE="7.3.0alpha1"
 CONFIG_VERSION_PRODUCT="{profile["profile"]}"
 """
+
+    iowrt_version = check_output("git describe --always --dirty --tags --match '[0-9].*.*' --match '[0-9][0-9].*.*' | tr 'A-Z' 'a-z'", shell=True, text=True).strip()
+    config_output += f"CONFIG_TARGET_VERSION=\"{iowrt_version}\"\n"
+    config_output += f"CONFIG_VERSION_CODE=\"{iowrt_version}\"\n"
 
     config_output += f"{profile.get('diffconfig', '')}"
 
