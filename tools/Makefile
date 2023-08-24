@@ -58,6 +58,7 @@ tools-y += mklibs
 tools-y += mtd-utils
 tools-y += mtools
 tools-y += ninja
+tools-y += openssl
 tools-y += padjffs2
 tools-y += patch-image
 tools-y += patchelf
