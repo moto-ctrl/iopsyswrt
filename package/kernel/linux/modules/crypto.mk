@@ -876,13 +876,13 @@ define KernelPackage/crypto-sha1
 endef
 
 define KernelPackage/crypto-sha1/arm
-  FILES+=$(LINUX_DIR)/arch/arm/crypto/sha1-arm.ko
+  FILES+=$(LINUX_DIR)/arch/arm/crypto/sha1-arm.ko@ge5.10
   AUTOLOAD+=$(call AutoLoad,09,sha1-arm)
 endef
 
 define KernelPackage/crypto-sha1/arm-neon
   $(call KernelPackage/crypto-sha1/arm)
-  FILES+=$(LINUX_DIR)/arch/arm/crypto/sha1-arm-neon.ko
+  FILES+=$(LINUX_DIR)/arch/arm/crypto/sha1-arm-neon.ko@ge5.10
   AUTOLOAD+=$(call AutoLoad,09,sha1-arm-neon)
 endef
 
