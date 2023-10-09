@@ -4,8 +4,10 @@ from os import getenv
 from pathlib import Path
 from shutil import rmtree, which
 from subprocess import run, check_output
+from collections import defaultdict
 import sys
 import yaml
+import os
 
 profile_folder = Path(getenv("PROFILES", "./profiles")).absolute()
 warnings = []
@@ -37,6 +39,47 @@ def usage(code: int = 0):
     )
     sys.exit(code)
 
+def print_boards(directory_path):
+    # Get a list of .yml files within the "profiles" directory
+    yml_files = [f for f in os.listdir(directory_path) if f.endswith(".yml")]
+
+    # Create a dictionary to store "target" and "description" mappings
+    target_profile_mapping = defaultdict(list)
+    profile_description_mapping = defaultdict(list)
+
+    for file_name in yml_files:
+        file_path = os.path.join(directory_path, file_name)
+        profile_name, _ = os.path.splitext(file_name)
+
+        try:
+            with open(file_path, 'r', encoding='utf-8') as file:
+                yaml_data = yaml.safe_load(file)
+                # Check if keyword "target" exist in the YAML data
+                if "target" in yaml_data:
+                    target = yaml_data["target"]
+                    description = yaml_data["description"]
+                    # Append device to the list associated with target
+                    target_profile_mapping[target].append(profile_name)
+                    profile_description_mapping[profile_name].append(description)
+                else:
+                    print(f"\"target\" keyword not found in {file_name}\n")
+        except FileNotFoundError as e:
+            print(f"Error processing {file_name}: {e}\n")
+        except yaml.YAMLError as e:
+            print(f"Error parsing {file_name}: {e}\n")
+
+    # Print the different profiles (use the file name) for each target
+    sorted_targets = {key: target_profile_mapping[key] for key in sorted(target_profile_mapping)}
+    for target in sorted_targets:
+        length = len(target) + len("based boards:") + 1
+        print(f"{target} based boards:")
+        print('-' * length)
+        sorted_profile_names = sorted(target_profile_mapping[target])
+        for profile_name in sorted_profile_names:
+            cursor = "\033[22G"
+            desc = profile_description_mapping[profile_name][0]
+            print(f"{profile_name}{cursor} : {desc}")
+        print()
 
 def process_host_dependency(dependecy: dict, profile: dict):
     print(f"Checking host dependecy {dependecy['name']}")
@@ -92,7 +135,8 @@ def load_yaml(fname: str, profile: dict, include=True):
 
     if "include" in new and include:
         for i in range(len(new["include"])):
-            profile = load_yaml(new["include"][i], profile)
+            includeFile = "include" + "/" + new["include"][i]
+            profile = load_yaml(includeFile, profile)
     return profile
 
 
@@ -113,7 +157,6 @@ def merge_profiles(profiles, include=True):
 
     for p in profiles:
         profile = load_yaml(p, profile, include)
-
     return profile
 
 
@@ -121,8 +164,8 @@ def setup_feeds(profile, keep_feeds: bool):
     feeds_conf = Path("feeds.conf")
 
     if not keep_feeds:
-      if feeds_conf.is_file():
-          feeds_conf.unlink()
+        if feeds_conf.is_file():
+            feeds_conf.unlink()
 
     feeds = []
     for p in profile.get("feeds", []):
@@ -150,17 +193,26 @@ def setup_feeds(profile, keep_feeds: bool):
         except:
             print(f"Badly configured feed: {f}")
 
+    # generate feeds.conf
     if run(["./scripts/feeds", "setup", "-i", *feeds]).returncode:
         die(f"Error setting up feeds")
 
+    # update packages and lists of feeds in feeds.conf
     if run(["./scripts/feeds", "update", "-g"]).returncode:
         die(f"Error updating feeds")
 
     for p in profile.get("feeds", []):
         f = profile["feeds"].get(p)
         if run(
+            # install all packages from the specified feed 
             ["./scripts/feeds", "install", "-a", "-f", "-p", f.get("name")]
         ).returncode:
+            die(f"Error installing {feed}")
+        # TODO! test this part together with feeds.conf.io that has --force
+        #if run(
+        #    # override packages from the openwrt_core
+        #    ["./scripts/feeds", "install", "-a", "-f", "-p", "openwrt_core"]
+        #).returncode:
             die(f"Error installing {feed}")
 
     packages = ["./scripts/feeds", "install" ]
@@ -188,22 +240,20 @@ CONFIG_VERSION_PRODUCT="{profile["profile"]}"
     config_output += f"CONFIG_TARGET_VERSION=\"{iowrt_version}\"\n"
     config_output += f"CONFIG_VERSION_CODE=\"{iowrt_version}\"\n"
 
-    config_output += f"{profile.get('diffconfig', '')}"
-
     for package in profile.get("packages", []):
         print(f"Add package to .config: {package}")
         config_output += f"CONFIG_PACKAGE_{package}=y\n"
 
+    config_output += f"{profile.get('diffconfig', '')}"
+
     Path(".config").write_text(config_output)
     print("Configuration written to .config")
 
-
 if __name__ == "__main__":
     keep_feeds = False
-    if "list" in sys.argv:
-        print(f"Profiles in {profile_folder}")
 
-        print("\n".join(map(lambda p: str(p.stem), profile_folder.glob("[a-z,A-Z]*.yml"))))
+    if "list" in sys.argv:
+        print_boards("profiles")
         quit(0)
 
     if "help" in sys.argv:
