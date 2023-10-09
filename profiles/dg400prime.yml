@@ -1,0 +1,15 @@
+---
+profile: dg400prime
+target: brcmbca
+subtarget: bcm963138
+description: DG400PRIME
+image:
+include:
+  - broadcom
+  - iop
+#packages:
+diffconfig: |
+  CONFIG_BCM_KERNEL_PROFILE="963138GW_WL22D1GA"
+  CONFIG_BCM_CHIP_ID="63138"
+  CONFIG_BCM_FIRMWARE_TYPE_NAND_SQUASHFS=y
+  CONFIG_BCM_VOICE=y

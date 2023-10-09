@@ -5,21 +5,17 @@ subtarget: bcm963146
 description: SH3.1B
 image:
 include:
-  - _broadcom
-  - _custom-devices
-  - _iop
+  - broadcom
+  - custom-devices
+  - iop
 packages:
-  - extra-files-customer-1
 # For eMMC and block device support.
   - blkid
   - e2fsprogs
   - e4crypt
   - resize2fs
   - tune2fs
-# DSL
-  - dslmngr
 diffconfig: |
-  CONFIG_TARGET_FAMILY="SMARTHUB31B"
   CONFIG_BCM_KERNEL_PROFILE="963146GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63146"
   CONFIG_BCM_FIRMWARE_TYPE_EMMC_SQUASHFS=y

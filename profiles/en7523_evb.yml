@@ -5,5 +5,5 @@ subtarget: en7523
 description: EN7523EVB
 image:
 include:
-  - _airoha
-  - _iop
+  - airoha
+  - iop

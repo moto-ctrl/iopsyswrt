@@ -1,0 +1,14 @@
+---
+profile: bananapi_bpi-r3-sb
+target: mediatek
+subtarget: mt7986
+description: BananaPi R3 Secure Boot
+image:
+include:
+  - mediatek
+  - custom-devices  
+  - iop
+
+#packages
+
+#diffconfig: |

@@ -1,0 +1,14 @@
+---
+profile: mtk_panther
+target: mediatek
+subtarget: mt7986
+description: Panther Mediatek
+image:
+include:
+  - mediatek
+  - custom-devices  
+  - iop
+
+#packages
+
+#diffconfig: |

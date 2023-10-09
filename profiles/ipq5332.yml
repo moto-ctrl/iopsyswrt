@@ -1,0 +1,9 @@
+---
+profile: ipq5332_emmc
+target: ipq53xx
+subtarget: generic
+description: IPQ53xx-EMMC
+image:
+include:
+  - ipq53xx
+  - iop

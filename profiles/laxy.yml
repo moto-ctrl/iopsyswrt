@@ -5,5 +5,5 @@ subtarget: en7523
 description: Laxy
 image:
 include:
-  - _airoha
-  - _iop
+  - airoha
+  - iop

@@ -5,5 +5,5 @@ subtarget: en7523
 description: EGW9163
 image:
 include:
-  - _airoha
-  - _iop
+  - airoha
+  - iop

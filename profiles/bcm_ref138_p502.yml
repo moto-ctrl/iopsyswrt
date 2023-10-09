@@ -1,0 +1,14 @@
+---
+profile: bcm_ref138_p502
+target: brcmbca
+subtarget: bcm963138
+description: BCM_REF138_P502
+image:
+include:
+  - broadcom
+  - iop
+#packages:
+diffconfig: |
+  CONFIG_BCM_KERNEL_PROFILE="963138GW_WL22D1GA"
+  CONFIG_BCM_CHIP_ID="63138"
+  CONFIG_BCM_FIRMWARE_TYPE_EMMC_EXT4=y

@@ -5,5 +5,5 @@ subtarget: en7523
 description: Tapir
 image:
 include:
-  - _airoha
-  - _iop
+  - airoha
+  - iop

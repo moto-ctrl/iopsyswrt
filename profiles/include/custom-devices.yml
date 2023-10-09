@@ -3,4 +3,5 @@ description: Custom Devices
 feeds:
   - name: custom_devices
     uri: https://dev.iopsys.eu/feed/custom-devices
-    revision: 4d475d6c1f325a9987b6c7660b4d1818b6e452d4
+#    revision: 4d475d6c1f325a9987b6c7660b4d1818b6e452d4
+    revision: fefb97839195abd22e7aba00cc467376ebb7b667

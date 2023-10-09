@@ -5,19 +5,19 @@ subtarget: bcm963178
 description: Eagle
 image:
 include:
-  - _broadcom
-  - _iop
+  - broadcom
+  - iop
 packages:
   - kmod-gryphon-led-kernel-module
 diffconfig: |  
-  CONFIG_TARGET_FAMILY="EAGLE"
   CONFIG_BCM_KERNEL_PROFILE="96750GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63178"
   CONFIG_BCM_FIRMWARE_TYPE_NAND_SQUASHFS=y
   CONFIG_BCM_FLASH_LAYOUT_OPTIONS="options_63178_nand"
   CONFIG_BCM_VOICE=y
   # CONFIG_BCM_DSL is not set
-# save space by only including necessary WiFi firmware
+  # WiFi
+  # save space by only including necessary WiFi firmware
   CONFIG_BCM_SELECT_INSTALLED_WIFI_FW=y
   CONFIG_BCM_SELECT_INSTALLED_WIFI_FW_43684b0=y
   CONFIG_BCM_SELECT_INSTALLED_WIFI_FW_6715b0=y

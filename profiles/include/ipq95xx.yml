@@ -2,7 +2,7 @@
 description: IPQ95XX
 external_target: ipq95xx
 include:
- - _qualcomm
+ - qualcomm
 packages:
 # QCA WiFi Firmware
   - qca-firmware-ipq95xx

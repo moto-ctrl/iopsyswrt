@@ -1,10 +1,10 @@
 ---
-profile: ipq9574_wnc_sh40j
+profile: sh40j
 target: ipq95xx
 subtarget: generic
 description: SH4
 image:
 include:
-  - _ipq95xx
-  - _custom-devices
-  - _iop
+  - ipq95xx
+  - custom-devices
+  - iop

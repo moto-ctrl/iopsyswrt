@@ -1,0 +1,10 @@
+---
+profile: ipq9574_wnc
+target: ipq95xx
+subtarget: generic
+description: IPQ95xx-WNC
+image:
+include:
+  - ipq95xx
+  - custom-devices
+  - iop

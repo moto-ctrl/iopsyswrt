@@ -1,17 +1,15 @@
 ---
-profile: cw3_bcm
+profile: cw3
 target: brcmbca
 subtarget: bcm963178
 description: CW3 BCM
 image:
 include:
-  - _broadcom
-  - _custom-devices  
-  - _iop
-packages:
-  - extra-files-customer-1
+  - broadcom
+  - custom-devices  
+  - iop
+#packages:
 diffconfig: |
-  CONFIG_TARGET_FAMILY="CW3"
   CONFIG_BCM_KERNEL_PROFILE="96750GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63178"
   CONFIG_BCM_FIRMWARE_TYPE_NAND_SQUASHFS=y
@@ -19,7 +17,9 @@ diffconfig: |
   CONFIG_BCM_SECURE_BOOT_SUPPORT=y
   # CONFIG_BCM_VOICE is not set
   # CONFIG_BCM_DSL is not set
-# save space by only including necessary WiFi firmware
+
+  # WiFi
+  # save space by only including necessary WiFi firmware
   CONFIG_BCM_SELECT_INSTALLED_WIFI_FW=y
   CONFIG_BCM_SELECT_INSTALLED_WIFI_FW_43684b0=y
   CONFIG_BCM_SELECT_INSTALLED_WIFI_FW_6715b0=y

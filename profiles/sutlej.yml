@@ -5,5 +5,5 @@ subtarget: en7523
 description: Sutlej
 image:
 include:
-  - _airoha
-  - _iop
+  - airoha
+  - iop

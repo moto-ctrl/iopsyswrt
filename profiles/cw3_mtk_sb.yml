@@ -1,0 +1,14 @@
+---
+profile: cw3-sb
+target: mediatek
+subtarget: mt7986
+description: CW3 Mediatek Secure Boot
+image:
+include:
+  - mediatek
+  - custom-devices  
+  - iop
+
+#packages
+
+#diffconfig: |

@@ -6,7 +6,7 @@ feeds:
     revision: d1f4dfbb719aed4e4414943b51ec2e32fcdfeec9
   - name: targets
     uri: https://dev.iopsys.eu/feed/targets.git
-    revision: 6dcfe5539b0a79ada7995996d8b3bd9edc426c63
+    revision: 523369d20b8c2045640cfee42671fd0d42fc60c7
 packages:
   # EasySoC HAL #
   - inbd

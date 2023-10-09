@@ -1,0 +1,10 @@
+---
+profile: sw40j_sb_demo
+target: ipq53xx
+subtarget: generic
+description: SW4 Secure Boot using demo keys
+image:
+include:
+  - ipq53xx
+  - custom-devices
+  - iop

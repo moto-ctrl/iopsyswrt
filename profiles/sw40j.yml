@@ -5,6 +5,6 @@ subtarget: generic
 description: SW4
 image:
 include:
-  - _ipq53xx
-  - _custom-devices
-  - _iop
+  - ipq53xx
+  - custom-devices
+  - iop

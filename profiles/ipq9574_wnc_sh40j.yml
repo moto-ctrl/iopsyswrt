@@ -1,0 +1,11 @@
+---
+profile: ipq9574_wnc_sh40j
+target: ipq95xx
+subtarget: generic
+description: IPQ9574 WNC SH40j
+image:
+include:
+  - ipq95xx
+  - custom-devices
+  - iop
+

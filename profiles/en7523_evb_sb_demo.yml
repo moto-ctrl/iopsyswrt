@@ -1,0 +1,9 @@
+---
+profile: en7523_evb_sb_demo
+target: airoha
+subtarget: en7523
+description: EN7523EVB Secure Boot using demo keys
+image:
+include:
+  - airoha
+  - iop

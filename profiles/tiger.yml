@@ -1,0 +1,26 @@
+---
+profile: tiger
+target: brcmbca
+subtarget: bcm96858
+description: Tiger
+image:
+include:
+  - broadcom
+  - iop
+
+#packages:
+
+diffconfig: |
+  CONFIG_BCM_KERNEL_PROFILE="96858GWO_WL22D1GA"
+  CONFIG_BCM_CHIP_ID="6858"
+  CONFIG_BCM_FIRMWARE_TYPE_NAND_SQUASHFS=y
+  CONFIG_BCM_XPON=y
+  # CONFIG_BCM_VOICE is not set
+  # CONFIG_BCM_DSL is not set
+  # WiFi
+  # CONFIG_PACKAGE_wifimngr is not set
+  # CONFIG_PACKAGE_libwifi is not set
+  # CONFIG_LIBWIFI_USE_CTRL_IFACE is not set
+  # CONFIG_IEEE1905_PLATFORM_HAS_WIFI is not set
+  # CONFIG_IWINFO_BACKEND_LIBWIFI is not set
+  # CONFIG_PACKAGE_map-agent is not set
