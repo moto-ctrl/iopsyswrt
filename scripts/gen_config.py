@@ -203,8 +203,9 @@ def setup_feeds(profile, keep_feeds: bool):
 
     for p in profile.get("feeds", []):
         f = profile["feeds"].get(p)
+        feed = f.get("name")
         if run(
-            # install all packages from the specified feed 
+            # install all packages from the specified feed
             ["./scripts/feeds", "install", "-a", "-f", "-p", f.get("name")]
         ).returncode:
             die(f"Error installing {feed}")

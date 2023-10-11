@@ -21,6 +21,4 @@ packages:
   - kmod-ipt-u32
   - kmod-ipt-nathelper-rtsp
   - kmod-mt7986-firmware
-diffconfig: |
-  CONFIG_TARGET_MULTI_PROFILE=y
-  CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+#diffconfig: |

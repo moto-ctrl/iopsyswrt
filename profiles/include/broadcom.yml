@@ -14,11 +14,8 @@ packages:
   - mcastmngr
   - peripheral_manager
   - power-control
-  - qosmngr      
+  - qosmngr
 diffconfig: |
-  CONFIG_TARGET_MULTI_PROFILE=y
-  CONFIG_TARGET_PER_DEVICE_ROOTFS=y
-  # CONFIG_BUSYBOX_DEFAULT_BRCTL is not set
   # These are required by broadcom wifi drivers
   CONFIG_BUSYBOX_CONFIG_TASKSET=y
   CONFIG_BUSYBOX_CONFIG_CHRT=y

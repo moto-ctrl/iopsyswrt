@@ -50,17 +50,6 @@ packages:
 #    *    kmod-hwmon-core
   - kmod-hwmon-core
 diffconfig: |
-  CONFIG_KERNEL_GIT_CLONE_URI="https://git.codelinaro.org/clo/qsdk/oss/kernel/linux-ipq-5.4.git"
-  CONFIG_KERNEL_GIT_REF="3ef173130c1097b1a748c27104709928b8a28433"
-
-  CONFIG_TARGET_OPTIONS=y
-  CONFIG_TARGET_MULTI_PROFILE=y
-  CONFIG_TARGET_PER_DEVICE_ROOTFS=y
-
-  # Kernel Debug
-  CONFIG_KERNEL_DYNAMIC_DEBUG=y
-  CONFIG_BUSYBOX_CONFIG_DEVMEM=y
-
   # QCA WiFi
   CONFIG_ATH_USER_REGD=y
 
@@ -73,8 +62,3 @@ diffconfig: |
   # CONFIG_PACKAGE_luci-app-samba4 is not set
   # CONFIG_PACKAGE_samba4-server is not set
   # CONFIG_PACKAGE_samba4-libs is not set
-
-  # CTRL socket
-
-  # hostap dbg
-  CONFIG_WPA_MSG_MIN_PRIORITY=0

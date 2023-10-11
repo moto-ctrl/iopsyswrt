@@ -6,6 +6,5 @@ include:
 packages:
 # QCA WiFi Firmware
   - qca-firmware-ipq53xx
-  - qca-wifi-firmware-ipq53xx  
-diffconfig: |
-  CONFIG_TARGET_OPTIMIZATION="-Os -pipe -march=armv8-a -mcpu=cortex-a53+crypto"
+  - qca-wifi-firmware-ipq53xx
+#diffconfig: |
