@@ -83,14 +83,14 @@ Signed-off-by: Glenn Strauss <gstrauss@gluelogic.com>
 +    return inet_pton(AF_INET, src, dst) == 1 ? 0 : -1;
 +}
 +
-+#endif /* AF_INET6 */
-+
 +static size_t x509_cn_inet_pton(const char *cn, void *dst)
 +{
 +    return strchr(cn, ':') == NULL
 +            ? x509_inet_pton_ipv4(cn, dst) == 0 ? 4 : 0
 +            : x509_inet_pton_ipv6(cn, dst) == 0 ? 16 : 0;
 +}
++
++#endif /* AF_INET6 */
 +
  /*
   * Check for CN match
