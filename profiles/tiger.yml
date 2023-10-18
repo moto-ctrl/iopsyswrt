@@ -1,15 +1,11 @@
 ---
-profile: tiger
+description: Tiger
 target: brcmbca
 subtarget: bcm96858
-description: Tiger
-image:
+devices: tiger
 include:
   - broadcom
   - iop
-
-#packages:
-
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="96858GWO_WL22D1GA"
   CONFIG_BCM_CHIP_ID="6858"

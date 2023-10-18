@@ -1,14 +1,13 @@
 ---
-profile: nvg678
+description: NVG678
 target: brcmbca
 subtarget: bcm968880
-description: NVG678
-image:
+devices: nvg678
 include:
   - broadcom
   - iop
 packages:
-# For eMMC and block device support.
+  # For eMMC and block device support.
   - blkid
   - e2fsprogs
   - e4crypt
@@ -23,4 +22,3 @@ diffconfig: |
   CONFIG_BCM_VOICE=y
   CONFIG_BCM_XPON=y
   # CONFIG_BCM_DSL is not set
-

@@ -1,9 +1,8 @@
 ---
-profile: sh40j
+description: SH4
 target: ipq95xx
 subtarget: generic
-description: SH4
-image:
+devices: sh40j
 include:
   - ipq95xx
   - custom-devices

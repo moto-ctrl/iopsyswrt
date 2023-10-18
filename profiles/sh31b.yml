@@ -1,15 +1,14 @@
 ---
-profile: sh31b
+description: SH3.1B
 target: brcmbca
 subtarget: bcm963146
-description: SH3.1B
-image:
+devices: sh31b
 include:
   - broadcom
   - custom-devices
   - iop
 packages:
-# For eMMC and block device support.
+  # For eMMC and block device support.
   - blkid
   - e2fsprogs
   - e4crypt
@@ -23,4 +22,3 @@ diffconfig: |
   CONFIG_BCM_VOICE=y
   CONFIG_BCM_FLASH_LAYOUT_OPTIONS="options_63146_emmc"
   CONFIG_BCM_SECURE_BOOT_SUPPORT=y
-

@@ -1,9 +1,8 @@
 ---
-profile: ipq9574_emmc
+description: IPQ95xx-EMMC
 target: ipq95xx
 subtarget: generic
-description: IPQ95xx-EMMC
-image:
+devices: ipq9574_emmc
 include:
   - ipq95xx
   - custom-devices

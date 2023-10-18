@@ -1,9 +1,8 @@
 ---
-profile: sh40j_sb_prod_signing_server
+description: SH4 Secure Boot Production keys using signing server
 target: ipq95xx
 subtarget: generic
-description: SH4 Secure Boot Production keys using signing server
-image:
+devices: sh40j_sb_prod_signing_server
 include:
   - ipq95xx
   - custom-devices

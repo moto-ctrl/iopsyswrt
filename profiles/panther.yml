@@ -1,14 +1,11 @@
 ---
-profile: panther
+description: Panther
 target: brcmbca
 subtarget: bcm96846
-description: Panther
-image:
+devices: panther
 include:
   - broadcom
   - iop
-#packages:
-
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="96846GOV"
   CONFIG_BCM_CHIP_ID="6846"

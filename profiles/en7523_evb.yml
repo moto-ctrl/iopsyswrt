@@ -1,9 +1,8 @@
 ---
-profile: en7523_evb
+description: EN7523EVB
 target: airoha
 subtarget: en7523
-description: EN7523EVB
-image:
+devices: en7523_evb
 include:
   - airoha
   - iop

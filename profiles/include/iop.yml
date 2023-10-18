@@ -3,30 +3,33 @@ description: IOPSYS
 feeds:
   - name: iopsys
     uri: https://dev.iopsys.eu/feed/iopsys.git
-    revision: d1f4dfbb719aed4e4414943b51ec2e32fcdfeec9
+    #revision: d1f4dfbb719aed4e4414943b51ec2e32fcdfeec9
+    revision: 97ce9d60e07c52506c39ea2ddb9eb7b5eaf388bf
   - name: targets
     uri: https://dev.iopsys.eu/feed/targets.git
-    revision: 523369d20b8c2045640cfee42671fd0d42fc60c7
+    #revision: 523369d20b8c2045640cfee42671fd0d42fc60c7
+    #revision: 275f509c369ac69a837297bc83c517bbde80e59b
+    revision: 3ab6c9ddbd18ed897486a92d314317cbf9d260fe
 packages:
   # EasySoC HAL #
   - inbd
   - libwifi
-  - peripheral_manager
   - port-management
   - qosmngr
   - wifimngr
   # Multi-AP #
   - ieee1905
+  - topology-plugin
   - decollector
   - map-agent
   - map-controller
-  - map-topology
-  - topology-plugin
   # Network #
+  - hostmngr
   - netmode
-  - ssdpd
   - urlfilter
+  - ssdpd
   # System #
+  - imonitor
   - questd
   - rulengd
   # TR-x69 #
@@ -45,6 +48,7 @@ packages:
   - udpecho-server
   - userinterface
   - xmppc
+  - timemngr
   # WebGUI #
   - sulu
   # Network #
@@ -89,7 +93,6 @@ packages:
   - vsftpd-tls
   - rdnssd
   # Tools and Utilities #
-  - bridge
   - curl
   - libcurl
   - ethtool
@@ -218,24 +221,7 @@ diffconfig: |
 
   # Multi-AP #
   CONFIG_IEEE1905_CMDU_SA_IS_ALMAC=y
-  CONFIG_MULTIAP_EASYMESH_VERSION=4
-  CONFIG_AGENT_EASYMESH_VERSION=4
-  CONFIG_AGENT_EASYMESH_VENDOR_EXT=y
-  CONFIG_AGENT_EASYMESH_VENDOR_EXT_OUI_DEFAULT="\\\\x11\\\\x22\\\\x33"
-  CONFIG_AGENT_EASYMESH_VENDOR_EXT_OUI="\\\\x11\\\\x22\\\\x33"
-  CONFIG_AGENT_SYNC_DYNAMIC_CNTLR_CONFIG=y
-  CONFIG_AGENT_ISLAND_PREVENTION=y
-  CONFIG_CONTROLLER_EASYMESH_VERSION=4
-  CONFIG_CONTROLLER_EASYMESH_VENDOR_EXT=y
-  CONFIG_CONTROLLER_EASYMESH_VENDOR_EXT_OUI_DEFAULT="\\\\x11\\\\x22\\\\x33"
-  CONFIG_CONTROLLER_EASYMESH_VENDOR_EXT_OUI="\\\\x11\\\\x22\\\\x33"
-  CONFIG_CONTROLLER_SYNC_DYNAMIC_CNTLR_CONFIG=y
-  CONFIG_DECOLLECTOR_EASYMESH_VERSION=4
-  CONFIG_MULTIAP_DYNAMIC_CNTLR_SYNC_CONFIG=y
-  CONFIG_TOPOLOGYD_EASYMESH_VENDOR_EXT=y
-  CONFIG_TOPOLOGYD_EASYMESH_VENDOR_EXT_OUI_DEFAULT="\\\\x11\\\\x22\\\\x33"
-  CONFIG_TOPOLOGYD_EASYMESH_VENDOR_EXT_OUI="\\\\x11\\\\x22\\\\x33"
-
+  
   ############
   # BusyBox #
   ##########
@@ -324,4 +310,3 @@ diffconfig: |
   CONFIG_BUSYBOX_CONFIG_FEATURE_VOLUMEID_UBIFS=y
   CONFIG_BUSYBOX_CONFIG_TIMEOUT=y
   CONFIG_BUSYBOX_CONFIG_NOHUP=y
-

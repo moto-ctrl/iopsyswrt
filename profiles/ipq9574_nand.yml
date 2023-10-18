@@ -1,9 +1,8 @@
 ---
-profile: ipq9574_nand
+description: IPQ95xx-NAND
 target: ipq95xx
 subtarget: generic
-description: IPQ95xx-NAND
-image:
+devices: ipq9574_nand
 include:
   - iop
   - ipq95xx

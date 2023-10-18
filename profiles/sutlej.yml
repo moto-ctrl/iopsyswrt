@@ -1,9 +1,8 @@
 ---
-profile: sutlej
+description: Sutlej
 target: airoha
 subtarget: en7523
-description: Sutlej
-image:
+devices: sutlej
 include:
   - airoha
   - iop

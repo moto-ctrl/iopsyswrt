@@ -1,9 +1,8 @@
 ---
-profile: sw40j
+description: SW4
 target: ipq53xx
 subtarget: generic
-description: SW4
-image:
+devices: sw40j
 include:
   - ipq53xx
   - custom-devices

@@ -1,9 +1,8 @@
 ---
-profile: xm6
+description: XM6
 target: airoha
 subtarget: en7523
-description: XM6
-image:
+devices: xm6
 include:
   - airoha
   - iop

@@ -1,9 +1,8 @@
 ---
-profile: sh40j_sb_demo
+description: SH4 Secure Boot demo
 target: ipq95xx
 subtarget: generic
-description: SH4 Secure Boot demo
-image:
+devices: sh40j_sb_demo
 include:
   - ipq95xx
   - custom-devices

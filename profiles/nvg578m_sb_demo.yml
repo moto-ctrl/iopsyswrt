@@ -1,9 +1,8 @@
 ---
-profile: nvg578m_sb_demo
+description: NVG578M
 target: airoha
 subtarget: en7523
-description: NVG578M
-image:
+devices: nvg578m_sb_demo
 include:
   - airoha
   - iop

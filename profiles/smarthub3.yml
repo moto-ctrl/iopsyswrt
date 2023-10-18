@@ -1,22 +1,19 @@
 ---
-profile: smarthub3
+description: SH3
 target: brcmbca
 subtarget: bcm963158
-description: SH3
-image:
+devices: smarthub3
 include:
   - broadcom
   - custom-devices
   - iop
 packages:
-  - bcm-fscrypt-key-migration
-# For eMMC and block device support.
+  # For eMMC and block device support.
   - blkid
   - e2fsprogs
   - e4crypt
   - resize2fs
   - tune2fs
-
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="963158GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63158"

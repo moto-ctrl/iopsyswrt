@@ -1,9 +1,8 @@
 ---
-profile: ipq9574_emmc_secure_boot
+description: IPQ95xx-EMMC Secure Boot using demo keys
 target: ipq95xx
 subtarget: generic
-description: IPQ95xx-EMMC Secure Boot using demo keys
-image:
+devices: ipq9574_emmc_secure_boot
 include:
   - ipq95xx
   - custom-devices

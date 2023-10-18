@@ -1,9 +1,8 @@
 ---
-profile: beas
+description: Beas
 target: airoha
 subtarget: en7523
-description: Beas
-image:
+devices: beas
 include:
   - airoha
   - iop

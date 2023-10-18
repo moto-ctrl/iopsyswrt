@@ -1,14 +1,11 @@
 ---
-profile: eagle
+description: Eagle
 target: brcmbca
 subtarget: bcm963178
-description: Eagle
-image:
+devices: eagle
 include:
   - broadcom
   - iop
-packages:
-  - kmod-gryphon-led-kernel-module
 diffconfig: |  
   CONFIG_BCM_KERNEL_PROFILE="96750GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63178"

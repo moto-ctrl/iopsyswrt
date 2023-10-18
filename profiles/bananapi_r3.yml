@@ -1,14 +1,9 @@
 ---
-profile: bananapi_bpi-r3
+description: BananaPi R3
 target: mediatek
 subtarget: mt7986
-description: BananaPi R3
-image:
+devices: bananapi_bpi-r3
 include:
   - mediatek
   - custom-devices  
   - iop
-
-#packages
-
-#diffconfig: |

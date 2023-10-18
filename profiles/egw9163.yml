@@ -1,9 +1,8 @@
 ---
-profile: egw9163
+description: EGW9163
 target: airoha
 subtarget: en7523
-description: EGW9163
-image:
+devices: egw9163
 include:
   - airoha
   - iop

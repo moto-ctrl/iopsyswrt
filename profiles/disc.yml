@@ -1,15 +1,11 @@
 ---
-profile: disc
+description: Disc
 target: brcmbca
 subtarget: bcm947622
-description: Disc
-image:
+devices: disc
 include:
   - broadcom
   - iop
-packages:
-  - bcm-fscrypt-key-migration
-
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="947622GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="47622"

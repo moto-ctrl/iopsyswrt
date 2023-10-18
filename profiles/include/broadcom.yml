@@ -4,11 +4,11 @@ external_target: brcmbca
 feeds:
   - name: broadcom
     uri: https://dev.iopsys.eu/feed/broadcom.git
-    revision: 964d77938b18523372c4cdb99d2f70c659857f15
+    #revision: 964d77938b18523372c4cdb99d2f70c659857f15
+    revision: 8ac3506e578006007591c4f40a6689eea47dc860
 packages:
   - bcmkernel
   - ethmngr
-  # Look for an included upgrade bundle in the FIT
   - fdtextract
   - kmod-gpio-button-hotplug
   - mcastmngr

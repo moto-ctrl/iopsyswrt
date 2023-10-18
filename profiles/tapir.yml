@@ -1,9 +1,8 @@
 ---
-profile: tapir
+description: Tapir
 target: airoha
 subtarget: en7523
-description: Tapir
-image:
+devices: tapir
 include:
   - airoha
   - iop

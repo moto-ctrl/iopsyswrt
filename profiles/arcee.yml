@@ -1,9 +1,8 @@
 ---
-profile: arcee
+description: Arcee
 target: airoha
 subtarget: en7523
-description: Arcee
-image:
+devices: arcee
 include:
   - airoha
   - iop

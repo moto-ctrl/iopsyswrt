@@ -1,13 +1,11 @@
 ---
-profile: bobcat
+description: Bobcat
 target: brcmbca
 subtarget: bcm96846
-description: Bobcat
-image:
+devices: bobcat
 include:
   - broadcom
   - iop
-#packages:
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="96846GO"
   CONFIG_BCM_CHIP_ID="6846"
@@ -19,10 +17,6 @@ diffconfig: |
   # CONFIG_LIBWIFI_USE_CTRL_IFACE is not set
   # CONFIG_PACKAGE_wifimngr is not set
   # CONFIG_PACKAGE_libwifi is not set
-  # CONFIG_PACKAGE_decollector is not set
   # CONFIG_IEEE1905_PLATFORM_HAS_WIFI is not set
   # CONFIG_IWINFO_BACKEND_LIBWIFI is not set
   # CONFIG_PACKAGE_map-agent is not set
-
-# ArJo: How to handle map-controller, IEEE1905?
-#       These are defined in iop.yml, but are they needed/used on this device?

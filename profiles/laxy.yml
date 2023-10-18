@@ -1,9 +1,8 @@
 ---
-profile: laxy
+description: Laxy
 target: airoha
 subtarget: en7523
-description: Laxy
-image:
+devices: laxy
 include:
   - airoha
   - iop

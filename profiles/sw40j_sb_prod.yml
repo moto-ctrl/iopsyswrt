@@ -1,9 +1,8 @@
 ---
-profile: sw40j_sb_prod_signing_server
+description: SW4 Secure Boot Production keys using signing server
 target: ipq53xx
 subtarget: generic
-description: SW4 Secure Boot Production keys using signing server
-image:
+devices: sw40j_sb_prod_signing_server
 include:
   - ipq53xx
   - custom-devices

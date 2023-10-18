@@ -1,8 +1,7 @@
 ---
-profile: 64
+description: x86-64
 target: x86
 subtarget: 64
-description: x86-64
-image:
+devices: 64
 include:
   - iop

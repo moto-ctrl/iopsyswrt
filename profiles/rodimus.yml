@@ -1,9 +1,8 @@
 ---
-profile: rodimus
+description: Rodimus
 target: airoha
 subtarget: en7523
-description: Rodimus
-image:
+devices: rodimus
 include:
   - airoha
   - iop
