@@ -220,12 +220,13 @@ def setup_feeds(profile, keep_feeds: bool):
             ["./scripts/feeds", "install", "-a", "-f", "-p", f.get("name")]
         ).returncode:
             die(f"Error installing {feed}")
-        # TODO! test this part together with feeds.conf.io that has --force
-        if run(
-            # override packages from the openwrt_core
-            ["./scripts/feeds", "install", "-a", "-f", "-p", "openwrt_core"]
-        ).returncode:
-            die(f"Error installing {feed}")
+
+    # TODO! test this part together with feeds.conf.io that has --force
+    if run(
+        # override packages from the openwrt_core
+        ["./scripts/feeds", "install", "-a", "-f", "-p", "openwrt_core"]
+    ).returncode:
+        die(f"Error installing {feed}")
 
     packages = ["./scripts/feeds", "install" ]
     for package in profile.get("packages", []):
@@ -306,8 +307,9 @@ if __name__ == "__main__":
     print("Running make defconfig")
     if run(["make", "defconfig"]).returncode:
         die(f"Error running make defconfig")
-    if profile["image"]:
-        Path("tmp/image-file").write_text(profile["image"])
+    if "image" in profile:
+        if profile["image"]:
+            Path("tmp/image-file").write_text(profile["image"])
 
     print("#########################\n" * 3)
     print("\n".join(warnings))
