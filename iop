@@ -26,13 +26,37 @@ function dump_commands {
     done
 }
 
+# Parse yaml file, look for specified feed definition and create feeds.conf-like output
+function parse_yaml_feed() {
+   local yaml_file="$1"
+   local feed="$2"
+   local yaml_content=$(cat "$yaml_file")
+
+   # Extract the values
+   local names=($(echo "$yaml_content" | grep -oP '(?<=name: ).*'))
+   local urls=($(echo "$yaml_content" | grep -oP '(?<=uri: ).*'))
+   local revisions=($(echo "$yaml_content" | grep -oP '(?<=revision: ).*'))
+
+   # Create the output string
+   local output=""
+   for ((i=0; i<${#names[@]}; i++)); do
+     if [ ${names[i]} == ${feed} ]; then
+       output+="src-git-full ${names[i]} ${urls[i]}^${revisions[i]}\n"
+     fi
+   done
+
+   echo -e "$output"
+}
+
 # Register bootstrap command that installs other commands from feeds
 function bootstrap {
+    cp feeds.conf.io feeds.conf
+    parse_yaml_feed "profiles/include/iop.yml" iopsys >> feeds.conf
 
     if [ $developer == 1 ]; then
-        ./scripts/feeds update -g iopsys || exit 1
+        ./scripts/feeds update -g iopsys profiles || exit 1
     else
-        ./scripts/feeds update iopsys || exit 1
+        ./scripts/feeds update iopsys profiles || exit 1
     fi
 
     ./scripts/feeds install -p iopsys iop || exit 1
