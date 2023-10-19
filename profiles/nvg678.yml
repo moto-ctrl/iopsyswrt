@@ -11,8 +11,6 @@ packages:
   - blkid
   - e2fsprogs
   - e4crypt
-  - gdisk
-  - parted
   - resize2fs
   - tune2fs
 diffconfig: |
