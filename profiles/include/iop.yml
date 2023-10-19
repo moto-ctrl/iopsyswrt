@@ -3,13 +3,10 @@ description: IOPSYS
 feeds:
   - name: iopsys
     uri: https://dev.iopsys.eu/feed/iopsys.git
-    #revision: d1f4dfbb719aed4e4414943b51ec2e32fcdfeec9
-    revision: 97ce9d60e07c52506c39ea2ddb9eb7b5eaf388bf
+    revision: 4715de63082b18542be6f9670eefe690647f7ee5
   - name: targets
     uri: https://dev.iopsys.eu/feed/targets.git
-    #revision: 523369d20b8c2045640cfee42671fd0d42fc60c7
-    #revision: 275f509c369ac69a837297bc83c517bbde80e59b
-    revision: 3ab6c9ddbd18ed897486a92d314317cbf9d260fe
+    revision: 061b55e511e620228c12ff3eb7cbb14528a941b5
 packages:
   # EasySoC HAL #
   - inbd
@@ -109,7 +106,6 @@ packages:
   - iptables-mod-nflog
   - ip6tables-zz-legacy
   - ndisc6
-  - nping
   - ntp-utils
   - rdisc6
   - resolveip

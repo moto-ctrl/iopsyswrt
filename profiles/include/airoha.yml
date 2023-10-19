@@ -4,8 +4,7 @@ external_target: airoha
 feeds:
   - name: airoha
     uri: https://dev.iopsys.eu/feed/airoha.git
-    #revision: c3daf3385dbad6dbea9b6e4de71769a651ef898a
-    revision: 9bed121dc7a7a70cf2b45cd2b78e04349d138420
+    revision: 376c53d89e141012e59671195a7c5f48a286d2f7
 packages:
   - ecnt_bsp
 diffconfig: |
