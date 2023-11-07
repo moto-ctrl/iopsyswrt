@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 
+#"""
+#The script uses profiles in the profile directory in order to create a
+#.config for the indicated target.
+#"""
+
 from os import getenv, listdir, path
 from pathlib import Path
 from shutil import rmtree, which
@@ -7,10 +12,27 @@ from subprocess import run, check_output, PIPE
 from collections import defaultdict
 import sys
 import yaml
+import textwrap
+import argparse
+import datetime
 
+# Path to profiles
 profile_folder = Path(getenv("PROFILES", "./profiles")).absolute()
-warnings = []
 
+# Debug setting
+warnings = []
+DEBUG = False
+
+# Timestamp for log-files
+current_time = datetime.datetime.now()
+# Create a timestamp string in a specific format (e.g., ISO 8601 format)
+timestamp = current_time.strftime("%Y-%m-%d_%H-%M-%S")
+
+# Define log files using timestamp
+LOG_DIR = "/tmp"
+LOG_NAME = "genconfig_log"
+log_stdout_file = f"{LOG_DIR}/{LOG_NAME}_stdout_{timestamp}.log"
+log_stderr_file = f"{LOG_DIR}/{LOG_NAME}_stderr_{timestamp}.log"
 
 def die(msg: str):
     """Quit script with error message
@@ -20,75 +42,61 @@ def die(msg: str):
     print(msg)
     sys.exit(1)
 
+def run_command(command):
+    if DEBUG:
+        with open(log_stdout_file, "w", encoding="utf-8") as file:
+            stdout_arg = file.write()
+    else:
+        stdout_arg = PIPE
 
-def usage(code: int = 0):
-    """Print script usage
+    if DEBUG:
+        with open(log_stderr_file, "w", encoding="utf-8") as file:
+            stderr_arg = file.write()
+    else:
+        stderr_arg = PIPE
 
-    Args:
-        code (int): exit code
-    """
-    print(
-        f"""Usage: {sys.argv[0]} <profile> [options...]
+    res = run(command, stdout=stdout_arg, stderr=stderr_arg, text=True, check=True)
+    if stdout_arg is not PIPE:
+        stdout_arg.close()
+    if stderr_arg is not PIPE:
+        stderr_arg.close()
 
-    clean           Remove feeds before setup
-    list            List available profiles
-    help            Print this message
-    """
-    )
-    sys.exit(code)
+    return res
 
-def print_boards(directory_path):
-    # Get a list of .yml files within the "profiles" directory
-    yml_files = [f for f in listdir(directory_path) if f.endswith(".yml")]
+def delete_log():
+    # Create a Path object for the log directory
+    log_directory = Path(LOG_DIR)
+    pattern =f"{LOG_NAME}*.log"
 
-    # Create a dictionary to store "target" and "description" mappings
-    target_profile_mapping = defaultdict(list)
-    profile_description_mapping = defaultdict(list)
+    # Use rglob to find all log files matching the pattern
+    log_files = list(log_directory.glob(pattern))
 
-    for file_name in yml_files:
-        file_path = path.join(directory_path, file_name)
-        profile_name, _ = path.splitext(file_name)
+    # Delete each matching log file
+    for log_file in log_files:
+        log_file.unlink()
 
-        try:
-            with open(file_path, 'r', encoding='utf-8') as file:
-                yaml_data = yaml.safe_load(file)
-                # Check if keyword "target" exist in the YAML data
-                if "target" in yaml_data:
-                    target = yaml_data["target"]
-                    description = yaml_data["description"]
-                    # Append device to the list associated with target
-                    target_profile_mapping[target].append(profile_name)
-                    profile_description_mapping[profile_name].append(description)
-                else:
-                    print(f"\"target\" keyword not found in {file_name}\n")
-        except FileNotFoundError as e:
-            print(f"Error processing {file_name}: {e}\n")
-        except yaml.YAMLError as e:
-            print(f"Error parsing {file_name}: {e}\n")
+def clean_tree():
+    #print("Cleaning tree")
+    rmtree("./tmp", ignore_errors=True)
+    rmtree("./packages/feeds/", ignore_errors=True)
+    rmtree("./tmp/", ignore_errors=True)
+    rmtree(".git/rebase-apply/", ignore_errors=True)
+    if Path("./feeds.conf").is_file():
+        Path("./feeds.conf").unlink()
+    if Path("./.config").is_file():
+        Path("./.config").unlink()
 
-    # Print the different profiles (use the file name) for each target
-    sorted_targets = {key: target_profile_mapping[key] for key in sorted(target_profile_mapping)}
-    for target in sorted_targets:
-        length = len(target) + len("based boards:") + 1
-        print(f"{target} based boards:")
-        print('-' * length)
-        sorted_profile_names = sorted(target_profile_mapping[target])
-        for profile_name in sorted_profile_names:
-            cursor = "\033[22G"
-            desc = profile_description_mapping[profile_name][0]
-            print(f"{profile_name}{cursor} : {desc}")
-        print()
+def count_err():
+    # Initialize a counter for occurrences
+    warn = 0
+    err = 0
 
-def find_feed_directories():
-    try:
-        with open("target/linux/feed-devices/feed-devices-list.mk", "w") as dev_list_file:
-            dev_list_file.write("# DO NOT EDIT. Autogenerated file by scripts/gen-config.py\n")
-            dev_list_file.write("FEED_DEVICES_DIRS:=\n")
-            find_cmd = "find feeds -type f -name .is-feed-devices-dir -printf 'FEED_DEVICES_DIRS+=$(TOPDIR)/%h'"
-            result = run(find_cmd, shell=True, stdout=PIPE, text=True)
-            dev_list_file.write(result.stdout)
-    except Exception as e:
-        print(f"An error occurred when opening target/linux/feed-devices/feed-devices-list.mk: {e}")
+    # Open the file, read line-by-line, count occurrences
+    with open(log_stderr_file, 'r', encoding="utf-8") as file:
+        for line in file:
+            warn += line.lower().count("warning")
+            err += line.lower().count("error")
+    return warn, err
 
 def process_host_dependency(dependency: dict, profile: dict):
     print(f"Checking host dependency {dependency['name']}")
@@ -114,19 +122,173 @@ def process_host_dependency(dependency: dict, profile: dict):
         else:
             die("Can't continue without dependency and no `fallback_diffconfig` set")
 
+def setup_feeds(profile):
+    #print("Setup feeds")
+    feeds_conf = Path("feeds.conf")
 
-def load_yaml(fname: str, profile: dict, include=True):
+    if feeds_conf.is_file():
+        feeds_conf.unlink()
+
+    feeds = []
+    for p in profile.get("feeds", []):
+        try:
+            f = profile["feeds"].get(p)
+            if all(k in f for k in ("branch", "revision", "path", "tag")):
+                die(f"Please specify either a branch, a revision or a path: {f}")
+            if "path" in f:
+                feeds.append(
+                    f'{f.get("method", "src-link")},'
+                    f'{f["name"]},{f["path"]}'
+                )
+            elif "revision" in f:
+                feeds.append(
+                    f'{f.get("method", "src-git")},'
+                    f'{f["name"]},{f["uri"]}^{f.get("revision")}'
+                )
+            elif "tag" in f:
+                feeds.append(
+                    f'{f.get("method", "src-git")},'
+                    f'{f["name"]},{f["uri"]};{f.get("tag")}'
+                )
+            else:
+                feeds.append(
+                    f'{f.get("method", "src-git")},'
+                    f'{f["name"]},{f["uri"]};{f.get("branch", "master")}'
+                )
+
+        except:
+            print(f"Badly configured feed: {f}")
+
+    # generate feeds.conf
+    setup_feeds = ["./scripts/feeds", "setup", "-i", *feeds]
+    result = run(setup_feeds, stdout=PIPE, stderr=PIPE, text=True)
+    if result.returncode:
+        die("Error setting up feeds")
+
+def find_feed_directories():
+    try:
+        with open("target/linux/feed-devices/feed-devices-list.mk", "w") as dev_list_file:
+            dev_list_file.write("# DO NOT EDIT. Autogenerated file by scripts/gen-config.py\n")
+            dev_list_file.write("FEED_DEVICES_DIRS:=\n")
+            find_cmd = "find feeds -type f -name .is-feed-devices-dir "\
+                        "-printf 'FEED_DEVICES_DIRS+=$(TOPDIR)/%h\n'"
+            result = run(find_cmd, shell=True, stdout=PIPE, text=True)
+            dev_list_file.write(result.stdout)
+    except Exception as e:
+        print(f"An error occurred when opening target/linux/feed-devices/feed-devices-list.mk: {e}")
+
+def handle_list_command(mfr_list):
+    if mfr_list[0] != "all":
+        associated_mfr = {
+            "qualcomm": ["ipq53xx", "ipq95xx"]
+        }
+        known_string_pos = -1
+        for i, string in enumerate(mfr_list):
+            if string in associated_mfr:
+                known_string_pos = i
+                break
+        # Check if the known string was found and translate it
+        if known_string_pos >= 0:
+            translated_string = associated_mfr[mfr_list[known_string_pos]]
+            mfr_list = (
+                        mfr_list[:known_string_pos] +
+                        translated_string +
+                        mfr_list[known_string_pos + 1 :]
+            )
+    print_devices(mfr_list)
+
+def handle_search(device):
+    # Get a list of .yml files within the "profiles" directory
+    yml_files = [f for f in listdir(profile_folder) if f.endswith(".yml")]
+    devices = []
+    for file_name in yml_files:
+        profile_name, _ = path.splitext(file_name)
+        devices.append(profile_name)
+
+    matching_entries = sorted([string for string in devices if device in string])
+    count = len(matching_entries)
+    if count == 0:
+        print("No matching devices found")
+    elif count == 1:
+        print("Matching device is:")
+    else:
+        print("Matching devices are:")
+    for device in matching_entries:
+        print(f"{device}")
+
+
+def print_devices(mfr_list):
+    # Get a list of .yml files within the "profiles" directory
+    yml_files = [f for f in listdir(profile_folder) if f.endswith(".yml")]
+
+    # Create dictionaries to store "target" and "description" mappings
+    target_profile_mapping = defaultdict(list)
+    profile_description_mapping = defaultdict(list)
+
+    for file_name in yml_files:
+        file_path = path.join(profile_folder, file_name)
+        profile_name, _ = path.splitext(file_name)
+
+        try:
+            with open(file_path, 'r', encoding='utf-8') as file:
+                yaml_data = yaml.safe_load(file)
+                # Check if keyword "target" exist in the YAML data
+                if "target" in yaml_data:
+                    target = yaml_data["target"]
+                    description = yaml_data["description"]
+                    # Append device to the list associated with target
+                    target_profile_mapping[target].append(profile_name)
+                    profile_description_mapping[profile_name].append(description)
+                else:
+                    print(f"\"target\" keyword not found in {file_name}\n")
+        except FileNotFoundError as e:
+            print(f"Error processing {file_name}: {e}\n")
+        except yaml.YAMLError as e:
+            print(f"Error parsing {file_name}: {e}\n")
+
+    # Sort the different profiles based on target (manufacturer)
+    sorted_targets = {key: target_profile_mapping[key] for key in sorted(target_profile_mapping)}
+    if mfr_list != "all":
+        #only display a reduced set of manufacturers
+        sorted_targets = {key: sorted_targets[key] for key in mfr_list if key in sorted_targets}
+
+    for target in sorted_targets:
+        length = len(target) + len("based devices:") + 1
+        print(f"{target} based devices:")
+        print('-' * length)
+        sorted_profile_names = sorted(target_profile_mapping[target])
+        for profile_name in sorted_profile_names:
+            desc = profile_description_mapping[profile_name][0]
+            output = f"{profile_name}{' ' * (22 - len(profile_name))}: {desc}"
+            print(output)
+        print()
+
+def load_yaml(fname: str, profile: dict, inc=True):
     profile_file = (profile_folder / fname).with_suffix(".yml")
-
     if not profile_file.is_file():
         die(f"Profile {fname} not found")
 
     new = yaml.safe_load(profile_file.read_text())
-    for n in new:
-        if n in {"devices", "target", "subtarget", "external_target", "image"}:
+
+    if new is None:
+        return profile
+
+    for n in new: #iterate through the keys in the created dictionary "new"
+        if n in {"target", "subtarget"}:
+            # check that we have the same target and subtarget
+            # this must be the case when building for similar devices
             if profile.get(n):
-                die(f"Duplicate tag found {n}")
+                if n == "target":
+                    if new.get(n) != profile["target"]:
+                        die(f"Targets must be the same, now it is: "
+                            f"{profile['target']} vs {new.get(n)}")
+                elif n == "subtarget":
+                    if new.get(n) != profile["subtarget"]:
+                        die(f"Subargets must be the same, now it is: "
+                            f"{profile['subtarget']} vs {new.get(n)}")
             profile.update({n: new.get(n)})
+        elif n in {"devices"}:
+            profile["devices"].extend(new.get(n))
         elif n in {"description"}:
             profile["description"].append(new.get(n))
         elif n in {"packages"}:
@@ -142,114 +304,87 @@ def load_yaml(fname: str, profile: dict, include=True):
             for d in new.get(n):
                 process_host_dependency(d, profile)
 
-    if "include" in new and include:
+    if "include" in new and inc:
         for i in range(len(new["include"])):
-            include_file = "include" + "/" + new["include"][i]
-            profile = load_yaml(include_file, profile)
+            include_file = (
+                path.join(profile_folder, path.dirname(fname),
+                          new['include'][i]) + ".yml"
+            )
+            if path.exists(include_file):
+                include_data = load_yaml(include_file, profile, inc)
+                new.update(include_data)
+            else:
+                print(f"Warning: Include file '{include_file}' not found.")
     return profile
 
-def clean_tree():
-    print("Cleaning tree")
-    rmtree("./tmp", ignore_errors=True)
-    rmtree("./packages/feeds/", ignore_errors=True)
-    rmtree("./tmp/", ignore_errors=True)
-    rmtree(".git/rebase-apply/", ignore_errors=True)
-    if Path("./feeds.conf").is_file():
-        Path("./feeds.conf").unlink()
-    if Path("./.config").is_file():
-        Path("./.config").unlink()
-
 def merge_profiles(profiles, include=True):
-    profile = {"packages": [], "description": [], "diffconfig": "", "feeds": {}}
+    profile = {"devices": [], "packages": [], "description": [], "diffconfig": "", "feeds": {}}
 
     for p in profiles:
         profile = load_yaml(p, profile, include)
     return profile
 
-
-def setup_feeds(profile):
-    feeds_conf = Path("feeds.conf")
-
-    if feeds_conf.is_file():
-        feeds_conf.unlink()
-
-    feeds = []
-    for p in profile.get("feeds", []):
-        try:
-            f = profile["feeds"].get(p)
-            if all(k in f for k in ("branch", "revision", "path", "tag")):
-                die(f"Please specify either a branch, a revision or a path: {f}")
-            if "path" in f:
-                feeds.append(
-                    f'{f.get("method", "src-link")},{f["name"]},{f["path"]}'
-                )
-            elif "revision" in f:
-                feeds.append(
-                    f'{f.get("method", "src-git")},{f["name"]},{f["uri"]}^{f.get("revision")}'
-                )
-            elif "tag" in f:
-                feeds.append(
-                    f'{f.get("method", "src-git")},{f["name"]},{f["uri"]};{f.get("tag")}'
-                )
-            else:
-                feeds.append(
-                    f'{f.get("method", "src-git")},{f["name"]},{f["uri"]};{f.get("branch", "master")}'
-                )
-
-        except:
-            print(f"Badly configured feed: {f}")
-
-    # generate feeds.conf
-    if run(["./scripts/feeds", "setup", "-i", *feeds]).returncode:
-        die(f"Error setting up feeds")
-
+def update_and_install_packages(profile):
     # update packages and lists of feeds in feeds.conf
-    if run(["./scripts/feeds", "update", "-g"]).returncode:
-        die(f"Error updating feeds")
+    print("Update and install packages")
+    update_feeds = ["./scripts/feeds", "update", "-g"]
+    result = run_command(update_feeds)
+    if result.returncode:
+        die("Error updating feeds")
 
+    # install packages from feeds defined in profiles/
     for p in profile.get("feeds", []):
         f = profile["feeds"].get(p)
-        feed = f.get("name")
-        if run(
-            # install all packages from the specified feed
-            ["./scripts/feeds", "install", "-a", "-f", "-p", f.get("name")]
-        ).returncode:
-            die(f"Error installing {feed}")
+        feed_name = f.get("name")
+        install_feed = ["./scripts/feeds", "install", "-a", "-f", "-p", feed_name]
+        result = run_command(install_feed)
+        if result.returncode:
+            die(f"Error installing {feed_name}")
 
-    # TODO! test this part together with feeds.conf.io that has --force
-    if run(
-        # override packages from the openwrt_core
-        ["./scripts/feeds", "install", "-a", "-f", "-p", "openwrt_core"]
-    ).returncode:
-        die(f"Error installing {feed}")
-
-    packages = ["./scripts/feeds", "install" ]
+    packages = ["./scripts/feeds", "install", "-a"]
+    # -a = "Install all packages from all feeds"
+    # because DEVICE_PACKAGES are not known at this point
+    # DEVICE_PACKAGES are handled by "make defconfig" below
     for package in profile.get("packages", []):
         packages.append(package)
-    if len(packages) > 2:
-        if run(packages).returncode:
-            die(f"Error installing packages")
+
+    if len(packages) > 3:
+        result = run_command(packages)
+        if result.returncode:
+            die("Error installing packages")
 
     if profile.get("external_target", False):
         if run(["./scripts/feeds", "install", profile["target"]]).returncode:
             die(f"Error installing external target {profile['target']}")
 
 
-def generate_config(profile):
-    config_output = f"""CONFIG_TARGET_{profile["target"]}=y
-CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}=y
-CONFIG_DEFAULT_TARGET_{profile["target"]}_{profile["subtarget"]}=y
-CONFIG_TARGET_DEVICE_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["devices"]}=y
-CONFIG_TARGET_DEVICE_PACKAGES_{profile["target"]}_{profile["subtarget"]}_DEVICE_{profile["devices"]}=""
-CONFIG_VERSION_PRODUCT="{profile["devices"]}"
-"""
+def create_device_config(profile):
+    config_output = ""
+    for device in profile["devices"]:
+        config_output += textwrap.dedent(f"""\
+            CONFIG_TARGET_DEVICE_{profile["target"]}_{profile["subtarget"]}_DEVICE_{device}=y
+            CONFIG_TARGET_DEVICE_PACKAGES_{profile["target"]}_{profile["subtarget"]}_DEVICE_{device}=""
+            CONFIG_VERSION_PRODUCT="{device}"
+        """)
+    #when building for multiple devices, target and subtarget must be the same
+    #so we only add below once
+    config_output += textwrap.dedent(f"""\
+        CONFIG_TARGET_{profile["target"]}=y
+        CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}=y
+        CONFIG_DEFAULT_TARGET_{profile["target"]}_{profile["subtarget"]}=y
+    """)
+    return config_output
 
-    iowrt_version = check_output("git describe --always --dirty --tags --match '[0-9].*.*' --match '[0-9][0-9].*.*' | tr 'A-Z' 'a-z'", shell=True, text=True).strip()
+def create_package_config(profile, config_output):
+    iowrt_version = (
+        check_output("git describe --always --dirty --tags "
+                    "--match '[0-9].*.*' --match '[0-9][0-9].*.*' | tr 'A-Z' 'a-z'",
+                    shell=True, text=True).strip()
+    )
     config_output += f"CONFIG_TARGET_VERSION=\"{iowrt_version}\"\n"
     config_output += f"CONFIG_VERSION_CODE=\"{iowrt_version}\"\n"
 
     for package in profile.get("packages", []):
-        print(f"Add package to .config: {package}")
         config_output += f"CONFIG_PACKAGE_{package}=y\n"
 
     config_output += f"{profile.get('diffconfig', '')}"
@@ -257,29 +392,65 @@ CONFIG_VERSION_PRODUCT="{profile["devices"]}"
     Path(".config").write_text(config_output)
     print("Configuration written to .config")
 
-if __name__ == "__main__":
+def parse_command_line():
+    parser = argparse.ArgumentParser(
+                prog = 'gen_config.py',
+                description = "Generates a .config for given profile",
+                #epilog='Enjoy'
+    )
+    group = parser.add_mutually_exclusive_group()
+    parser.add_argument("profile", nargs="*", type=str, help="help")
+    parser.add_argument("-c", action="store_true", help="Clean old log files")
+    parser.add_argument("-d", action="store_true", help="Debug info is added into log files")
+    #Use mutually exclusive group for -l, -p and -s options
+    group.add_argument(
+        "-l",
+        nargs='?',
+        action="append",
+        type=str,
+        metavar="target",
+        help="List devices based on target"
+    )
+    group.add_argument("-p", action="append", type=str, metavar="profile", help="Profile to use")
+    group.add_argument("-s", type=str, metavar="string", help="Search device using a substring")
 
-    if "list" in sys.argv:
-        print_boards("profiles")
+    args = parser.parse_args()
+
+    global DEBUG
+
+    if args.c:
+        delete_log()
         quit(0)
 
-    if "help" in sys.argv:
-        usage()
+    if args.d:
+        DEBUG = True
 
-    if len(sys.argv) < 2:
-        usage(1)
+    if args.l:
+        if args.l == [None]:
+            args.l = "all"
+        handle_list_command(args.l)
+        quit(0)
 
-    if "clean" in sys.argv:
-        clean_tree()
-        print("Tree is now clean")
+    if args.p:
+        profile = merge_profiles(args.p)
+        return profile
+
+    if args.profile:
+        profile = merge_profiles(args.profile)
+        return profile
+
+    if args.s:
+        handle_search(args.s)
+        quit(0)
+
+#### main ####
+if __name__ == "__main__":
+    profile = parse_command_line()
+    if not profile:
+        print("Please specify one or more profiles")
         quit(0)
 
     find_feed_directories()
-
-    if "recovery" in sys.argv:
-        profile = merge_profiles([ "ucentral-recovery", sys.argv[1] ], False)
-    else:
-        profile = merge_profiles(sys.argv[1:])
 
     if run(["rm", "-rf", "package/feeds"]).returncode:
         die("Failed to delete old feeds")
@@ -290,15 +461,23 @@ if __name__ == "__main__":
 
     clean_tree()
     setup_feeds(profile)
-    generate_config(profile)
-    run(["rm", "-rf", "tmp/"])
+    update_and_install_packages(profile)
+    config_output = create_device_config(profile)
+    create_package_config(profile, config_output)
     print("Running make defconfig")
-    if run(["make", "defconfig"]).returncode:
-        die(f"Error running make defconfig")
+    make_defconfig = ["make", "defconfig"]
+    result = run_command(make_defconfig)
+    if result.returncode:
+        die("Error running make defconfig")
     if "image" in profile:
         if profile["image"]:
             Path("tmp/image-file").write_text(profile["image"])
 
-    print("#########################\n" * 3)
-    print("\n".join(warnings))
-    print("#########################\n" * 3)
+    if DEBUG:
+        errors = count_err()
+        #print("#########################\n" * 3)
+        print(f"# Warnings and errors in: {log_stderr_file}")
+        print(f"# Warnings = {errors[0]}")
+        print(f"# Errors = {errors[1]}")
+        #print("\n".join(warnings))
+        #print("#########################\n" * 3)
