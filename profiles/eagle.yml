@@ -4,8 +4,8 @@ target: brcmbca
 subtarget: bcm963178
 devices: eagle
 include:
-  - broadcom
   - iop
+  - broadcom
 diffconfig: |  
   CONFIG_BCM_KERNEL_PROFILE="96750GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63178"

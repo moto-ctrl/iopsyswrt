@@ -4,6 +4,6 @@ target: ipq95xx
 subtarget: generic
 devices: ipq9574_emmc
 include:
+  - iop
   - ipq95xx
   - custom-devices
-  - iop

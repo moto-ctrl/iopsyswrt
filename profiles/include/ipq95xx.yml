@@ -4,7 +4,7 @@ external_target: ipq95xx
 include:
  - qualcomm
 packages:
-# QCA WiFi Firmware
+  # QCA WiFi Firmware
   - qca-firmware-ipq95xx
   - qca-wifi-firmware-ipq95xx
 diffconfig: |

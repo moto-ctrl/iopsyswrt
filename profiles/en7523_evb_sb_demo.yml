@@ -4,5 +4,5 @@ target: airoha
 subtarget: en7523
 devices: en7523_evb_sb_demo
 include:
-  - airoha
   - iop
+  - airoha

@@ -1,0 +1,8 @@
+---
+description: IPQ53xx-EMMC Secure Boot using demo keys
+target: ipq53xx
+subtarget: generic
+devices: ipq5332_emmc_secure_boot
+include:
+  - iop
+  - ipq53xx

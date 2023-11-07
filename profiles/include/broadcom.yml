@@ -4,7 +4,7 @@ external_target: brcmbca
 feeds:
   - name: broadcom
     uri: https://dev.iopsys.eu/feed/broadcom.git
-    revision: e7b974190f53f982c977e972cec7852dea86c88a
+    revision: f791f254364a52d7d79b84459714b01b2daa5d99
 packages:
   - bcmkernel
   - ethmngr

@@ -4,9 +4,9 @@ target: brcmbca
 subtarget: bcm963146
 devices: sh31b
 include:
+  - iop
   - broadcom
   - custom-devices
-  - iop
 packages:
   # For eMMC and block device support.
   - blkid

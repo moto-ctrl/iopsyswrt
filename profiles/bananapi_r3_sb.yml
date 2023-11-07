@@ -1,9 +1,9 @@
 ---
-description: BananaPi R3 Secure Boot
+description: BananaPi R3 Secure Boot using demo keys
 target: mediatek
 subtarget: mt7986
 devices: bananapi_bpi-r3-sb
 include:
+  - iop
   - mediatek
   - custom-devices  
-  - iop

@@ -1,9 +1,9 @@
 ---
-description: SW4 Secure Boot Production keys using signing server
+description: SW4 Secure Boot using production keys from signing server
 target: ipq53xx
 subtarget: generic
 devices: sw40j_sb_prod_signing_server
 include:
+  - iop
   - ipq53xx
   - custom-devices
-  - iop

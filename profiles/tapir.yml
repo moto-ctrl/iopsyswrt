@@ -4,5 +4,5 @@ target: airoha
 subtarget: en7523
 devices: tapir
 include:
-  - airoha
   - iop
+  - airoha

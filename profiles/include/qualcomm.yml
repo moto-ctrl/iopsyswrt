@@ -3,7 +3,7 @@ description: Qualcomm
 feeds:
   - name: qualcomm
     uri: https://dev.iopsys.eu/feed/qualcomm.git
-    revision: c2a2c0b924948f6b3e816ebb872aef56a60adacf
+    revision: 6256daf59171b2a323fd467bffcfc23b44110162
 packages:
   - fdtextract
 #

@@ -4,9 +4,8 @@ target: brcmbca
 subtarget: bcm963158
 devices: smarthub3
 include:
-  - broadcom
-  - custom-devices
   - iop
+  - broadcom
 packages:
   # For eMMC and block device support.
   - blkid

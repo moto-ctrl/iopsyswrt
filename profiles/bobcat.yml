@@ -4,8 +4,8 @@ target: brcmbca
 subtarget: bcm96846
 devices: bobcat
 include:
-  - broadcom
   - iop
+  - broadcom
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="96846GO"
   CONFIG_BCM_CHIP_ID="6846"

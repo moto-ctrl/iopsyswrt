@@ -4,5 +4,5 @@ target: airoha
 subtarget: en7523
 devices: xm6
 include:
-  - airoha
   - iop
+  - airoha

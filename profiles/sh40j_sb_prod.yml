@@ -1,9 +1,9 @@
 ---
-description: SH4 Secure Boot Production keys using signing server
+description: SH4 Secure Boot using production keys from signing server
 target: ipq95xx
 subtarget: generic
 devices: sh40j_sb_prod_signing_server
 include:
+  - iop
   - ipq95xx
   - custom-devices
-  - iop

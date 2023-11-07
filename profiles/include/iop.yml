@@ -3,10 +3,10 @@ description: IOPSYS
 feeds:
   - name: iopsys
     uri: https://dev.iopsys.eu/feed/iopsys.git
-    revision: 4715de63082b18542be6f9670eefe690647f7ee5
+    revision: a2b0ea6bf50a4774137c7036466844271174743b
   - name: targets
     uri: https://dev.iopsys.eu/feed/targets.git
-    revision: 061b55e511e620228c12ff3eb7cbb14528a941b5
+    revision: b895bf5140dfe29fdb7967421ea8bed8dc0bb235
 packages:
   # EasySoC HAL #
   - inbd
@@ -61,7 +61,6 @@ packages:
   - gre
   - map
   - ntfs-3g
-  - ntpdload_yaml
   - odhcp6c
   - odhcpd
   - ppp-mod-pppoa

@@ -1,8 +1,8 @@
 ---
-description: IPQ53xx-EMMC Secure Boot
+description: IPQ53xx-EMMC
 target: ipq53xx
 subtarget: generic
-devices: ipq5332_emmc_secure_boot
+devices: ipq5332_emmc
 include:
-  - ipq53xx
   - iop
+  - ipq53xx

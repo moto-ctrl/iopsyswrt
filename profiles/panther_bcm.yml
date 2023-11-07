@@ -1,16 +1,15 @@
 ---
-description: Panther
+description: Panther Broadcom
 target: brcmbca
 subtarget: bcm96846
 devices: panther
 include:
-  - broadcom
   - iop
+  - broadcom
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="96846GOV"
   CONFIG_BCM_CHIP_ID="6846"
   CONFIG_BCM_FIRMWARE_TYPE_NAND_SQUASHFS=y
-  CONFIG_BCM_FLASH_LAYOUT_OPTIONS="options_6846_nand"
   CONFIG_BCM_VOICE=y
   # CONFIG_BCM_DSL is not set
   # WiFi

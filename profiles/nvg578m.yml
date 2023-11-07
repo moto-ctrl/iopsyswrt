@@ -1,8 +1,8 @@
 ---
 description: NVG578M
-subtarget: en7523
+target: airoha
 subtarget: en7523
 devices: nvg578m
 include:
-  - airoha
   - iop
+  - airoha

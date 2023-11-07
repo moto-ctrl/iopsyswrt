@@ -4,8 +4,8 @@ target: brcmbca
 subtarget: bcm968880
 devices: nvg678
 include:
-  - broadcom
   - iop
+  - broadcom
 packages:
   # For eMMC and block device support.
   - blkid

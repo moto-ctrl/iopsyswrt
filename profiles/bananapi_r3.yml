@@ -4,6 +4,6 @@ target: mediatek
 subtarget: mt7986
 devices: bananapi_bpi-r3
 include:
+  - iop
   - mediatek
   - custom-devices  
-  - iop

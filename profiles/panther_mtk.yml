@@ -4,6 +4,6 @@ target: mediatek
 subtarget: mt7986
 devices: mtk_panther
 include:
+  - iop
   - mediatek
   - custom-devices  
-  - iop

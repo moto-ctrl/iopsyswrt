@@ -4,6 +4,6 @@ target: ipq53xx
 subtarget: generic
 devices: sw40j_sb_demo
 include:
+  - iop
   - ipq53xx
   - custom-devices
-  - iop
