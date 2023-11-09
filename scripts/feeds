@@ -215,11 +215,10 @@ sub update_feed_via($$$$$$) {
 	# If this is an iopsys repo and we are cloning as a developer
 	# rewrite the url to clone using ssh instead of http
 	if ( $rewrite_urls ) {
-		my $repo = basename($base_commit);
-		my $url = dirname($base_commit);
+		my $prefix = "https://dev.iopsys.eu/";
 
-		if( $url eq "https://dev.iopsys.eu/feed" ) {
-			$base_commit = 'git@dev.iopsys.eu:feed/' . $repo;
+		if( substr($base_commit, 0, length($prefix)) eq $prefix ) {
+			$base_commit =~ s|^https://dev\.iopsys\.eu/|git\@dev.iopsys.eu:|;
 			printf "Rewriting url to clone with ssh $base_commit\n";
 		}
 	}
