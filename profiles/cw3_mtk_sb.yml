@@ -1,9 +1,9 @@
----
 description: CW3 Mediatek Secure Boot using demo keys
 target: mediatek
 subtarget: mt7986
-devices: cw3-sb
+devices:
+- cw3-sb
 include:
-  - iop
-  - mediatek
-  - custom-devices  
+- include/iop
+- include/mediatek
+- include/custom-devices

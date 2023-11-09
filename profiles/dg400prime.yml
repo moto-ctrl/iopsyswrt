@@ -1,11 +1,11 @@
----
 description: DG400PRIME
 target: brcmbca
 subtarget: bcm963138
-devices: dg400prime
+devices:
+- dg400prime
 include:
-  - iop
-  - broadcom
+- include/iop
+- include/broadcom
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="963138GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63138"

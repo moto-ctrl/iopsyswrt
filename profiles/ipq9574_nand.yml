@@ -1,9 +1,9 @@
----
 description: IPQ95xx-NAND
 target: ipq95xx
 subtarget: generic
-devices: ipq9574_nand
+devices:
+- ipq9574_nand
 include:
-  - iop
-  - ipq95xx
-  - custom-devices
+- include/iop
+- include/ipq95xx
+- include/custom-devices

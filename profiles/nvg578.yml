@@ -1,11 +1,11 @@
----
 description: NVG578
 target: brcmbca
 subtarget: bcm96856
-devices: nvg578
+devices:
+- nvg578
 include:
-  - iop
-  - broadcom
+- include/iop
+- include/broadcom
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="96856GWO_WL22D1GA"
   CONFIG_BCM_CHIP_ID="6856"

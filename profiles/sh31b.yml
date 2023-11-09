@@ -1,19 +1,19 @@
----
 description: SH3.1B
 target: brcmbca
 subtarget: bcm963146
-devices: sh31b
+devices:
+- sh31b
 include:
-  - iop
-  - broadcom
-  - custom-devices
+- include/iop
+- include/broadcom
+- include/custom-devices
 packages:
   # For eMMC and block device support.
-  - blkid
-  - e2fsprogs
-  - e4crypt
-  - resize2fs
-  - tune2fs
+- blkid
+- e2fsprogs
+- e4crypt
+- resize2fs
+- tune2fs
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="963146GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63146"

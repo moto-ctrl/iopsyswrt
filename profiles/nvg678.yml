@@ -1,18 +1,18 @@
----
 description: NVG678
 target: brcmbca
 subtarget: bcm968880
-devices: nvg678
+devices:
+- nvg678
 include:
-  - iop
-  - broadcom
+- include/iop
+- include/broadcom
 packages:
   # For eMMC and block device support.
-  - blkid
-  - e2fsprogs
-  - e4crypt
-  - resize2fs
-  - tune2fs
+- blkid
+- e2fsprogs
+- e4crypt
+- resize2fs
+- tune2fs
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="968880GWO_WL22D1GA"
   CONFIG_BCM_CHIP_ID="68880"

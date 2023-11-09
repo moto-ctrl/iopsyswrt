@@ -1,8 +1,8 @@
----
 description: Beas
 target: airoha
 subtarget: en7523
-devices: beas
+devices:
+- beas
 include:
-  - iop
-  - airoha
+- include/iop
+- include/airoha

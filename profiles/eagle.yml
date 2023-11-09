@@ -1,12 +1,12 @@
----
 description: Eagle
 target: brcmbca
 subtarget: bcm963178
-devices: eagle
+devices:
+- eagle
 include:
-  - iop
-  - broadcom
-diffconfig: |  
+- include/iop
+- include/broadcom
+diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="96750GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63178"
   CONFIG_BCM_FIRMWARE_TYPE_NAND_SQUASHFS=y

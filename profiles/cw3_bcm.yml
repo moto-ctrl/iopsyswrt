@@ -1,12 +1,12 @@
----
 description: CW3 Broadcom
 target: brcmbca
 subtarget: bcm963178
-devices: cw3
+devices:
+- cw3
 include:
-  - iop
-  - broadcom
-  - custom-devices  
+- include/iop
+- include/broadcom
+- include/custom-devices
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="96750GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="63178"

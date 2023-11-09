@@ -1,11 +1,10 @@
----
 description: SH4 Secure Boot demo
 target: ipq95xx
 subtarget: generic
 devices:
-  - sh40j
-  - sh40j_sb_demo
+- sh40j
+- sh40j_sb_demo
 include:
-  - iop
-  - ipq95xx
-  - custom-devices
+- include/iop
+- include/ipq95xx
+- include/custom-devices

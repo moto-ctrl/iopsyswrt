@@ -1,9 +1,9 @@
----
 description: SW4
 target: ipq53xx
 subtarget: generic
-devices: sw40j
+devices:
+- sw40j
 include:
-  - iop
-  - ipq53xx
-  - custom-devices
+- include/iop
+- include/ipq53xx
+- include/custom-devices

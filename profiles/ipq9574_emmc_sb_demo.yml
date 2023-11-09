@@ -1,9 +1,9 @@
----
 description: IPQ95xx-EMMC Secure Boot using demo keys
 target: ipq95xx
 subtarget: generic
-devices: ipq9574_emmc_secure_boot
+devices:
+- ipq9574_emmc_secure_boot
 include:
-  - iop
-  - ipq95xx
-  - custom-devices
+- include/iop
+- include/ipq95xx
+- include/custom-devices

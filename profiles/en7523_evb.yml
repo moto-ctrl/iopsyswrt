@@ -1,8 +1,8 @@
----
 description: EN7523EVB
 target: airoha
 subtarget: en7523
-devices: en7523_evb
+devices:
+- en7523_evb
 include:
-  - iop
-  - airoha
+- include/iop
+- include/airoha

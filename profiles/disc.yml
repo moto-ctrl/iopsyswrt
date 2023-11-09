@@ -1,11 +1,11 @@
----
 description: Disc
 target: brcmbca
 subtarget: bcm947622
-devices: disc
+devices:
+- disc
 include:
-  - iop
-  - broadcom
+- include/iop
+- include/broadcom
 diffconfig: |
   CONFIG_BCM_KERNEL_PROFILE="947622GW_WL22D1GA"
   CONFIG_BCM_CHIP_ID="47622"

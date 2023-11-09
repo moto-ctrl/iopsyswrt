@@ -1,9 +1,9 @@
----
 description: IPQ9574 WNC SH40j
 target: ipq95xx
 subtarget: generic
-devices: ipq9574_wnc_sh40j
+devices:
+- ipq9574_wnc_sh40j
 include:
-  - iop
-  - ipq95xx
-  - custom-devices
+- include/iop
+- include/ipq95xx
+- include/custom-devices

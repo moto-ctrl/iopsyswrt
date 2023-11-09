@@ -1,8 +1,8 @@
----
 description: NVG578M Secure Boot using demo keys
 target: airoha
 subtarget: en7523
-devices: nvg578m_sb_demo
+devices:
+- nvg578m_sb_demo
 include:
-  - iop
-  - airoha
+- include/iop
+- include/airoha
