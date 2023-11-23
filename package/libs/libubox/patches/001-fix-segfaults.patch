@@ -1,0 +1,33 @@
+diff --git a/blob.c b/blob.c
+index 65adb13..b44f7e4 100644
+--- a/blob.c
++++ b/blob.c
+@@ -103,7 +103,8 @@ blob_buf_init(struct blob_buf *buf, int id)
+ void
+ blob_buf_free(struct blob_buf *buf)
+ {
+-	free(buf->buf);
++	if (buf->buf)
++		free(buf->buf);
+ 	buf->buf = NULL;
+ 	buf->head = NULL;
+ 	buf->buflen = 0;
+@@ -133,6 +134,9 @@ blob_new(struct blob_buf *buf, int id, int payload)
+ {
+ 	struct blob_attr *attr;
+ 
++	if (!buf->head)
++		return NULL;
++
+ 	attr = blob_add(buf, blob_next(buf->head), id, payload);
+ 	if (!attr)
+ 		return NULL;
+@@ -146,7 +150,7 @@ blob_put_raw(struct blob_buf *buf, const void *ptr, unsigned int len)
+ {
+ 	struct blob_attr *attr;
+ 
+-	if (len < sizeof(struct blob_attr) || !ptr)
++	if (len < sizeof(struct blob_attr) || !ptr || !buf->head)
+ 		return NULL;
+ 
+ 	attr = blob_add(buf, blob_next(buf->head), 0, len - sizeof(struct blob_attr));
