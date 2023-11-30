@@ -44,3 +44,4 @@ target/linux/iopsys-*
 target/linux/airoha
 target/linux/brcmbca
 target/linux/ipq95xx
+.version.date
