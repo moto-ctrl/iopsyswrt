@@ -89,9 +89,9 @@ TAPIR_continuous:
     BOARD_NAME: "TAPIR"
 
 # MediaTek
-CW3_continuous:
+CW3B_continuous:
   extends:
     - .continuous
     - .variables_eval
   variables:
-    BOARD_NAME: "CW3"
+    BOARD_NAME: "CW3B"
