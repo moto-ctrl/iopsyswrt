@@ -10,16 +10,22 @@ RUN dpkg --add-architecture i386 && \
         expect \
         socat \
         curl \
+        gnupg \
         sshpass \
         trickle \
         python3-mako \
-        python3-yaml
+        python3-yaml && \
+    rm -rf /var/lib/apt/lists/*
 
 # Install Node.js
-ARG NODEJS_VERSION_MAJOR=14
-RUN curl -fsSL "https://deb.nodesource.com/setup_${NODEJS_VERSION_MAJOR}.x" | bash - && \
+ARG NODEJS_VERSION_MAJOR=16
+RUN mkdir -p /etc/apt/keyrings && \
+    curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg && \
+    echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODEJS_VERSION_MAJOR}.x nodistro main" > /etc/apt/sources.list.d/nodesource.list && \
+    apt-get -y update && \
     apt-get install -y nodejs && \
-    npm install --global typescript yarn
+    npm install --global typescript yarn && \
+    rm -rf /var/lib/apt/lists/*
 
 # 1. Create new unprivileged user "dev"
 # 2. Install fixuid to accomodate for the host machine UID/GID
@@ -39,13 +45,39 @@ COPY iop /
 RUN echo 'debconf debconf/frontend select Noninteractive' | sudo debconf-set-selections && \
     ln -fs /usr/share/zoneinfo/Etc/UTC /etc/localtime && \
     yes | /iop setup_host && \
-    rm /iop
+    rm /iop && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install Coccinelle
+ARG COCCINELLE_VERSION=1.1.1
+RUN apt-get -y update && \
+    apt-get -y install ocaml \
+        ocaml-native-compilers \
+        libpycaml-ocaml-dev \
+        libpcre-ocaml-dev \
+        libmenhir-ocaml-dev && \
+    git clone --branch=${COCCINELLE_VERSION} https://github.com/coccinelle/coccinelle.git /tmp/coccinelle-src && \
+    cd /tmp/coccinelle-src && \
+    ./autogen && \
+    ./configure && \
+    make && \
+    make install && \
+    apt-get -y autoremove --purge ocaml \
+        ocaml-native-compilers \
+        libpycaml-ocaml-dev \
+        libpcre-ocaml-dev \
+        libmenhir-ocaml-dev  && \
+    rm -r /tmp/coccinelle-src && \
+    rm -rf /var/lib/apt/lists/*
 
 RUN echo "dev ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/10-dev
 
-USER dev:dev
 ENTRYPOINT ["/usr/local/bin/fixuid", "-q"]
 CMD ["bash"]
-RUN mkdir -p /home/dev/iopsyswrt /home/dev/.ssh
+
+RUN mkdir -p /home/dev/iopsyswrt /home/dev/.ssh \
+    && chown -R dev:dev /home/dev
+
+USER dev:dev
 WORKDIR /home/dev/iopsyswrt
 VOLUME ["/home/dev/iopsyswrt"]

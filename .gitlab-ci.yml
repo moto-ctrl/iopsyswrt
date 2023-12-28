@@ -1,22 +1,14 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "merge_request_event"'
+
 variables:
   SKIP_TEST: "false"
 
 stages:
   - Update docker image
+  - Update code-analysis Docker image
   - IOWRT
-
-.nightly:
-  stage: IOWRT
-  variables:
-    IOPSYSWRT_BRANCH_OR_TAG: $CI_COMMIT_REF_NAME
-    BOARD_NAME: $CI_JOB_NAME
-    BUILD_TYPE: $BUILD_TYPE
-    SKIP_TEST: $SKIP_TEST
-  trigger:
-    project: devops/iopsyswrt
-    strategy: depend
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
 
 .continuous:
   stage: IOWRT
@@ -31,40 +23,39 @@ stages:
 Update Docker Image:
   stage: Update docker image
   tags:
-    - docker
+    - priority
   image:
-    name: gcr.io/kaniko-project/executor:v1.5.2-debug
+    name: gcr.io/kaniko-project/executor:v1.9.1-debug
     entrypoint: [""]
-  variables:
-    GIT_DEPTH: 1
   script:
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"${REGISTRY_URL}\":{\"auth\":\"${REGISTRY_AUTH}\"}}}" > /kaniko/.docker/config.json
     - if [ "${CI_COMMIT_REF_NAME:-}" = "${CI_DEFAULT_BRANCH}" ]; then IS_DEFAULT_BRANCH=1; fi
     - |
         /kaniko/executor \
-          --context ${CI_PROJECT_DIR} \
-          --dockerfile ${CI_PROJECT_DIR}/Dockerfile \
-          --destination ${REGISTRY_REPOSITORY}:"${CI_COMMIT_SHORT_SHA}" \
-          --destination ${REGISTRY_REPOSITORY}:"${CI_COMMIT_REF_NAME}" \
-          ${IS_DEFAULT_BRANCH:+--destination ${REGISTRY_REPOSITORY}:latest}
+          --context "${CI_PROJECT_DIR}" \
+          --cache \
+          --cache-copy-layers \
+          --cache-repo "${CI_REGISTRY_IMAGE}/sdk-builder/cache" \
+          --dockerfile "${CI_PROJECT_DIR}/Dockerfile" \
+          --destination "${REGISTRY_REPOSITORY}:${CI_COMMIT_SHA}" \
+          --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_SHA}" \
+          --destination "${REGISTRY_REPOSITORY}:${CI_COMMIT_REF_NAME}" \
+          --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_REF_NAME}" \
+          ${IS_DEFAULT_BRANCH:+--destination "${REGISTRY_REPOSITORY}:latest" --destination "${CI_REGISTRY_IMAGE}/sdk-builder:latest"}
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH =~ /^release-\d+\.\d+$/'
-      changes:
-        - Dockerfile
-        - docker/**
-        - iop
-    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_COMMIT_REF_PROTECTED == "true"'
   interruptible: true
 
-
-# For devices participating in automated testing
-.variables_autotest:
-  variables:
-    CUSTOMER_PROFILE: "EVAL"
-    CUSTOMER_PROFILE_EXTRA: "ANALYTICS"
+code-analysis:
+  stage: Update code-analysis Docker image
+  trigger:
+    project: iopsys/gitlab-ci-pipeline
+    strategy: depend
+    branch: $CI_COMMIT_REF_NAME
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  allow_failure: true
 
 # For select devices that support the EVAL profile
 .variables_eval:
@@ -72,63 +63,35 @@ Update Docker Image:
     CUSTOMER_PROFILE: "EVAL"
     SKIP_TEST: "true"
 
-# For all other devices
-.variables_default:
-  variables:
-    SKIP_TEST: "true"
-
-
-# Continuous Build
-SMARTHUB3_continuous:
+# Continuous Builds:
+# Qualcomm
+SH40J_continuous:
   extends:
     - .continuous
-    - .variables_autotest
+    - .variables_eval
   variables:
-    BOARD_NAME: "SMARTHUB3"
-    SKIP_TEST: "true"
+    BOARD_NAME: "SH40J"
 
-# Nightly
-EX400:
+# Broadcom
+SH31B_continuous:
   extends:
-    - .nightly
-    - .variables_default
-
-SMARTHUB3:
-  extends:
-    - .nightly
-    - .variables_autotest
-
-DISC:
-  extends:
-    - .nightly
+    - .continuous
     - .variables_eval
+  variables:
+    BOARD_NAME: "SH31B"
 
-EAGLE:
+# Airoha
+TAPIR_continuous:
   extends:
-    - .nightly
-    - .variables_autotest
-
-PANTHER:
-  extends:
-    - .nightly
-    - .variables_default
-
-PANDA:
-  extends:
-    - .nightly
-    - .variables_default
-
-KOALA:
-  extends:
-    - .nightly
+    - .continuous
     - .variables_eval
+  variables:
+    BOARD_NAME: "TAPIR"
 
-EN7562:
+# MediaTek
+CW3B_continuous:
   extends:
-    - .nightly
-    - .variables_autotest
-
-TIGER:
-  extends:
-    - .nightly
-    - .variables_default
+    - .continuous
+    - .variables_eval
+  variables:
+    BOARD_NAME: "CW3B"

@@ -25,7 +25,7 @@ if [ -n "${MIRROR}" ] && [[ $URL != *${IOPSYS_URL}* ]]; then
 	MIRROR_URL=${MIRROR}/${repo}
 
 	echo "trying to clone from mirror ${MIRROR_URL}"
-	if git clone ${MIRROR_URL} ${SUBDIR} --recursive; then
+	if git clone --filter=tree:0 ${MIRROR_URL} ${SUBDIR} --recursive; then
 	    old="$PWD"
 	    cd ${SUBDIR}
 	    if git checkout ${VERSION}; then
@@ -45,4 +45,4 @@ fi
 
 #if not try the original
 echo "No working mirror cloning from ${URL}"
-git clone ${URL} ${SUBDIR} --recursive
+git clone --filter=tree:0 ${URL} ${SUBDIR} --recursive
