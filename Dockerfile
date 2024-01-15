@@ -14,8 +14,11 @@ RUN dpkg --add-architecture i386 && \
         sshpass \
         trickle \
         python3-mako \
+        python3-pip \
         python3-yaml && \
     rm -rf /var/lib/apt/lists/*
+
+RUN python3-pip install keycloak
 
 # Install Node.js
 ARG NODEJS_VERSION_MAJOR=16
