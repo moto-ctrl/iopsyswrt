@@ -1,7 +1,12 @@
 FROM ubuntu:20.04
 
 # Install prerequisites for the "iop" script and iopsys-taas
-RUN dpkg --add-architecture i386 && \
+ENV TZ=UTC
+
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
+    echo $TZ > /etc/timezone
+
+RUN DEBIAN_FRONTEND=noninteractive dpkg --add-architecture i386 && \
     apt-get -y update && \
     apt-get -y install \
         locales \
@@ -12,13 +17,14 @@ RUN dpkg --add-architecture i386 && \
         curl \
         gnupg \
         sshpass \
+        tzdata \
         trickle \
         python3-mako \
         python3-pip \
         python3-yaml && \
     rm -rf /var/lib/apt/lists/*
 
-RUN python3-pip install keycloak
+RUN pip install keycloak-client
 
 # Install Node.js
 ARG NODEJS_VERSION_MAJOR=16
