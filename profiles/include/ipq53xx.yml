@@ -3,7 +3,3 @@ description: IPQ53XX
 external_target: ipq53xx
 include:
  - qualcomm
-packages:
-  # QCA WiFi Firmware
-  - qca-firmware-ipq53xx
-  - qca-wifi-firmware-ipq53xx

@@ -1,0 +1,6 @@
+---
+description: shsw
+feeds:
+  - name: shsw
+    uri: https://dev.iopsys.eu/feed/shsw
+    revision:  4486ddc128f819fe8ddb5a5b892c8e44c15bffe0

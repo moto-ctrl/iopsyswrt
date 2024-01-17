@@ -3,9 +3,5 @@ description: IPQ95XX
 external_target: ipq95xx
 include:
  - qualcomm
-packages:
-  # QCA WiFi Firmware
-  - qca-firmware-ipq95xx
-  - qca-wifi-firmware-ipq95xx
 diffconfig: |
   CONFIG_BUSYBOX_CONFIG_DEVMEM=y

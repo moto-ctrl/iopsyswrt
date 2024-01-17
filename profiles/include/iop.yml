@@ -3,10 +3,10 @@ description: IOPSYS
 feeds:
   - name: iopsys
     uri: https://dev.iopsys.eu/feed/iopsys.git
-    revision: a2b0ea6bf50a4774137c7036466844271174743b
+    revision: ec165a9042ae9802037d9a08014a45ad9241090c
   - name: targets
     uri: https://dev.iopsys.eu/feed/targets.git
-    revision: b895bf5140dfe29fdb7967421ea8bed8dc0bb235
+    revision: 02659a4766ae7da374ec8b646a1094ecd0019eb2
 packages:
   # EasySoC HAL #
   - inbd
@@ -208,7 +208,6 @@ diffconfig: |
   CONFIG_LIBCURL_CRYPTO_AUTH=y
   # CONFIG_LIBCURL_MBEDTLS is not set
   CONFIG_LIBCURL_OPENSSL=y
-  CONFIG_LIBWIFI_USE_CTRL_IFACE=y
   # CONFIG_LUCI_JSMIN is not set
   # CONFIG_LUCI_CSSTIDY is not set
   CONFIG_OPENSSL_WITH_COMPRESSION=y
