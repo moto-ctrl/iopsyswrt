@@ -1,9 +1,0 @@
-description: IPQ95xx-WNC
-target: ipq95xx
-subtarget: generic
-devices:
-- ipq9574_wnc
-include:
-- include/iop
-- include/ipq95xx
-- include/custom-devices

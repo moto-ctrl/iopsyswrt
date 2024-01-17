@@ -1,8 +1,0 @@
-description: Sutlej
-target: airoha
-subtarget: en7523
-devices:
-- sutlej
-include:
-- include/iop
-- include/airoha

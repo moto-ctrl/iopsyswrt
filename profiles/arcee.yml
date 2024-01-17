@@ -1,8 +1,0 @@
-description: Arcee
-target: airoha
-subtarget: en7523
-devices:
-- arcee
-include:
-- include/iop
-- include/airoha

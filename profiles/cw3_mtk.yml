@@ -1,9 +1,0 @@
-description: CW3 Mediatek
-target: mediatek
-subtarget: mt7986
-devices:
-- cw3
-include:
-- include/iop
-- include/mediatek
-- include/custom-devices

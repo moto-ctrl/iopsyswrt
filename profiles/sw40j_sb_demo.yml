@@ -1,9 +1,0 @@
-description: SW4 Secure Boot using demo keys
-target: ipq53xx
-subtarget: generic
-devices:
-- sw40j_sb_demo
-include:
-- include/iop
-- include/ipq53xx
-- include/custom-devices

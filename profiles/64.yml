@@ -1,7 +1,0 @@
-description: x86-64
-target: x86
-subtarget: 64
-devices:
-- 64
-include:
-- include/iop

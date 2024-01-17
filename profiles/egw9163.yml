@@ -1,8 +1,0 @@
-description: EGW9163
-target: airoha
-subtarget: en7523
-devices:
-- egw9163
-include:
-- include/iop
-- include/airoha

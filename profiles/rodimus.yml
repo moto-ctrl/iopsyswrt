@@ -1,8 +1,0 @@
-description: Rodimus
-target: airoha
-subtarget: en7523
-devices:
-- rodimus
-include:
-- include/iop
-- include/airoha

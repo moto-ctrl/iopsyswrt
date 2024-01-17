@@ -1,9 +1,0 @@
-description: SH4
-target: ipq95xx
-subtarget: generic
-devices:
-- sh40j
-include:
-- include/iop
-- include/ipq95xx
-- include/custom-devices

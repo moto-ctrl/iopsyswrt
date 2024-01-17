@@ -1,8 +1,0 @@
-description: Tapir
-target: airoha
-subtarget: en7523
-devices:
-- tapir
-include:
-- include/iop
-- include/airoha

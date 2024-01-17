@@ -1,8 +1,0 @@
-description: Laxy
-target: airoha
-subtarget: en7523
-devices:
-- laxy
-include:
-- include/iop
-- include/airoha

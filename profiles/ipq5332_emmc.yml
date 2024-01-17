@@ -1,8 +1,0 @@
-description: IPQ53xx-EMMC
-target: ipq53xx
-subtarget: generic
-devices:
-- ipq5332_emmc
-include:
-- include/iop
-- include/ipq53xx
