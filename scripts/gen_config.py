@@ -6,6 +6,7 @@
 #"""
 
 from os import getenv, listdir, path
+from os.path import isdir
 from pathlib import Path
 from shutil import rmtree, which
 from subprocess import run, check_output, PIPE
@@ -17,7 +18,7 @@ import argparse
 import datetime
 
 # Path to profiles
-profile_folder = Path(getenv("PROFILES", "./profiles")).absolute()
+profile_folder = Path(getenv("PROFILES", "./feeds/profiles")).absolute()
 
 # Debug setting
 warnings = []
@@ -259,7 +260,7 @@ def print_devices(mfr_list):
         sorted_profile_names = sorted(target_profile_mapping[target])
         for profile_name in sorted_profile_names:
             desc = profile_description_mapping[profile_name][0]
-            output = f"{profile_name}{' ' * (22 - len(profile_name))}: {desc}"
+            output = f"{profile_name}{' ' * (30 - len(profile_name))}: {desc}"
             print(output)
         print()
 
@@ -445,6 +446,10 @@ def parse_command_line():
 
 #### main ####
 if __name__ == "__main__":
+    if not isdir(profile_folder):
+        print(f"Error: Directory '{profile_folder}' does not exist.")
+        sys.exit(1)
+
     profile = parse_command_line()
     if not profile:
         print("Please specify one or more profiles")
