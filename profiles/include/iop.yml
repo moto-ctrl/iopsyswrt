@@ -9,7 +9,6 @@ feeds:
     revision: 02659a4766ae7da374ec8b646a1094ecd0019eb2
 packages:
   # EasySoC HAL #
-  - inbd
   - libwifi
   - port-management
   - qosmngr
@@ -46,6 +45,7 @@ packages:
   - userinterface
   - xmppc
   - timemngr
+  - self-diagnostics
   # WebGUI #
   - sulu
   # Network #
@@ -104,6 +104,8 @@ packages:
   - iptables-mod-ipopt
   - iptables-mod-nflog
   - ip6tables-zz-legacy
+  - iputils-arping
+  - iputils-ping
   - ndisc6
   - ntp-utils
   - rdisc6
@@ -116,6 +118,7 @@ packages:
   - ca-certificates
   - crun
   - getopt
+  - gpiod-tools
   - jq
   - libcap-bin
   - libustream-openssl
@@ -153,12 +156,21 @@ diffconfig: |
   # CONFIG_USE_SSTRIP is not set
   CONFIG_USE_STRIP=y
   # CONFIG_SIGNED_PACKAGES is not set
+
+  CONFIG_JSON_CYCLONEDX_SBOM=y
+  CONFIG_INCLUDE_CONFIG=y
   CONFIG_TARGET_MULTI_PROFILE=y
   CONFIG_TARGET_PER_DEVICE_ROOTFS=y
 
   # Image #
   CONFIG_TARGET_CUSTOMER="IOPSYS"
   CONFIG_TARGET_ROOTFS_TARGZ=y
+
+  # Although UBIFS and EXT4 images work on all non-secure-boot devices,
+  # squashfs is the only officially supported rootfs filesystem.
+  # A writable rootfs is useful for developping an debugging preinit code.
+  # CONFIG_TARGET_ROOTFS_UBIFS is not set
+  # CONFIG_TARGET_ROOTFS_EXT4FS is not set
 
   # /etc/banner and /etc/device_info #
   CONFIG_IMAGEOPT=y
@@ -222,12 +234,10 @@ diffconfig: |
 
   CONFIG_BUSYBOX_CUSTOM=y
   CONFIG_BUSYBOX_CONFIG_ADDUSER=y
-  CONFIG_BUSYBOX_CONFIG_ARPING=y
   CONFIG_BUSYBOX_CONFIG_ASH_IDLE_TIMEOUT=y
   CONFIG_BUSYBOX_CONFIG_ASH_RANDOM_SUPPORT=y
   CONFIG_BUSYBOX_CONFIG_CTTYHACK=y
   CONFIG_BUSYBOX_CONFIG_DELUSER=y
-  # CONFIG_BUSYBOX_CONFIG_DEVMEM is not set
   CONFIG_BUSYBOX_CONFIG_FEATURE_UDHCP_8021Q=y
   CONFIG_BUSYBOX_CONFIG_FIRST_SYSTEM_ID=100
   # CONFIG_BUSYBOX_CONFIG_HTTPD is not set
@@ -304,3 +314,8 @@ diffconfig: |
   CONFIG_BUSYBOX_CONFIG_FEATURE_VOLUMEID_UBIFS=y
   CONFIG_BUSYBOX_CONFIG_TIMEOUT=y
   CONFIG_BUSYBOX_CONFIG_NOHUP=y
+  CONFIG_BUSYBOX_CONFIG_FEATURE_DEFAULT_PASSWD_ALGO="sha512"
+  # CONFIG_BUSYBOX_CONFIG_ARPING is not set
+  # CONFIG_BUSYBOX_CONFIG_PING is not set
+  # CONFIG_BUSYBOX_CONFIG_PING6 is not set
+  # CONFIG_BUSYBOX_CONFIG_FEATURE_FANCY_PING is not set
