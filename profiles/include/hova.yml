@@ -1,0 +1,8 @@
+---
+description: hova
+external_target: hova
+feeds:
+  - name: hova
+    uri: https://dev.iopsys.eu/feed/hova.git
+    revision: f51196ff81bd25ebe44292efd35da11750164ed7
+#diffconfig: |
