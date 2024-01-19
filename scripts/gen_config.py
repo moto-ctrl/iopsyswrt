@@ -4,7 +4,7 @@
 #.config for the indicated target.
 #"""
 
-from os import getenv, listdir, path
+from os import getenv, listdir, path, makedirs
 from pathlib import Path
 from shutil import rmtree, which
 from subprocess import run, check_output, PIPE
@@ -29,7 +29,7 @@ current_time = datetime.datetime.now()
 timestamp = current_time.strftime("%Y-%m-%d_%H-%M-%S")
 
 # Define log files using timestamp
-LOG_DIR = "/tmp"
+LOG_DIR = "./logs"
 LOG_NAME = "genconfig_log"
 log_stdout_file = f"{LOG_DIR}/{LOG_NAME}_stdout_{timestamp}.log"
 log_stderr_file = f"{LOG_DIR}/{LOG_NAME}_stderr_{timestamp}.log"
@@ -43,25 +43,32 @@ def die(msg: str):
     sys.exit(1)
 
 def run_command(command):
-    if DEBUG:
-        with open(log_stdout_file, "w", encoding="utf-8") as file:
-            stdout_arg = file.write()
-    else:
-        stdout_arg = PIPE
+    res = run(command, stdout=PIPE, stderr=PIPE, text=True, check=True)
 
     if DEBUG:
-        with open(log_stderr_file, "w", encoding="utf-8") as file:
-            stderr_arg = file.write()
-    else:
-        stderr_arg = PIPE
+        try:
+            makedirs(LOG_DIR, exist_ok = True)
+        except OSError:
+            print(f"Cannot create {LOG_DIR} directory")
 
-    res = run(command, stdout=stdout_arg, stderr=stderr_arg, text=True, check=True)
-    if stdout_arg is not PIPE:
-        stdout_arg.close()
-    if stderr_arg is not PIPE:
-        stderr_arg.close()
+        with open(log_stdout_file, "w", encoding="utf-8") as stdout_arg:
+            stdout_arg.write(res.stdout)
+        with open(log_stderr_file, "w", encoding="utf-8") as stderr_arg:
+            stderr_arg.write(res.stderr)
 
     return res
+
+def is_git_ssh_dir():
+    """Function checking if remote git is in ssh mode"""
+    result = run_command(['git', 'remote', '-v'])
+    if result.returncode:
+        die("Error checking git remote")
+
+    output = result.stdout
+    for line in output.splitlines():
+        if 'git@' in line or 'ssh://' in line:
+            return True
+    return False
 
 def delete_log():
     # Create a Path object for the log directory
@@ -327,10 +334,15 @@ def merge_profiles(profiles, include=True):
 def update_and_install_packages(profile):
     # update packages and lists of feeds in feeds.conf
     print("Update and install packages")
-    update_feeds = ["./scripts/feeds", "update", "-g"]
-    result = run_command(update_feeds)
-    if result.returncode:
-        die("Error updating feeds")
+    if not keep_feeds:
+        update_feeds = ["./scripts/feeds", "update"]
+
+        if is_git_ssh_dir():
+            update_feeds.insert(2, '-g')
+
+        result = run_command(update_feeds)
+        if result.returncode:
+            die("Error updating feeds")
 
     # install packages from feeds defined in profiles/
     for p in profile.get("feeds", []):
@@ -383,6 +395,10 @@ def create_package_config(profile, config_output):
     )
     config_output += f"CONFIG_TARGET_VERSION=\"{iowrt_version}\"\n"
     config_output += f"CONFIG_VERSION_CODE=\"{iowrt_version}\"\n"
+
+    if is_git_ssh_dir():
+        # Rewrite url to clone with ssh instead of http
+        config_output += "CONFIG_GITMIRROR_REWRITE=y\n"
 
     for package in profile.get("packages", []):
         config_output += f"CONFIG_PACKAGE_{package}=y\n"
@@ -447,7 +463,12 @@ def update_feeds_profiles():
     if not profile_folder.is_dir():
         print("Updating profiles feed...")
         shutil.copy("feeds.conf.io", "feeds.conf")
-        if run_command(["./scripts/feeds", "update", "-g", "profiles"]).returncode != 0:
+        update_feeds = ["./scripts/feeds", "update", "profiles"]
+
+        if is_git_ssh_dir():
+            update_feeds.insert(2, '-g')
+
+        if run_command(update_feeds).returncode != 0:
             raise RuntimeError("Failed updating feed repo for profiles feed")
 
 
