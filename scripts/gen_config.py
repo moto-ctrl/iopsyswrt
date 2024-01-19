@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-
 #"""
 #The script uses profiles in the profile directory in order to create a
 #.config for the indicated target.
 #"""
 
 from os import getenv, listdir, path
-from os.path import isdir
 from pathlib import Path
 from shutil import rmtree, which
 from subprocess import run, check_output, PIPE
@@ -16,6 +14,7 @@ import yaml
 import textwrap
 import argparse
 import datetime
+import shutil
 
 # Path to profiles
 profile_folder = Path(getenv("PROFILES", "./feeds/profiles")).absolute()
@@ -432,24 +431,28 @@ def parse_command_line():
         handle_list_command(args.l)
         quit(0)
 
-    if args.p:
-        profile = merge_profiles(args.p)
-        return profile
-
-    if args.profile:
-        profile = merge_profiles(args.profile)
+    profile_arg = args.p or args.profile
+    if profile_arg:
+        update_feeds_profiles()
+        profile = merge_profiles(profile_arg)
         return profile
 
     if args.s:
         handle_search(args.s)
         quit(0)
 
+
+def update_feeds_profiles():
+    # TODO: add check here whether git -C feeds/profiles rev-parse HEAD matches feeds.conf.io
+    if not profile_folder.is_dir():
+        print("Updating profiles feed...")
+        shutil.copy("feeds.conf.io", "feeds.conf")
+        if run_command(["./scripts/feeds", "update", "-g", "profiles"]).returncode != 0:
+            raise RuntimeError("Failed updating feed repo for profiles feed")
+
+
 #### main ####
 if __name__ == "__main__":
-    if not isdir(profile_folder):
-        print(f"Error: Directory '{profile_folder}' does not exist.")
-        sys.exit(1)
-
     profile = parse_command_line()
     if not profile:
         print("Please specify one or more profiles")
