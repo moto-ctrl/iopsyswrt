@@ -353,6 +353,16 @@ def update_and_install_packages(profile, keep_feeds):
         if result.returncode:
             die(f"Error installing {feed_name}")
 
+    # install targets from ./feeds/targets/*
+    for target in listdir("./feeds/targets"):
+        target_path = path.join("./feeds/targets", target)
+
+        if path.isdir(target_path):
+            install_feed = ["./scripts/feeds", 'install', '-f', '-p', 'targets', target]
+            result = run_command(install_feed)
+            if result.returncode:
+                die(f"Failed to install target {target}")
+
     packages = ["./scripts/feeds", "install", "-a"]
     # -a = "Install all packages from all feeds"
     # because DEVICE_PACKAGES are not known at this point
