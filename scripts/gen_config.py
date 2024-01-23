@@ -331,7 +331,7 @@ def merge_profiles(profiles, include=True):
         profile = load_yaml(p, profile, include)
     return profile
 
-def update_and_install_packages(profile):
+def update_and_install_packages(profile, keep_feeds):
     # update packages and lists of feeds in feeds.conf
     print("Update and install packages")
     if not keep_feeds:
@@ -418,6 +418,7 @@ def parse_command_line():
     parser.add_argument("profile", nargs="*", type=str, help="help")
     parser.add_argument("-c", action="store_true", help="Clean old log files")
     parser.add_argument("-d", action="store_true", help="Debug info is added into log files")
+    parser.add_argument("-k", action="store_true", help="Keep the current feeds")
     #Use mutually exclusive group for -l, -p and -s options
     group.add_argument(
         "-l",
@@ -434,6 +435,9 @@ def parse_command_line():
 
     global DEBUG
 
+    # update (or not) so that correct revision of feeds/profiles is used
+    update_feeds_profiles(args.k)
+
     if args.c:
         delete_log()
         quit(0)
@@ -449,18 +453,17 @@ def parse_command_line():
 
     profile_arg = args.p or args.profile
     if profile_arg:
-        update_feeds_profiles()
         profile = merge_profiles(profile_arg)
-        return profile
+        return profile, args.k
 
     if args.s:
         handle_search(args.s)
         quit(0)
 
 
-def update_feeds_profiles():
+def update_feeds_profiles(keep_profiles):
     # TODO: add check here whether git -C feeds/profiles rev-parse HEAD matches feeds.conf.io
-    if not profile_folder.is_dir():
+    if not keep_profiles:
         print("Updating profiles feed...")
         shutil.copy("feeds.conf.io", "feeds.conf")
         update_feeds = ["./scripts/feeds", "update", "profiles"]
@@ -474,7 +477,7 @@ def update_feeds_profiles():
 
 #### main ####
 if __name__ == "__main__":
-    profile = parse_command_line()
+    profile, keep = parse_command_line()
     if not profile:
         print("Please specify one or more profiles")
         quit(0)
@@ -490,7 +493,7 @@ if __name__ == "__main__":
 
     clean_tree()
     setup_feeds(profile)
-    update_and_install_packages(profile)
+    update_and_install_packages(profile, keep)
     config_output = create_device_config(profile)
     create_package_config(profile, config_output)
     print("Running make defconfig")
