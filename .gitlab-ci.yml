@@ -80,14 +80,6 @@ SH31B_continuous:
   variables:
     BOARD_NAME: "SH31B"
 
-# Airoha
-TAPIR_continuous:
-  extends:
-    - .continuous
-    - .variables_eval
-  variables:
-    BOARD_NAME: "TAPIR"
-
 # MediaTek
 CW3B_continuous:
   extends:
