@@ -454,6 +454,17 @@ function setup_host {
 
 register_command "setup_host" "Install needed packets to host machine"
 
+function feeds_update {
+
+    # Call bootstrap to update feeds/iopsys for transiton in old/new genconfig state
+    echo "Calling bootstrap to update required feeds"
+    bootstrap
+
+    # always return true
+    exit 0
+}
+
+register_command "feeds_update" "Compatibility function only"
 
 # Plugin scripts call register command to export their interface
 if [ -d package/feeds/iopsys/iop/scripts ]; then
