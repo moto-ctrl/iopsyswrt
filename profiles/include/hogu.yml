@@ -1,0 +1,8 @@
+---
+description: hogu
+external_target: hogu
+feeds:
+  - name: hogu
+    uri: https://dev.iopsys.eu/feed/hogu.git
+    revision: 61a11f3836af69614edb8f9216c96218edaff91a
+#diffconfig: |
