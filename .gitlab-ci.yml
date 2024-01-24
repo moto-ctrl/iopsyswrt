@@ -17,8 +17,6 @@ stages:
     strategy: depend
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-      changes:
-        - feeds.conf
 
 Update Docker Image:
   stage: Update docker image
