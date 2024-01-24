@@ -10,12 +10,12 @@ feeds:
 packages:
   # EasySoC HAL #
   - libwifi
-  - port-management
+  - ethmngr
   - qosmngr
   - wifimngr
   # Multi-AP #
   - ieee1905
-  - topology-plugin
+  - ieee1905-topology-plugin
   - decollector
   - map-agent
   - map-controller
@@ -25,7 +25,6 @@ packages:
   - urlfilter
   - ssdpd
   # System #
-  - imonitor
   - questd
   - rulengd
   # TR-x69 #
