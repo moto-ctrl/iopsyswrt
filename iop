@@ -454,6 +454,15 @@ function setup_host {
 
 register_command "setup_host" "Install needed packets to host machine"
 
+
+# Plugin scripts call register command to export their interface
+if [ -d package/feeds/iopsys/iop/scripts ]; then
+
+    for f in package/feeds/iopsys/iop/scripts/*; do
+	source $f
+    done
+fi
+
 function feeds_update {
 
     # Call bootstrap to update feeds/iopsys for transiton in old/new genconfig state
@@ -465,14 +474,6 @@ function feeds_update {
 }
 
 register_command "feeds_update" "Compatibility function only"
-
-# Plugin scripts call register command to export their interface
-if [ -d package/feeds/iopsys/iop/scripts ]; then
-
-    for f in package/feeds/iopsys/iop/scripts/*; do
-	source $f
-    done
-fi
 
 if [ -z $arg ] || [ $arg == "--help" ]; then
     printf "Usage: iop <command> [<args>]\n\n"
