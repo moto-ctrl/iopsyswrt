@@ -27,7 +27,7 @@ function genconfig {
       fi
     fi
 
-    ${target_script} ${args[*]} && ${target_script} ${args[*]}
+    ${target_script} ${args[*]}
 
 }
 
