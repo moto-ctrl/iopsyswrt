@@ -344,6 +344,8 @@ def update_and_install_packages(profile, keep_feeds):
         if result.returncode:
             die("Error updating feeds")
 
+    find_feed_directories()
+
     # install packages from feeds defined in profiles/
     for p in profile.get("feeds", []):
         f = profile["feeds"].get(p)
@@ -491,8 +493,6 @@ if __name__ == "__main__":
     if not profile:
         print("Please specify one or more profiles")
         quit(0)
-
-    find_feed_directories()
 
     if run(["rm", "-rf", "package/feeds"]).returncode:
         die("Failed to delete old feeds")
