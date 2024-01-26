@@ -422,56 +422,74 @@ def create_package_config(profile, config_output):
 
 def parse_command_line():
     parser = argparse.ArgumentParser(
-                prog = 'gen_config.py',
+                prog = './iop genconfig',
                 description = "Generates a .config for given profile",
-                #epilog='Enjoy'
+                epilog='Example: ./iop genconfig bananapi_bpi-r3'
     )
     group = parser.add_mutually_exclusive_group()
-    parser.add_argument("profile", nargs="*", type=str, help="help")
-    parser.add_argument("-c", action="store_true", help="Clean old log files")
-    parser.add_argument("-d", action="store_true", help="Debug info is added into log files")
-    parser.add_argument("-k", action="store_true", help="Keep the current feeds")
+    parser.add_argument("profiles", nargs="*", type=str, help="specify the profile to generate")
+    parser.add_argument("-c", "--clean", action="store_true", help="clean old log files", dest="clean")
+    parser.add_argument("-d", "--debug", action="store_true", help="add debug info to log files", dest="debug")
+    parser.add_argument("-k", "--keep", action="store_true", help="keep the current feeds", dest="keep")
     #Use mutually exclusive group for -l, -p and -s options
     group.add_argument(
         "-l",
+        "--list",
         nargs='?',
         action="append",
         type=str,
         metavar="target",
-        help="List devices based on target"
+        help="list devices based on target",
+        dest="list"
     )
-    group.add_argument("-p", action="append", type=str, metavar="profile", help="Profile to use")
-    group.add_argument("-s", type=str, metavar="string", help="Search device using a substring")
+    group.add_argument(
+        "-p",
+        "--profile",
+        action="append",
+        type=str,
+        metavar="profile",
+        help="use profile when generating configuration",
+        dest="profile_arg"
+    )
+    group.add_argument(
+        "-s",
+        "--search",
+        type=str,
+        metavar="string",
+        help="list device(s) by pattern",
+        dest="search"
+    )
 
     args = parser.parse_args()
 
     global DEBUG
 
     # update (or not) so that correct revision of feeds/profiles is used
-    update_feeds_profiles(args.k)
+    update_feeds_profiles(args.keep)
 
-    if args.c:
+    if args.debug:
+        DEBUG = True
+
+    if args.clean:
         delete_log()
         quit(0)
 
-    if args.d:
-        DEBUG = True
-
-    if args.l:
-        if args.l == [None]:
-            args.l = "all"
-        handle_list_command(args.l)
+    if args.list:
+        if args.list == [None]:
+            args.list = "all"
+        handle_list_command(args.list)
         quit(0)
 
-    profile_arg = args.p or args.profile
-    if profile_arg:
-        profile = merge_profiles(profile_arg)
-        return profile, args.k
-
-    if args.s:
-        handle_search(args.s)
+    if args.search:
+        handle_search(args.search)
         quit(0)
 
+    profiles = args.profiles or args.profile_arg
+    if profiles:
+        profile = merge_profiles(profiles)
+        return profile, args.keep
+    else:
+        return None, args.keep
 
 def update_feeds_profiles(keep_profiles):
     # TODO: add check here whether git -C feeds/profiles rev-parse HEAD matches feeds.conf.io
@@ -490,7 +508,7 @@ def update_feeds_profiles(keep_profiles):
 #### main ####
 if __name__ == "__main__":
     profile, keep = parse_command_line()
-    if not profile:
+    if profile is None:
         print("Please specify one or more profiles")
         quit(0)
 
