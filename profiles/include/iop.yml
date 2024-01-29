@@ -18,6 +18,7 @@ packages:
   - decollector
   - map-agent
   - map-controller
+  - libdpp
   # Network #
   - hostmngr
   - netmode
@@ -225,6 +226,8 @@ diffconfig: |
 
   # Multi-AP #
   CONFIG_IEEE1905_CMDU_SA_IS_ALMAC=y
+  CONFIG_AGENT_USE_LIBDPP=y
+  CONFIG_CONTROLLER_USE_LIBDPP=y
   
   ############
   # BusyBox #
