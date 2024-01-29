@@ -10,7 +10,6 @@ feeds:
 packages:
   # EasySoC HAL #
   - libwifi
-  - ethmngr
   - qosmngr
   - wifimngr
   # Multi-AP #
