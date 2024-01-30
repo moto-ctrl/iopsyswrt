@@ -3,7 +3,7 @@ description: IOPSYS
 feeds:
   - name: iopsys
     uri: https://dev.iopsys.eu/feed/iopsys.git
-    revision: cc61f8ab1fc5ad4e93fdfe86f28cead72582bdb1
+    revision: d59793c752549784bff30a3a8732aaa40caeef30
   - name: targets
     uri: https://dev.iopsys.eu/feed/targets.git
     revision: 348b492211eb9e06225693bd45d5cff4d53e9cfe
@@ -24,6 +24,7 @@ packages:
   - netmode
   - urlfilter
   - ssdpd
+  - testnet
   # System #
   - questd
   - rulengd
