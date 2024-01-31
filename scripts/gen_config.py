@@ -399,14 +399,22 @@ def create_device_config(profile):
     """)
     return config_output
 
-def create_package_config(profile, config_output):
-    iowrt_version = (
-        check_output("git describe --always --dirty --tags "
-                    "--match '[0-9].*.*' --match '[0-9][0-9].*.*' | tr 'A-Z' 'a-z'",
-                    shell=True, text=True).strip()
-    )
-    config_output += f"CONFIG_TARGET_VERSION=\"{iowrt_version}\"\n"
-    config_output += f"CONFIG_VERSION_CODE=\"{iowrt_version}\"\n"
+def create_package_config(profile, config_output, version, version_suffix):
+    if version:
+        # user supplied version will be used
+        ver = version
+    else:
+        # git version will be used
+        ver = (
+            check_output("git describe --always --dirty --tags "
+                        "--match '[0-9].*.*' --match '[0-9][0-9].*.*' | tr 'A-Z' 'a-z'",
+                        shell=True, text=True).strip()
+        )
+
+    if version_suffix:
+        ver = ver + "-" + version_suffix
+    config_output += f"CONFIG_TARGET_VERSION=\"{ver}\"\n"
+    config_output += f"CONFIG_VERSION_CODE=\"{ver}\"\n"
 
     if is_git_ssh_dir():
         # Rewrite url to clone with ssh instead of http
@@ -431,6 +439,8 @@ def parse_command_line():
     parser.add_argument("-c", "--clean", action="store_true", help="clean old log files", dest="clean")
     parser.add_argument("-d", "--debug", action="store_true", help="add debug info to log files", dest="debug")
     parser.add_argument("-k", "--keep", action="store_true", help="keep the current feeds", dest="keep")
+    parser.add_argument("--version", type=str, help="Version string in image name", dest="version")
+    parser.add_argument("--version-suffix", type=str, help="Version suffix string in image name", dest="version_suffix")
     #Use mutually exclusive group for -l, -p and -s options
     group.add_argument(
         "-l",
@@ -487,9 +497,9 @@ def parse_command_line():
     profiles = args.profiles or args.profile_arg
     if profiles:
         profile = merge_profiles(profiles)
-        return profile, args.keep
+        return profile, args
     else:
-        return None, args.keep
+        return None, args
 
 def update_feeds_profiles(keep_profiles):
     # TODO: add check here whether git -C feeds/profiles rev-parse HEAD matches feeds.conf.io
@@ -507,7 +517,8 @@ def update_feeds_profiles(keep_profiles):
 
 #### main ####
 if __name__ == "__main__":
-    profile, keep = parse_command_line()
+    profile, args = parse_command_line()
+
     if profile is None:
         print("Please specify one or more profiles")
         quit(0)
@@ -521,9 +532,10 @@ if __name__ == "__main__":
 
     clean_tree()
     setup_feeds(profile)
-    update_and_install_packages(profile, keep)
+    update_and_install_packages(profile, args.keep)
     config_output = create_device_config(profile)
-    create_package_config(profile, config_output)
+    create_package_config(profile, config_output, args.version, args.version_suffix)
+
     print("Running make defconfig")
     make_defconfig = ["make", "defconfig"]
     result = run_command(make_defconfig)
