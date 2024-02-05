@@ -1,12 +1,11 @@
 FROM ubuntu:20.04
+ENV TZ=UTC
+ENV DEBIAN_FRONTEND=noninteractive
+
+
 
 # Install prerequisites for the "iop" script and iopsys-taas
-ENV TZ=UTC
-
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
-    echo $TZ > /etc/timezone
-
-RUN DEBIAN_FRONTEND=noninteractive dpkg --add-architecture i386 && \
+RUN dpkg --add-architecture i386 && \
     apt-get -y update && \
     apt-get -y install \
         locales \
@@ -17,10 +16,9 @@ RUN DEBIAN_FRONTEND=noninteractive dpkg --add-architecture i386 && \
         curl \
         gnupg \
         sshpass \
-        tzdata \
         trickle \
-        python3-mako \
         python3-pip \
+        python3-mako \
         python3-yaml && \
     rm -rf /var/lib/apt/lists/*
 
