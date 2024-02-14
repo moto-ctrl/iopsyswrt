@@ -3,4 +3,4 @@ description: shsw
 feeds:
   - name: shsw
     uri: https://dev.iopsys.eu/feed/shsw
-    revision:  f9b44beae056f97539e8566841b81e6651dfebe9
+    revision:  208cf57a4f1e16aa09d6de0e366231c2918c516e
