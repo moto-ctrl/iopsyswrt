@@ -1,0 +1,498 @@
+#!/usr/bin/env python3
+import argparse
+import itertools
+import logging
+import operator
+import os
+import re
+import subprocess
+import sys
+from collections import namedtuple, defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import List, MutableSequence, Sequence
+
+import yaml
+
+FEEDS_NOT_USING_DEFAULT_BRANCH = ["airoha"]
+FEEDS_CONF = Path("feeds.conf.io")
+PROFILE_DIR = Path("profiles")
+FEEDS_DIR = Path("feeds")
+FeedCliArg = namedtuple('FeedCliArg', ['name', 'git_ref'], defaults=[None])
+GIT_ABBREV = 12  # Linux kernel recommendation, should be enough for our repo as well.
+
+# In order to not accidentally leak information from commit message, only allow detailed summaries for certain feeds.
+FEEDS_WITH_DETAILED_COMMIT_MESSAGE_ALLOWED = [
+    "airoha",
+    "broadcom",
+    "qualcomm",
+    "mediatek",
+
+    "iopsys",
+    "targets",
+
+    "openwrt_core",
+    "openwrt_luci",
+    "openwrt_packages",
+    "openwrt_routing",
+    "openwrt_telephony",
+]
+
+
+class SetFeedRevError(Exception):
+    pass
+
+
+@dataclass(order=True)
+class Feed:
+    name: str
+    url: str
+    commitref: str
+    file: Path
+    line_number: int = None
+    type: str = None
+    flags: str = None
+
+    @property
+    def repo_path(self):
+        return FEEDS_DIR / self.name
+
+    def resolve_remote_commitref(self, commitref: str):
+        """
+        resolve git symbolic-ref to explicit commit object hash
+        :param commitref:  branch, tag, abbreviated or full commit ref
+        :return: full commit hash
+        """
+        if not self.repo_path.exists():
+            # TODO: sparse clone/checkout feed automatically to some temp dir to get info
+            raise SetFeedRevError(
+                f"Feed {self.repo_path} does not exist. Run ./iop genconfig with appropriate config.")
+        # we do not know whether commitref is a branch, tag, abbrev commit or full commit
+        # let's try to fetch everything first (to ensure we have the latest)
+        try:
+            subprocess.check_call(
+                ["git", "-C", self.repo_path,
+                 "fetch", "--quiet", "origin"])
+        except subprocess.CalledProcessError:
+            raise SetFeedRevError(
+                f"{self.name}: Could not fetch from remote repo in feed. Check connection and permissions.")
+        # favour remote branch name in resolution to get head of branch
+        try:
+            resolved_commitref = subprocess.check_output(
+                ["git", "-C", self.repo_path,
+                 "rev-parse",
+                 "--verify",
+                 "--quiet",
+                 "--end-of-options",
+                 "origin/" + commitref + "^{commit}"]).strip()
+        except subprocess.CalledProcessError:
+            # try to resolve normally without remote in case the branch only exists locally
+            try:
+                resolved_commitref = subprocess.check_output(
+                    ["git", "-C", self.repo_path,
+                     "rev-parse",
+                     "--verify",
+                     "--quiet",
+                     "--end-of-options",
+                     commitref + "^{commit}"]).strip()
+            except subprocess.CalledProcessError:
+                raise SetFeedRevError(
+                    f"{self.name}: Could not resolve commitref {commitref} in {self.repo_path}.")
+        # but always check whether commit is actually present on the remote
+        # use git fetch instead of git branch --contains to account for deletes
+        # on the remote not reflected locally
+        # Using --prune together with git branch -r --contains would be destructive, so use git fetch instead.
+        try:
+            subprocess.check_call(["git", "-C", self.repo_path,
+                                   "fetch",
+                                   "--quiet",
+                                   "--refetch", # even if we have locally, check that server has it
+                                   "--dry-run", # we already got it, no need to fetch again
+                                   "origin",
+                                   resolved_commitref])
+        except subprocess.CalledProcessError:
+            raise SetFeedRevError(
+                f"{self.name}: Failed check whether commit {resolved_commitref} (resolved from {commitref} is pushed." +
+                "Check whether commit is available on the remote.")
+
+        return resolved_commitref.decode("utf-8")
+
+    def get_replacement_for_new_commitref(self, new_commitref: str):
+        return self.file, SearchReplace(self.line_number, self.commitref, new_commitref)
+
+    def get_log_fragment_for_commit_message(self, new_commitref) -> str:
+        if self.name in FEEDS_WITH_DETAILED_COMMIT_MESSAGE_ALLOWED:
+            header = f"{self.name} {self.commitref[:GIT_ABBREV]}..{new_commitref[:GIT_ABBREV]}"
+            header = f'{header}\n{"=" * len(header)}\n\n'
+            git_log = subprocess.check_output(["git", "-C", self.repo_path,
+                                               "log",
+                                               "--oneline",
+                                               "--no-decorate",
+                                               "--graph",
+                                               f"{self.commitref}..{new_commitref}"],
+                                              encoding="utf-8")
+            log = header + git_log
+        else:
+            log = ""
+            logging.info(f"{self.name}: Not putting detailed log in commit message")
+        return log
+
+
+@dataclass
+class SearchReplace:
+    line_number: int
+    search: str
+    replace: str
+
+
+FeedToNewCommitRef = namedtuple("FeedToNewCommitRef", ['feed', 'new_commitref'])
+
+
+class PreparedFileModification:
+    """
+    Wrapper for a modified file with updated feed-reference.
+
+    While parsing feeds.conf and modifying a specific line is easy, modifying a YAML file
+    while retaining existing indentation and comments is not.
+
+    For this reason, we do a dumb search and replace and hope for the best, which will hopefully be good enough.
+    The odds of identical git commit hashes appearing in different feeds is unlikely or not a scenario
+    that we can imagine any use case for.
+    """
+
+    def __init__(self, work_dir: str, filename: str, replacements: List[SearchReplace]):
+        self.workdir = Path(work_dir)
+        self.filename = self.workdir / filename
+        self.tempfile = NamedTemporaryFile(dir=self.workdir / "tmp", mode="w", encoding="utf-8")
+        self.committed = False
+        self._replace(replacements)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        logging.error(f"{exc_type}, {exc_val}, {exc_tb}")
+        self.discard()
+
+    def discard(self):
+        self.tempfile.close()
+        Path(self.tempfile.name).unlink(missing_ok=True)
+
+    def commit(self):
+        Path(self.tempfile.name).rename(self.filename)
+        self.tempfile.close()
+        self.committed = True
+
+    @staticmethod
+    def _create_line_number_to_replacements(replacements: List[SearchReplace]):
+        """
+        Creates a special defaultdict that returns a list of replacements for each line
+        Generic search-replace-pairs that apply to all line numbers (line_number is None) handled transparently, i.e.
+        both the generic and non-generic replacements are available for each line_number.
+        :param replacements: list of (line_number, search, replace), where line_number can be None
+        :return: a defaultdict with a list of (search, replace) for each given line
+        """
+        line_number_to_replacements = defaultdict(list)
+        for sr in replacements:
+            line_number_to_replacements[sr.line_number].append((sr.search, sr.replace))
+        # add non-line-number-specific replacements to specific lines as well
+        generic_replacements = line_number_to_replacements[None]
+        if generic_replacements:
+            for (line_number, search_replace_list) in line_number_to_replacements.items():
+                if line_number is not None:
+                    line_number_to_replacements[line_number].extend(generic_replacements)
+        line_number_to_replacements.default_factory = lambda: generic_replacements
+        return line_number_to_replacements
+
+    def _replace(self, replacements: List[SearchReplace]):
+        line_number_to_replacements = self._create_line_number_to_replacements(replacements)
+        with open(self.filename) as input_lines:
+            for line_number, input_line in enumerate(input_lines, 1):
+                output_line = input_line
+                for (search, replace) in line_number_to_replacements[line_number]:
+                    output_line = input_line.replace(search, replace)
+                    if output_line != input_line:
+                        logging.info(f"{self.filename}:{line_number}:    Original line: {input_line[:-1]}")
+                        logging.info(f"{self.filename}:{line_number}: Replacement line: {output_line[:-1]}")
+                self.tempfile.write(output_line)
+
+
+def get_current_branch():
+    default_branch = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"]).strip()
+    if default_branch in (b"", b"HEAD"):
+        return None
+    return default_branch.decode("utf-8")
+
+
+def validate_feed_cli_args(feed_cli_args: list, branch_required, feeds_not_using_default_branch):
+    errors = [f"Feed {f.name} always requires an explicit git commitref." for f in feed_cli_args if
+              not f.git_ref and f.name in feeds_not_using_default_branch]
+    if branch_required:
+        feeds_without_ref = ", ".join([f.name for f in feed_cli_args if not f.git_ref])
+        if feeds_without_ref:
+            errors.append(
+                f"When working with detached HEAD, a git commitref is required, missing for: {feeds_without_ref}.")
+    return errors
+
+
+FEEDS_CONF_RE = re.compile(r""" # taken from ./scripts/feeds
+                                ^src-(?P<type>[\w\-]+)
+                                (?P<flags>(?:\s+--\w+(?:=\S+)?)*)
+                                \s+
+                                (?P<name>\w+)
+                                (?:\s+((?P<url>\S+)\^(?P<commitref>\S+)))?
+                                $""",
+                           re.VERBOSE)
+
+
+def get_feeds_from_feeds_conf() -> List[Feed]:
+    feeds = []
+    with open(FEEDS_CONF) as feed_lines:
+        for line_number, feed_line in enumerate(feed_lines, 1):
+            match = FEEDS_CONF_RE.match(feed_line)
+            if not match:
+                logging.warning(f"Ignoring line {FEEDS_CONF}:{line_number}:{feed_line}")
+                continue
+            feeds.append(Feed(file=FEEDS_CONF, line_number=line_number, **match.groupdict()))
+
+    return feeds
+
+
+def get_feeds_from_yaml() -> List[Feed]:
+    feeds = []
+    for root, dirs, filenames in PROFILE_DIR.walk(on_error=logging.warning):
+        for filename in filenames:
+            if filename.endswith('.yml'):
+                yaml_filename = Path(root, filename)
+                with open(yaml_filename) as file:
+                    profile_data = yaml.safe_load(file)
+                    feeds.extend(
+                        (Feed(
+                            file=yaml_filename,
+                            name=f["name"],
+                            url=f["uri"],
+                            commitref=f['revision']
+                        ) for f in
+                            profile_data.get("feeds", [])
+                        )
+                    )
+    return feeds
+
+
+def get_feeds() -> MutableSequence[Feed]:
+    return get_feeds_from_feeds_conf() + get_feeds_from_yaml()
+
+
+def generate_work(feed_cli_args, feeds: MutableSequence[Feed]) -> MutableSequence[FeedToNewCommitRef]:
+    # TODO: assert that feed_name exists only once or deduplicate with last one winning
+    feed_name_to_feed = {f.name: f for f in feeds}
+    try:
+        work = [FeedToNewCommitRef(feed_name_to_feed[name], new_commitref) for name, new_commitref in feed_cli_args]
+    except KeyError as e:
+        raise KeyError(f"Could not find feed {e.args[0]}")
+    work.sort()
+    return work
+
+
+def resolve_commitrefs(work: Sequence[FeedToNewCommitRef], default_branch: str) -> MutableSequence[FeedToNewCommitRef]:
+    resolved_work = [FeedToNewCommitRef(feed, feed.resolve_remote_commitref(new_commitref or default_branch)) for
+                     feed, new_commitref in work]
+    return resolved_work
+
+
+def sanity_check_resolved_commitref(feed: Feed, new_commitref):
+    subprocess.call(["git", "-C", feed.repo_path, "merge-base", "--is-ancestor", feed.commitref, new_commitref])
+    if new_commitref == feed.commitref:
+        raise SetFeedRevError(f"{feed.name}: Already set to requested commit.")
+    elif subprocess.call(["git", "-C", feed.repo_path, "merge-base", "--is-ancestor", feed.commitref, new_commitref]):
+        raise SetFeedRevError(
+            f"{feed.name}: Refusing to rewind to an earlier commit. Use git revert or do your changes manually.")
+    elif not subprocess.call(
+            ["git", "-C", feed.repo_path, "merge-base", "--is-ancestor", new_commitref, feed.commitref]):
+        raise SetFeedRevError(
+            f"{feed.name}: Current and new commit do not seem to share any history. " +
+            "If you REALLY (!!!) know what you are doing, do your changes manually.")
+
+
+def ensure_work_goes_forward_in_history(work: MutableSequence[FeedToNewCommitRef]):
+    for feed, new_commitref in work:
+        sanity_check_resolved_commitref(feed, new_commitref)
+
+
+def update_commitrefs(work: Sequence[FeedToNewCommitRef], work_dir='.'):
+    replacements = [feed.get_replacement_for_new_commitref(new_commitref) for feed, new_commitref in work]
+    get_filename = operator.itemgetter(0)
+    replacements.sort(key=get_filename)
+    file_modifications = {}
+    try:
+        # Prepare modifications first in temp files, then write them all in one go
+        for filename, replacement_iterator in itertools.groupby(replacements, key=get_filename):
+            per_file_replacements = [sr for filename, sr in replacement_iterator]
+            logging.debug(f"{filename}: Replacements to be done: {per_file_replacements}")
+            file_modifications[filename] = PreparedFileModification(work_dir, filename, per_file_replacements)
+        logging.info(f"Writing new files {list(file_modifications.keys())}")
+        for prepared_file_modification in file_modifications.values():
+            prepared_file_modification.commit()
+    except Exception as e:
+        logging.error(e)
+    finally:
+        for prepared_file_modification in file_modifications.values():
+            prepared_file_modification.discard()
+
+
+def create_commit_message(work: Sequence[FeedToNewCommitRef]) -> NamedTemporaryFile:
+    commit_subject = "Update feed "
+    summary = []
+    if len(work) > 1:
+        commit_subject = "Update feeds "
+        summary = [f"* {feed.name}: {feed.commitref[:GIT_ABBREV]}..{new_commitref[:GIT_ABBREV]}"
+                   for feed, new_commitref in work] + [""]
+    commit_subject += ', '.join([feed.name for feed, _ in work])
+    commit_msg_lines = [commit_subject, '', *summary]
+    commit_msg_lines.extend((feed.get_log_fragment_for_commit_message(new_commitref) for feed, new_commitref in work))
+
+    file = NamedTemporaryFile(mode="w",
+                              encoding="utf-8",
+                              prefix="commit-msg",
+                              dir="tmp/",
+                              delete=True,
+                              delete_on_close=False)
+    print(*commit_msg_lines, sep="\n", end="\n", file=file)
+    # file.close()
+    # FIXME: __enter__ does some IO on the closed file when used with context manager
+    return file
+
+
+def git_ops(work: Sequence[FeedToNewCommitRef], stage=False, commit=False, push=False, remote="origin", gitlab_mr=False,
+            mr_target_branch=None):
+    modified_files = set((feed.file for feed, new_commitref in work))
+    if stage:
+        subprocess.check_call(["git", "add", *modified_files])
+        logging.info(f"Successfully staged {modified_files}.")
+    if commit:
+        if gitlab_mr:
+            user = os.getlogin()
+            new_rev_string = "-".join((f"{feed.name}-{new_commitref[:GIT_ABBREV]}" for feed, new_commitref in work))
+            mr_branch_name = f"{user}-feeds-rev-{new_rev_string}"
+            # in the unlikely event of the branch already existing we will raise an exception for now
+            subprocess.check_call(["git", "switch", "-c", mr_branch_name])
+        with create_commit_message(work) as commit_message_file:
+            commit_message_file.close()
+            subprocess.check_call(["git", "commit", "--quiet", "-F", commit_message_file.name])
+            logging.debug("Commit successful")
+            subprocess.check_call(["git", "--no-pager", "show", "--stat", "HEAD"])
+
+    if gitlab_mr and push:
+        logging.debug("Going to push GitLab MR")
+        mr_target_branch_args = []
+        if mr_target_branch:
+            mr_target_branch_args = ["-o", f"merge_request.target={mr_target_branch}"]
+        subprocess.check_call([
+            "git", "push",
+            "--quiet",
+            "-o", "merge_request.create",
+            "-o", "merge_request.remove_source_branch",
+            *mr_target_branch_args,
+            "--set-upstream",
+            remote])
+        logging.debug("GitLab MR Push successful")
+    elif push:
+        logging.debug("Going to push")
+        subprocess.check_call(["git", "push", "--quiet", remote])
+        logging.debug("Push successful")
+
+
+@dataclass
+class CliArgs:
+    stage: bool
+    commit: bool
+    push: bool
+    push_remote: str
+    mr: bool
+    mr_target_branch: str
+    feed_commit_args: List[str]
+
+
+def parse_args(args, current_branch=None):
+    parser = argparse.ArgumentParser(
+        prog="./iop set-feed-rev",
+        description="Update feed commit references in feeds.conf.io and profiles")
+    parser.add_argument("--stage", action="store_true", default=True,
+                        help="stage changes via git add")
+    parser.add_argument("--commit", action="store_true", default=True,
+                        help="commit changes via git commit, implies stage (default)")
+    parser.add_argument("--push", action="store_true",
+                        help="push changes to remote, implies --commit")
+    parser.add_argument("--push-remote", type=str,
+                        help="when used with --push or --mr, the remote to push to")
+    parser.add_argument("--mr", action="store_true",
+                        help="push and create GitLab MR, implies --push")
+    parser.add_argument("--mr-target", type=str,
+                        help="target-branch for MR")
+    parser.add_argument("FEED_COMMITREF", nargs='+',
+                        help="feedname with optional git commit reference in the form FEED[:commitref],"
+                             "e.g. iopsys, iopsys:devel or iopsys:dead1234. Symbolic references are resolved on the remote first, local second.", )
+
+    parsed_args = parser.parse_args(args)
+    return CliArgs(
+        stage=parsed_args.stage or parsed_args.commit,
+        commit=parsed_args.commit,
+        push=bool(parsed_args.push) or bool(parsed_args.mr),
+        push_remote=parsed_args.push_remote or "origin",
+        mr=parsed_args.mr,
+        mr_target_branch=(parsed_args.mr_target or current_branch),
+        feed_commit_args=parsed_args.FEED_COMMITREF
+    )
+
+
+def main(args):
+    logging.basicConfig(level=logging.INFO)
+    if not args:
+        logging.error(
+            "One or more feeds need to provided in the form <feed_name>[:<commitref>], e.g. iopsys or iopsys:devel.")
+        logging.error("See --help for details.")
+        return 1
+    current_branch = get_current_branch()
+    cli_args = parse_args(args, current_branch=current_branch or "")
+    if cli_args.push and not current_branch and not cli_args.mr:
+        logging.error("Cannot push when working with detached HEAD.")
+        return 1
+
+    if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"]):
+        logging.error("This script has to be run from a clean working directory. Check git status.")
+        return 1
+    feed_cli_args = [FeedCliArg(*arg.split(':')) for arg in cli_args.feed_commit_args]
+    errors = validate_feed_cli_args(feed_cli_args, not current_branch, FEEDS_NOT_USING_DEFAULT_BRANCH)
+    if errors:
+        for error in errors:
+            logging.error(error)
+        return 1
+    feeds = get_feeds()
+
+    work = generate_work(feed_cli_args, feeds)
+    work_with_resolved_commitrefs = resolve_commitrefs(work, current_branch)
+    ensure_work_goes_forward_in_history(work_with_resolved_commitrefs)
+
+    update_commitrefs(work_with_resolved_commitrefs)
+    git_ops(
+        work_with_resolved_commitrefs,
+        stage=cli_args.stage,
+        commit=cli_args.commit,
+        push=cli_args.push,
+        remote=cli_args.push_remote,
+        gitlab_mr=cli_args.mr,
+        mr_target_branch=cli_args.mr_target_branch,
+    )
+    logging.info("Success.")
+    logging.info(
+        "Remember to run ./iop genconfig to update/install your local feed-repositories with the new revisions.")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except SetFeedRevError as e:
+        logging.error(e)
+        sys.exit(1)

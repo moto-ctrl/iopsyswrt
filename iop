@@ -475,6 +475,12 @@ function feeds_update {
 
 register_command "feeds_update" "Compatibility function only"
 
+function set-feed-rev() {
+    ./scripts/set-feed-rev "$@"
+}
+
+register_command "set-feed-rev" "Update feeds revisions in feeds.conf.io and profiles"
+
 if [ -z $arg ] || [ $arg == "--help" ]; then
     printf "Usage: iop <command> [<args>]\n\n"
     dump_commands
