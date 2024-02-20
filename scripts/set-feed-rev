@@ -107,8 +107,8 @@ class Feed:
             subprocess.check_call(["git", "-C", self.repo_path,
                                    "fetch",
                                    "--quiet",
-                                   "--refetch", # even if we have locally, check that server has it
-                                   "--dry-run", # we already got it, no need to fetch again
+                                   "--refetch",  # even if we have locally, check that server has it
+                                   "--dry-run",  # we already got it, no need to fetch again
                                    "origin",
                                    resolved_commitref])
         except subprocess.CalledProcessError:
