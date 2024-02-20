@@ -261,22 +261,19 @@ def get_feeds_from_feeds_conf() -> List[Feed]:
 
 def get_feeds_from_yaml() -> List[Feed]:
     feeds = []
-    for root, dirs, filenames in PROFILE_DIR.walk(on_error=logging.warning):
-        for filename in filenames:
-            if filename.endswith('.yml'):
-                yaml_filename = Path(root, filename)
-                with open(yaml_filename) as file:
-                    profile_data = yaml.safe_load(file)
-                    feeds.extend(
-                        (Feed(
-                            file=yaml_filename,
-                            name=f["name"],
-                            url=f["uri"],
-                            commitref=f['revision']
-                        ) for f in
-                            profile_data.get("feeds", [])
-                        )
-                    )
+    for filename in PROFILE_DIR.rglob("*.yml"):
+        with open(filename) as file:
+            profile_data = yaml.safe_load(file)
+            feeds.extend(
+                (Feed(
+                    file=filename,
+                    name=f["name"],
+                    url=f["uri"],
+                    commitref=f['revision']
+                ) for f in
+                    profile_data.get("feeds", [])
+                )
+            )
     return feeds
 
 
