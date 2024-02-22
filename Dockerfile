@@ -1,4 +1,23 @@
+FROM ubuntu:20.04 as build-git
+ARG GIT_DEB_GIT_COMMIT=d7922e98fad107e82e2b11c7defecf9f6d89bfb4 # git 2.45.2
+RUN set -x && apt-get -y update && \
+    DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get -y install --no-install-recommends \
+        devscripts \
+        git \
+        equivs \
+    && \
+    git clone https://repo.or.cz/git/debian.git /git-debian && \
+    git -C /git-debian checkout "$GIT_DEB_GIT_COMMIT" && \
+    mk-build-deps -i -t 'apt-get -o Debug::pkgProblemResolver=yes -y' /git-debian/debian/control && \
+    (cd /git-debian && debuild -eDEB_BUILD_OPTIONS="parallel=$(nproc)" -us -uc -b)
+RUN ls /git-debian
+
 FROM ubuntu:20.04
+COPY --from=build-git /git_*_*.deb /git-man_*_*.deb /tmp/
+RUN apt-get -y update && \
+    apt-get -y install /tmp/git*.deb && \
+    rm -rf /var/lib/apt/lists/* && \
+    rm -rf /tmp/git*.deb
 
 # Install prerequisites for the "iop" script and iopsys-taas
 RUN dpkg --add-architecture i386 && \
