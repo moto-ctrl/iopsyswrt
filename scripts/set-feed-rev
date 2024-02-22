@@ -353,11 +353,9 @@ def create_commit_message(work: Sequence[FeedToNewCommitRef]) -> NamedTemporaryF
                               encoding="utf-8",
                               prefix="commit-msg",
                               dir="tmp/",
-                              delete=True,
-                              delete_on_close=False)
+                              delete=True)
     print(*commit_msg_lines, sep="\n", end="\n", file=file)
-    # file.close()
-    # FIXME: __enter__ does some IO on the closed file when used with context manager
+    file.flush()
     return file
 
 
@@ -375,7 +373,6 @@ def git_ops(work: Sequence[FeedToNewCommitRef], stage=False, commit=False, push=
             # in the unlikely event of the branch already existing we will raise an exception for now
             subprocess.check_call(["git", "switch", "-c", mr_branch_name])
         with create_commit_message(work) as commit_message_file:
-            commit_message_file.close()
             subprocess.check_call(["git", "commit", "--quiet", "-F", commit_message_file.name])
             logging.debug("Commit successful")
             subprocess.check_call(["git", "--no-pager", "show", "--stat", "HEAD"])
