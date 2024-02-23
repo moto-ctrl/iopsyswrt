@@ -337,8 +337,6 @@ def update_commitrefs(work: Sequence[FeedToNewCommitRef], work_dir='.'):
         logging.info(f"Writing new files {list(file_modifications.keys())}")
         for prepared_file_modification in file_modifications.values():
             prepared_file_modification.commit()
-    except Exception as e:
-        logging.error(e)
     finally:
         for prepared_file_modification in file_modifications.values():
             prepared_file_modification.discard()
