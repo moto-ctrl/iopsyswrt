@@ -164,20 +164,26 @@ class PreparedFileModification:
     def __init__(self, work_dir: str, filename: str, replacements: List[SearchReplace]):
         self.workdir = Path(work_dir)
         self.filename = self.workdir / filename
-        self.tempfile = NamedTemporaryFile(dir=self.workdir / "tmp", mode="w", encoding="utf-8")
+        self.tempfile = NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            prefix=self.filename.stem + ".",
+            dir=self.workdir / "tmp",
+            delete=False)
         self.committed = False
+        self.discarded = False
         self._replace(replacements)
 
     def __enter__(self):
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):
-        logging.error(f"{exc_type}, {exc_val}, {exc_tb}")
         self.discard()
 
     def discard(self):
-        self.tempfile.close()
-        Path(self.tempfile.name).unlink(missing_ok=True)
+        if not self.committed and not self.discarded:
+            self.tempfile.close()
+            Path(self.tempfile.name).unlink(missing_ok=True)
 
     def commit(self):
         Path(self.tempfile.name).rename(self.filename)
