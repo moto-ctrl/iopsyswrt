@@ -43,6 +43,7 @@ packages:
   - udpecho-client
   - udpecho-server
   - userinterface
+  - usermngr
   - xmppc
   - timemngr
   - self-diagnostics
