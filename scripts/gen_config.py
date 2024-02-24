@@ -7,7 +7,7 @@
 from os import getenv, listdir, path, makedirs
 from pathlib import Path
 from shutil import rmtree, which
-from subprocess import run, check_output, PIPE
+from subprocess import run, check_output, PIPE, CalledProcessError
 from collections import defaultdict
 import sys
 import yaml
@@ -43,7 +43,11 @@ def die(msg: str):
     sys.exit(1)
 
 def run_command(command):
-    res = run(command, stdout=PIPE, stderr=PIPE, text=True, check=True)
+    try:
+        res = run(command, stdout=PIPE, stderr=PIPE, text=True, check=True)
+    except CalledProcessError as e:
+        print(e.stderr, file=sys.stderr)
+        raise
 
     if DEBUG:
         try:
@@ -168,7 +172,12 @@ def setup_feeds(profile):
 
     # generate feeds.conf
     setup_feeds = ["./scripts/feeds", "setup", "-i", *feeds]
-    result = run(setup_feeds, stdout=PIPE, stderr=PIPE, text=True)
+    try:
+        result = run(setup_feeds, stdout=PIPE, stderr=PIPE, text=True)
+    except CalledProcessError as e:
+        print(e.stderr, file=sys.stderr)
+        raise
+
     if result.returncode:
         die("Error setting up feeds")
 
@@ -179,7 +188,11 @@ def find_feed_directories():
             dev_list_file.write("FEED_DEVICES_DIRS:=\n")
             find_cmd = "find feeds -type f -name .is-feed-devices-dir "\
                         "-printf 'FEED_DEVICES_DIRS+=$(TOPDIR)/%h\n'"
-            result = run(find_cmd, shell=True, stdout=PIPE, text=True)
+            try:
+                result = run(find_cmd, shell=True, stdout=PIPE, text=True)
+            except CalledProcessError as e:
+                print(e.stderr, file=sys.stderr)
+                raise
             dev_list_file.write(result.stdout)
     except Exception as e:
         print(f"An error occurred when opening target/linux/feed-devices/feed-devices-list.mk: {e}")
@@ -377,10 +390,13 @@ def update_and_install_packages(profile, keep_feeds):
         if result.returncode:
             die("Error installing packages")
 
-    if profile.get("external_target", False):
-        if run(["./scripts/feeds", "install", profile["target"]]).returncode:
-            die(f"Error installing external target {profile['target']}")
-
+    try:
+        if profile.get("external_target", False):
+            if run(["./scripts/feeds", "install", profile["target"]]).returncode:
+                die(f"Error installing external target {profile['target']}")
+    except CalledProcessError as e:
+        print(e.stderr, file=sys.stderr)
+        raise
 
 def create_device_config(profile):
     config_output = ""
@@ -523,8 +539,12 @@ if __name__ == "__main__":
         print("Please specify one or more profiles")
         quit(0)
 
-    if run(["rm", "-rf", "package/feeds"]).returncode:
-        die("Failed to delete old feeds")
+    try:
+        if run(["rm", "-rf", "package/feeds"]).returncode:
+            die("Failed to delete old feeds")
+    except CalledProcessError as e:
+        print(e.stderr, file=sys.stderr)
+        raise
 
     print("Using the following profiles:")
     for d in profile.get("description"):
