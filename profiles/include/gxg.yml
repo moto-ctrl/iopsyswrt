@@ -3,6 +3,6 @@ description: gxg
 external_target: gxg
 feeds:
   - name: gxg
-    uri: https://dev.iopsys.eu/feed/hogu.git
+    uri: https://dev.iopsys.eu/feed/gxg.git
     revision: f7f936a672a5f9fe59c89712dfe3ff0bf0207e34
 #diffconfig: |
