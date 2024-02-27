@@ -367,14 +367,18 @@ def create_commit_message(work: Sequence[FeedToNewCommitRef]) -> NamedTemporaryF
 def git_ops(work: Sequence[FeedToNewCommitRef], stage=False, commit=False, push=False, remote="origin", gitlab_mr=False,
             mr_target_branch=None):
     modified_files = set((feed.file for feed, new_commitref in work))
+
+    if gitlab_mr:
+        user = getuser()
+        new_rev_string = "-".join((f"{feed.name}-{new_commitref[:GIT_ABBREV]}" for feed, new_commitref in work))
+        mr_branch_name = f"{user}-feeds-rev-{new_rev_string}"
+
     if stage:
         subprocess.check_call(["git", "add", *modified_files])
         logging.info(f"Successfully staged {modified_files}.")
+
     if commit:
         if gitlab_mr:
-            user = getuser()
-            new_rev_string = "-".join((f"{feed.name}-{new_commitref[:GIT_ABBREV]}" for feed, new_commitref in work))
-            mr_branch_name = f"{user}-feeds-rev-{new_rev_string}"
             # in the unlikely event of the branch already existing we will raise an exception for now
             subprocess.check_call(["git", "switch", "-c", mr_branch_name])
         with create_commit_message(work) as commit_message_file:
@@ -394,7 +398,8 @@ def git_ops(work: Sequence[FeedToNewCommitRef], stage=False, commit=False, push=
             "-o", "merge_request.remove_source_branch",
             *mr_target_branch_args,
             "--set-upstream",
-            remote])
+            remote,
+            mr_branch_name])
         logging.debug("GitLab MR Push successful")
     elif push:
         logging.debug("Going to push")
