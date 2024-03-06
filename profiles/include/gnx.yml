@@ -3,4 +3,6 @@ description: gnx
 feeds:
   - name: gnx
     uri: https://dev.iopsys.eu/feed/gnx
-    revision:  00450ee8c9c709b3dd8b93457987067331f82bb1
+    revision:  ba33563625d3035e30fb8bbb8cad9136d0fd5d13
+packages:
+  - easywifi
