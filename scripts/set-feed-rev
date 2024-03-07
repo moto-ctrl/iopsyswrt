@@ -112,10 +112,18 @@ class Feed:
                                    "--dry-run",  # we already got it, no need to fetch again
                                    "origin",
                                    resolved_commitref])
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as e:
+            # git fetch --refetch has been introduced in git 2.36.0.
+            # Instead of fragile screen-scraping of git-version somewhere else,
+            # just advise users to check git-version in case something goes wrong.
+            extra_info = ""
+            if e.returncode == 129:
+                # 128 when reference is not available on the remote (but probably also in other situations?)
+                # 129 when the --refetch argument in git 2.25.1 (but probably also in other situations?)
+                extra_info = " Also ensure that your git version is greater than 2.36.0."
             raise SetFeedRevError(
-                f"{self.name}: Failed check whether commit {resolved_commitref} (resolved from {commitref} is pushed." +
-                "Check whether commit is available on the remote.")
+                f"{self.name}: Failed check whether commit {resolved_commitref} (resolved from {commitref}) is available on the remote. " +
+                f"Check whether it is available on the remote.{extra_info}")
 
         return resolved_commitref.decode("utf-8")
 
