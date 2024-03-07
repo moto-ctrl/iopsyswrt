@@ -31,7 +31,6 @@ packages:
   # TR-x69 #
   - libbbfdm
   - bbfdmd
-  - uspd
   - icwmp
   - obuspa
   - obudpst
@@ -46,6 +45,7 @@ packages:
   - usermngr
   - xmppc
   - timemngr
+  - ddnsmngr
   - self-diagnostics
   # WebGUI #
   - sulu
@@ -76,7 +76,6 @@ packages:
   - xl2tpd
   # Services #
   - atftpd
-  - ddns-scripts
   - dnsmasq
   - firewall
   - miniupnpd-iptables
