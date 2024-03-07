@@ -163,7 +163,6 @@ diffconfig: |
 
   # Image #
   CONFIG_TARGET_CUSTOMER="IOPSYS"
-  CONFIG_TARGET_ROOTFS_TARGZ=y
 
   # Although UBIFS and EXT4 images work on all non-secure-boot devices,
   # squashfs is the only officially supported rootfs filesystem.
