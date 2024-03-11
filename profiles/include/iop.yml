@@ -89,6 +89,7 @@ packages:
   - vsftpd-tls
   - rdnssd
   - port-trigger
+  - sshmngr
   # Tools and Utilities #
   - curl
   - libcurl
@@ -321,3 +322,4 @@ diffconfig: |
   # CONFIG_BUSYBOX_CONFIG_PING is not set
   # CONFIG_BUSYBOX_CONFIG_PING6 is not set
   # CONFIG_BUSYBOX_CONFIG_FEATURE_FANCY_PING is not set
+  # CONFIG_PACKAGE_dropbear is not set
