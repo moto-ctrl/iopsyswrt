@@ -93,20 +93,12 @@ define Host/Prepare
 	$(SED) 's/@expr length/@-expr length/' $(HOST_BUILD_DIR)/Makefile
 endef
 
-ifeq ($(CONFIG_TARGET_brcmbca),)
- define Host/Configure
+define Host/Configure
 	env
 	yes '' | $(HOST_KMAKE) oldconfig
 	$(call Host/Configure/all)
 	$(call Host/Configure/post/$(ARCH))
- endef
-else
- define Host/Configure
-	$(HOST_KMAKE) defconfig
-	$(call Host/Configure/all)
-	$(call Host/Configure/post/$(ARCH))
- endef
-endif
+endef
 
 define Host/Compile
 endef
