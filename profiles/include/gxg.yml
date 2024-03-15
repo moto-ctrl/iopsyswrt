@@ -4,5 +4,5 @@ external_target: gxg
 feeds:
   - name: gxg
     uri: https://dev.iopsys.eu/feed/gxg.git
-    revision: 7efe7369bf6908281198b778ffd84840fba88ebe
+    revision: b3f7333b41262de4af9d0d6e8d20d5097d2f2e02
 #diffconfig: |
