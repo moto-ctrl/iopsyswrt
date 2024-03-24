@@ -22,6 +22,7 @@ PKG_CPE_ID:=cpe:/a:valgrind:valgrind
 PKG_FIXUP = autoreconf
 PKG_INSTALL := 1
 PKG_BUILD_PARALLEL := 1
+PKG_FLAGS:=nonshared
 PKG_BUILD_FLAGS:=no-mips16
 PKG_SSP:=0
 
@@ -108,6 +109,12 @@ CONFIGURE_ARGS += \
 	--disable-valgrindtk \
 	--without-included-gettext \
 	--with-pagesize=4 \
+
+ifeq ($(or $(filter y,$(CONFIG_TARGET_brcmbca_bcm963138)),$(filter y,$(CONFIG_TARGET_brcmbca_bcm96846)),$(filter y,$(CONFIG_TARGET_brcmbca_bcm96878))),y)
+CONFIGURE_VARS += \
+	vg_cv_arm_neon_autodetection=no \
+	vg_cv_arm_vfp_autodetection=no
+endif
 
 define Package/valgrind/install
 	$(INSTALL_DIR) $(1)/usr/bin
