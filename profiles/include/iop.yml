@@ -6,7 +6,7 @@ feeds:
     revision: aa98c2fff5ba99e34d4308f43caa115f430cf4dd
   - name: targets
     uri: https://dev.iopsys.eu/feed/targets.git
-    revision: 44708d92f99bffd527cb90cf9cbb604207dbfbb7
+    revision: af8e575c2054ffd88492995de462039c992fccdd
 packages:
   # EasySoC HAL #
   - libwifi
