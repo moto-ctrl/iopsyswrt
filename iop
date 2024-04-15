@@ -104,6 +104,7 @@ python-is-python2
 python3
 python3-cryptography
 python3-distutils
+python3-jsonschema
 rsync
 subversion
 svn-buildpackage
