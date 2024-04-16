@@ -429,7 +429,6 @@ def create_package_config(profile, config_output, version, version_suffix):
 
     if version_suffix:
         ver = ver + "-" + version_suffix
-    config_output += f"CONFIG_TARGET_VERSION=\"{ver}\"\n"
     config_output += f"CONFIG_VERSION_CODE=\"{ver}\"\n"
 
     if is_git_ssh_dir():
