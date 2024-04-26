@@ -112,8 +112,9 @@ def count_err():
     # Open the file, read line-by-line, count occurrences
     with open(log_stderr_file, 'r', encoding="utf-8") as file:
         for line in file:
-            warn += line.lower().count("warning")
-            err += line.lower().count("error")
+            lower_line = line.lower()
+            warn += lower_line.count("warning")
+            err += lower_line.count("error")
     return warn, err
 
 def process_host_dependency(dependency: dict, profile: dict):
@@ -126,8 +127,9 @@ def process_host_dependency(dependency: dict, profile: dict):
             found = True
             break
 
+    diffconfig_list = []
     if found:
-        profile["diffconfig"] += dependency.get("success_diffconfig", "")
+        diffconfig_list.append(dependency.get("success_diffconfig", ""))
     else:
         if "warning" in dependency:
             warnings.append(f"dependency {dependency['name']}: {dependency['warning']}")
@@ -137,9 +139,10 @@ def process_host_dependency(dependency: dict, profile: dict):
             )
 
         if "fallback_diffconfig" in dependency:
-            profile["diffconfig"] += dependency["fallback_diffconfig"]
+            diffconfig_list.append(dependency["fallback_diffconfig"])
         else:
             die("Can't continue without dependency and no `fallback_diffconfig` set")
+    profile["diffconfig"] += "".join(diffconfig_list)
 
 def setup_feeds(profile):
     """Setup feeds"""
@@ -220,11 +223,9 @@ def handle_list_command(mfr_list):
         # Check if the known string was found and translate it
         if known_string_pos >= 0:
             translated_string = associated_mfr[mfr_list[known_string_pos]]
-            mfr_list = (
-                        mfr_list[:known_string_pos] +
-                        translated_string +
-                        mfr_list[known_string_pos + 1 :]
-            )
+            mfr_list = mfr_list[:known_string_pos]
+            mfr_list.extend(translated_string)
+            mfr_list.extend(mfr_list[known_string_pos + 1 :])
     print_devices(mfr_list)
 
 def handle_search(device):
@@ -454,25 +455,29 @@ def update_and_install_packages(profile, keep_feeds):
             die(f"Error installing external target {profile['target']}")
 
 def create_device_config(profile):
-    config_addition = ""
+    config_addition = []
+    target = profile["target"]
+    subtarget = profile["subtarget"]
+
     for device in profile["devices"]:
-        config_addition += textwrap.dedent(f"""\
-            CONFIG_TARGET_DEVICE_{profile["target"]}_{profile["subtarget"]}_DEVICE_{device}=y
-            CONFIG_TARGET_DEVICE_PACKAGES_{profile["target"]}_{profile["subtarget"]}_DEVICE_{device}=""
-        """)
+        config_addition.append(textwrap.dedent(f"""\
+            CONFIG_TARGET_DEVICE_{target}_{subtarget}_DEVICE_{device}=y
+            CONFIG_TARGET_DEVICE_PACKAGES_{target}_{subtarget}_DEVICE_{device}=""
+        """))
     #when building for multiple devices, target and subtarget must be the same
     #so we only add below once
-    config_addition += textwrap.dedent(f"""\
-        CONFIG_TARGET_{profile["target"]}=y
-        CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}=y
-        CONFIG_DEFAULT_TARGET_{profile["target"]}_{profile["subtarget"]}=y
-    """)
+    config_addition.append(textwrap.dedent(f"""\
+        CONFIG_TARGET_{target}=y
+        CONFIG_TARGET_{target}_{subtarget}=y
+        CONFIG_DEFAULT_TARGET_{target}_{subtarget}=y
+    """))
     #add CONFIG_VERSION_PRODUCT when there is one and only one device
     if len(profile["devices"]) == 1:
         CONFIG_VERSION_PRODUCT="{device}"
-    return config_addition
+    return "".join(config_addition)
 
 def create_package_config(profile, cfg_output, version, version_suffix):
+    cfg_output = [cfg_output]
     if version:
         # user supplied version will be used
         ver = version
@@ -486,18 +491,21 @@ def create_package_config(profile, cfg_output, version, version_suffix):
 
     if version_suffix:
         ver = ver + "-" + version_suffix
-    cfg_output += f"CONFIG_VERSION_CODE=\"{ver}\"\n"
+    cfg_output.append(f"CONFIG_VERSION_CODE=\"{ver}\"\n")
 
     if is_git_ssh_dir():
         # Rewrite url to clone with ssh instead of http
-        cfg_output += "CONFIG_GITMIRROR_REWRITE=y\n"
+        cfg_output.append("CONFIG_GITMIRROR_REWRITE=y\n")
 
     for package in profile.get("packages", []):
-        cfg_output += f"CONFIG_PACKAGE_{package}=y\n"
+        cfg_output.append(f"CONFIG_PACKAGE_{package}=y\n")
 
-    cfg_output += f"{profile.get('diffconfig', '')}"
+    # add diffconfig content, ensuring it ends with a newline
+    diff_config = profile.get('diffconfig', '').strip()
+    if diff_config:
+        cfg_output.append(f"{diff_config}\n")
 
-    Path(".config").write_text(cfg_output, encoding="utf-8")
+    Path(".config").write_text("\n".join(cfg_output), encoding="utf-8")
     print("Configuration written to .config")
 
 def parse_command_line():
@@ -628,7 +636,6 @@ def update_feeds_profiles(keep_profiles):
         if run_command(update_feeds).returncode != 0:
             raise RuntimeError("Failed updating feed repo for profiles feed")
 
-
 #### main ####
 if __name__ == "__main__":
     profile_dict, arguments = parse_command_line()
@@ -650,6 +657,8 @@ if __name__ == "__main__":
         update_and_install_packages(profile_dict, arguments.keep)
         config_output = create_device_config(profile_dict)
         create_package_config(profile_dict, config_output, arguments.version, arguments.version_suffix)
+        # store the generated config before defconfig is run (for debug purposes)
+        copy('.config', '.genconfig.config')
         print("Running make defconfig")
         make_defconfig = ["make", "defconfig"]
         result = run_command(make_defconfig)
@@ -660,7 +669,6 @@ if __name__ == "__main__":
                 Path("tmp/image-file").write_text(profile_dict["image"], encoding="utf-8")
     except ValueError as e:
         print(e)
-        #sys.exit(1)
 
     if DEBUG:
         errors = count_err()
