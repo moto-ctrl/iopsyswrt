@@ -19,7 +19,9 @@ import datetime
 import yaml
 
 # Path to profiles
-profile_folder = Path(getenv("PROFILES", "./feeds/profiles")).absolute()
+# Get the PROFILES environment variable; if it's None or empty, use a default string
+profile_paths = getenv("PROFILES", "./feeds/profiles,profiles")
+profile_folders = [path.strip() for path in profile_paths.split(',')]
 
 # Path to feed-devices-list.mk
 feed_devices_list_file = Path(("./target/linux/feed-devices/feed-devices-list.mk")).absolute()
@@ -227,8 +229,9 @@ def handle_list_command(mfr_list):
 
 def handle_search(device):
     """List devices having the given string"""
-    # Get a list of .yml files within the "profiles" directory
-    yml_files = profile_folder.glob('*.yml')
+
+    # Get a list of .yml files within the "profile_folders" directories
+    yml_files = [file for folder in profile_folders for file in Path(folder).glob('*.yml')]
     devices = [f.stem for f in yml_files]
 
     matching_entries = sorted([string for string in devices if device in string])
@@ -245,28 +248,31 @@ def handle_search(device):
 
 def print_devices(mfr_list):
     """Print devices"""
-    # Get a list of .yml files within the "profiles" directory
-    profile_map = Path(profile_folder)  # Update with the actual path to your profiles directory
-    yml_files = list(profile_map.glob('*.yml'))
-
     # Create dictionaries to store "target" and "description" mappings
     target_profile_mapping = defaultdict(list)
     profile_description_mapping = defaultdict(list)
+    yml_files = []
 
-    for file_path in yml_files:
-        profile_name = file_path.stem
+    # Get a list of .yml files from within the "profile_folders" directories
+    for folder in profile_folders:
+        profile_map = Path(folder)
+        yml_files += list(profile_map.glob('*.yml'))
 
-        try:
-            yaml_data = yaml.safe_load(file_path.read_text(encoding='utf-8'))
-            desc = yaml_data.get("description", "No description")
-            # Use "generic" as default if "target" is missing
-            target = yaml_data.get("target", "generic")
-            target_profile_mapping[target].append(profile_name)
-            profile_description_mapping[profile_name].append(desc)
-        except FileNotFoundError as e:
-            print(f"Error processing {file_path.name}: {e}\n")
-        except yaml.YAMLError as e:
-            print(f"Error parsing {file_path.name}: {e}\n")
+        for file_path in yml_files:
+            profile_name = file_path.stem
+
+            try:
+                yaml_data = yaml.safe_load(file_path.read_text(encoding='utf-8'))
+                desc = yaml_data.get("description", "No description")
+                # Use "generic" as default if "target" is missing
+                target = yaml_data.get("target", "generic")
+                target_profile_mapping[target].append(profile_name)
+                profile_description_mapping[profile_name].append(desc)
+            except FileNotFoundError as e:
+                print(f"Error processing {file_path.name}: {e}\n")
+            except yaml.YAMLError as e:
+                print(f"Error parsing {file_path.name}: {e}\n")
+        yml_files.clear()
 
     # Ensures "generic" comes first if present
     sorted_keys = sorted(target_profile_mapping, key=lambda k: (k != "generic", k))
@@ -385,13 +391,16 @@ def load_yaml(yml_file: Path, profile: dict, included_files=None):
 
 def merge_profiles(profiles):
     profile = {"devices": [], "packages": [], "description": [], "diffconfig": "", "feeds": {}}
-
     for profile_name in profiles:
-        profile_filename = (profile_folder / profile_name).with_suffix(".yml")
-        if profile_filename.exists():
-            profile = load_yaml(profile_filename, profile)
-        else:
-            return None
+        for folder in profile_folders:
+            profile_folder = Path(folder)
+            profile_filename = (profile_folder / profile_name).with_suffix(".yml")
+            if profile_filename.exists():
+                profile = load_yaml(profile_filename, profile)
+                profile_loaded = True
+                break
+    if not profile_loaded:
+        return None
     return profile
 
 def update_and_install_packages(profile, keep_feeds):
