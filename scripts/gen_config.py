@@ -450,7 +450,6 @@ def create_device_config(profile):
         config_addition += textwrap.dedent(f"""\
             CONFIG_TARGET_DEVICE_{profile["target"]}_{profile["subtarget"]}_DEVICE_{device}=y
             CONFIG_TARGET_DEVICE_PACKAGES_{profile["target"]}_{profile["subtarget"]}_DEVICE_{device}=""
-            CONFIG_VERSION_PRODUCT="{device}"
         """)
     #when building for multiple devices, target and subtarget must be the same
     #so we only add below once
@@ -459,6 +458,9 @@ def create_device_config(profile):
         CONFIG_TARGET_{profile["target"]}_{profile["subtarget"]}=y
         CONFIG_DEFAULT_TARGET_{profile["target"]}_{profile["subtarget"]}=y
     """)
+    #add CONFIG_VERSION_PRODUCT when there is one and only one device
+    if len(profile["devices"]) == 1:
+        CONFIG_VERSION_PRODUCT="{device}"
     return config_addition
 
 def create_package_config(profile, cfg_output, version, version_suffix):
