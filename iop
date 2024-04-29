@@ -51,7 +51,7 @@ function parse_yaml_feed() {
 # Register bootstrap command that installs other commands from feeds
 function bootstrap {
     cp feeds.conf.io feeds.conf
-    parse_yaml_feed "profiles/include/iop.yml" iopsys >> feeds.conf
+    parse_yaml_feed "profiles/include/iop_feed.yml" iopsys >> feeds.conf
 
     if [ $developer == 1 ]; then
         ./scripts/feeds update -g iopsys profiles || exit 1
