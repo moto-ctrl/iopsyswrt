@@ -473,7 +473,7 @@ def create_device_config(profile):
     """))
     #add CONFIG_VERSION_PRODUCT when there is one and only one device
     if len(profile["devices"]) == 1:
-        CONFIG_VERSION_PRODUCT="{device}"
+        config_addition.append(f'CONFIG_VERSION_PRODUCT="{device}"\n')
     return "".join(config_addition)
 
 def create_package_config(profile, cfg_output, version, version_suffix):
