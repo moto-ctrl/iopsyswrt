@@ -86,6 +86,8 @@ packages:
   - rdnssd
   - firewallmngr
   - sshmngr
+  - fail2ban
+  - syslog-ng
   # Tools and Utilities #
   - curl
   - libcurl
