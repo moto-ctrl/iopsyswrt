@@ -42,6 +42,7 @@ packages:
   - ddnsmngr
   - dhcpmngr
   - self-diagnostics
+  - usbmngr
   # WebGUI #
   - sulu
   # Network #
