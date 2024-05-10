@@ -476,7 +476,7 @@ def create_device_config(profile):
         config_addition.append(f'CONFIG_VERSION_PRODUCT="{device}"\n')
     return "".join(config_addition)
 
-def create_package_config(profile, cfg_output, version, version_suffix):
+def create_package_config(profile, cfg_output, version, version_suffix, version_omci):
     cfg_output = [cfg_output]
     if version:
         # user supplied version will be used
@@ -492,6 +492,9 @@ def create_package_config(profile, cfg_output, version, version_suffix):
     if version_suffix:
         ver = ver + "-" + version_suffix
     cfg_output.append(f"CONFIG_VERSION_CODE=\"{ver}\"\n")
+
+    if version_omci:
+        cfg_output.append(f"CONFIG_VERSION_OMCI=\"{version_omci}\"\n")
 
     if is_git_ssh_dir():
         # Rewrite url to clone with ssh instead of http
@@ -563,6 +566,13 @@ scripts/gen_config bananapi_bpi-r3
         type=str,
         help="version suffix string in image name",
         dest="version_suffix"
+    )
+
+    parser.add_argument(
+        "--version-omci",
+        type=str,
+        help="Image version used for PON OMCI",
+        dest="version_omci"
     )
 
     #Use mutually exclusive group for -l, -p and -s options
@@ -656,7 +666,7 @@ if __name__ == "__main__":
         setup_feeds(profile_dict)
         update_and_install_packages(profile_dict, arguments.keep)
         config_output = create_device_config(profile_dict)
-        create_package_config(profile_dict, config_output, arguments.version, arguments.version_suffix)
+        create_package_config(profile_dict, config_output, arguments.version, arguments.version_suffix, arguments.version_omci)
         # store the generated config before defconfig is run (for debug purposes)
         copy('.config', '.genconfig.config')
         print("Running make defconfig")
