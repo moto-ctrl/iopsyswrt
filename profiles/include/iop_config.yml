@@ -82,7 +82,7 @@ packages:
   - openvpn-openssl
   - vsftpd-tls
   - rdnssd
-  - port-trigger
+  - firewallmngr
   - sshmngr
   # Tools and Utilities #
   - curl
