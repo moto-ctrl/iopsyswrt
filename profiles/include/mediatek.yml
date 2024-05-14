@@ -1,4 +1,6 @@
 ---
 description: MediaTek
 external_target: mediatek
+packages:
+  - csmngr
 #diffconfig: |
