@@ -43,6 +43,7 @@ packages:
   - dhcpmngr
   - self-diagnostics
   - usbmngr
+  - bridgemngr
   # WebGUI #
   - sulu
   # Network #
