@@ -45,6 +45,7 @@ packages:
   - usbmngr
   - bridgemngr
   - tr143
+  - tr471
   # WebGUI #
   - sulu
   # Network #
