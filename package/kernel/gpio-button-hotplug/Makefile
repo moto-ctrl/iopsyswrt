@@ -33,6 +33,7 @@ define KernelPackage/gpio-button-hotplug/description
 endef
 
 # support compilation against BCM SDK kernel
+KernelPackage/$(PKG_NAME) += $(newline)  DEPENDS+= +TARGET_brcmbca:bcm963xx-bsp$(newline)
 -include ../../feeds/broadcom/bcmkernel/bcm-kernel-toolchain.mk
 
 MAKE_OPTS:= \
