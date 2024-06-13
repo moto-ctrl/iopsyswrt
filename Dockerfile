@@ -39,17 +39,6 @@ COPY docker/fixuid.yml /etc/fixuid/config.yml
 # Copy git configuration to dev's home folder
 COPY --chown=dev:dev docker/gitconfig /home/dev/.gitconfig
 
-# for reproducibility, intentionally taking fixed version instead of latest-and-greated
-RUN wget -P /tmp/ \
-        https://launchpad.net/~git-core/+archive/ubuntu/ppa/+files/git-man_2.43.2-0ppa1~ubuntu20.04.1_all.deb \
-        https://launchpad.net/~git-core/+archive/ubuntu/ppa/+files/git_2.43.2-0ppa1~ubuntu20.04.1_amd64.deb && \
-    printf "%s\n" "547221768e730973cf760c5323eb8e4032b8cf769378fffa787c914fe1c19326  /tmp/git-man_2.43.2-0ppa1~ubuntu20.04.1_all.deb" \
-                 "cdcc5522c958955edd6c4c5da476977f851faa15c69178edd4ea57c07a7ded54  /tmp/git_2.43.2-0ppa1~ubuntu20.04.1_amd64.deb" \
-        | sha256sum --check && \
-    apt update && apt -y install /tmp/git-man_2.43.2-0ppa1~ubuntu20.04.1_all.deb /tmp/git_2.43.2-0ppa1~ubuntu20.04.1_amd64.deb && \
-    rm -rf /var/lib/apt/lists/*
-CMD
-
 # Run "iop setup_host" inside image to install necessary SDK dependencies
 COPY iop /
 
