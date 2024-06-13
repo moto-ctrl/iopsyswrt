@@ -4,5 +4,5 @@ external_target: hova
 feeds:
   - name: hova
     uri: https://dev.iopsys.eu/feed/hova.git
-    revision: 66d8a0406024645b7f5997b52c11cabe10890a49
+    revision: 8badbc07cf2808c1d5cf9023ed9684912c9669c2
 #diffconfig: |
