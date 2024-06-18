@@ -391,6 +391,7 @@ def load_yaml(yml_file: Path, profile: dict, included_files=None):
     return profile
 
 def merge_profiles(profiles):
+    profile_loaded = False
     profile = {"devices": [], "packages": [], "description": [], "diffconfig": "", "feeds": {}}
     for profile_name in profiles:
         for folder in profile_folders:
