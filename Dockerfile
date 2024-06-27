@@ -22,7 +22,7 @@ RUN apt-get -y update && \
 # Install prerequisites for the "iop" script and iopsys-taas
 RUN dpkg --add-architecture i386 && \
     apt-get -y update && \
-    apt-get -y install \
+    DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get -y install \
         locales \
         sudo \
         wget \
