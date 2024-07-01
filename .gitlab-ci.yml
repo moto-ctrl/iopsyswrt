@@ -33,7 +33,6 @@ Update Docker Image:
         /kaniko/executor \
           --context "${CI_PROJECT_DIR}" \
           --cache \
-          --cache-copy-layers \
           --cache-repo "${CI_REGISTRY_IMAGE}/sdk-builder/cache" \
           --dockerfile "${CI_PROJECT_DIR}/Dockerfile" \
           --destination "${REGISTRY_REPOSITORY}:${CI_COMMIT_SHA}" \
