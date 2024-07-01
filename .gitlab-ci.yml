@@ -42,7 +42,6 @@ Update Docker Image:
         set -x && /kaniko/executor \
           --context "${CI_PROJECT_DIR}" \
           --cache \
-          --cache-copy-layers \
           --cache-repo "${CI_REGISTRY_IMAGE}/sdk-builder/cache" \
           --dockerfile "${CI_PROJECT_DIR}/Dockerfile" \
           ${NO_PUSH:+--no-push} \
