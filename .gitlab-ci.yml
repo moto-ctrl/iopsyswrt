@@ -28,19 +28,24 @@ Update Docker Image:
   script:
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"${REGISTRY_URL}\":{\"auth\":\"${REGISTRY_AUTH}\"}}}" > /kaniko/.docker/config.json
-    - if [ "${CI_COMMIT_REF_NAME:-}" = "${CI_DEFAULT_BRANCH}" ]; then IS_DEFAULT_BRANCH=1; fi
     - |
-        /kaniko/executor \
+      if [ "${CI_COMMIT_REF_NAME:-}" = "${CI_DEFAULT_BRANCH}" ]; then
+        echo "On default branch '$CI_DEFAULT_BRANCH', going to push 'latest' tag for container image as well"
+        DO_PUSH_LATEST=1
+      fi
+    - |
+        set -x && /kaniko/executor \
           --context "${CI_PROJECT_DIR}" \
           --cache \
           --cache-copy-layers \
           --cache-repo "${CI_REGISTRY_IMAGE}/sdk-builder/cache" \
           --dockerfile "${CI_PROJECT_DIR}/Dockerfile" \
-          --destination "${REGISTRY_REPOSITORY}:${CI_COMMIT_SHA}" \
+          --destination           "${REGISTRY_REPOSITORY}:${CI_COMMIT_SHA}" \
           --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_SHA}" \
-          --destination "${REGISTRY_REPOSITORY}:${CI_COMMIT_REF_NAME}" \
+          --destination           "${REGISTRY_REPOSITORY}:${CI_COMMIT_REF_NAME}" \
           --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_REF_NAME}" \
-          ${IS_DEFAULT_BRANCH:+--destination "${REGISTRY_REPOSITORY}:latest" --destination "${CI_REGISTRY_IMAGE}/sdk-builder:latest"}
+          ${DO_PUSH_LATEST:+--destination           "${REGISTRY_REPOSITORY}:latest"} \
+          ${DO_PUSH_LATEST:+--destination "${CI_REGISTRY_IMAGE}/sdk-builder:latest"}
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true"'
   interruptible: true
