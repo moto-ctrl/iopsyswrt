@@ -1,7 +1,3 @@
-workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE != "merge_request_event"'
-
 variables:
   SKIP_TEST: "false"
   FF_SCRIPT_SECTIONS: "true"
@@ -35,20 +31,31 @@ Update Docker Image:
         DO_PUSH_LATEST=1
       fi
     - |
+      if [ "$CI_COMMIT_REF_PROTECTED" = true ]; then
+        echo "On protected branch, going to push container image to registries"
+        DO_PUSH=1
+      else
+        echo "Not on a protected branch. Only going to build the image, not going to push it"
+        NO_PUSH=1
+      fi
+    - |
         set -x && /kaniko/executor \
           --context "${CI_PROJECT_DIR}" \
           --cache \
           --cache-copy-layers \
           --cache-repo "${CI_REGISTRY_IMAGE}/sdk-builder/cache" \
           --dockerfile "${CI_PROJECT_DIR}/Dockerfile" \
-          --destination           "${REGISTRY_REPOSITORY}:${CI_COMMIT_SHA}" \
-          --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_SHA}" \
-          --destination           "${REGISTRY_REPOSITORY}:${CI_COMMIT_REF_NAME}" \
-          --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_REF_NAME}" \
+          ${NO_PUSH:+--no-push} \
+          ${NO_PUSH:+--no-push-cache} \
+          ${DO_PUSH:+--destination           "${REGISTRY_REPOSITORY}:${CI_COMMIT_SHA}"} \
+          ${DO_PUSH:+--destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_SHA}"} \
+          ${DO_PUSH:+--destination           "${REGISTRY_REPOSITORY}:${CI_COMMIT_REF_NAME}"} \
+          ${DO_PUSH:+--destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_REF_NAME}"} \
           ${DO_PUSH_LATEST:+--destination           "${REGISTRY_REPOSITORY}:latest"} \
           ${DO_PUSH_LATEST:+--destination "${CI_REGISTRY_IMAGE}/sdk-builder:latest"}
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
   interruptible: true
 
 code-analysis:
