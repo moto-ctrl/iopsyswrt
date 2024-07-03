@@ -4,6 +4,7 @@ workflow:
 
 variables:
   SKIP_TEST: "false"
+  FF_SCRIPT_SECTIONS: "true"
 
 stages:
   - Update docker image
