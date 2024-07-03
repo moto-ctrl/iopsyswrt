@@ -37,10 +37,7 @@ Update Docker Image:
           --cache-repo "${CI_REGISTRY_IMAGE}/sdk-builder/cache" \
           --no-push \
           --no-push-cache \
-          --dockerfile "${CI_PROJECT_DIR}/Dockerfile" \
-          --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_SHA}" \
-          --destination "${CI_REGISTRY_IMAGE}/sdk-builder:${CI_COMMIT_REF_NAME}" \
-          ${IS_DEFAULT_BRANCH:+--destination "${REGISTRY_REPOSITORY}:latest" --destination "${CI_REGISTRY_IMAGE}/sdk-builder:latest"}
+          --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
 #  rules:
 #    - if: '$CI_COMMIT_REF_PROTECTED == "true"'
   interruptible: true
