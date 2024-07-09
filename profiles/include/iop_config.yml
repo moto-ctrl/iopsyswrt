@@ -19,7 +19,6 @@ packages:
   - ssdpd
   - testnet
   # System #
-  - questd
   - rulengd
   # TR-x69 #
   - libbbfdm
