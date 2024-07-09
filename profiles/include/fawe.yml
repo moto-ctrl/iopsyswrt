@@ -1,0 +1,6 @@
+---
+description: fawe
+feeds:
+  - name: fawe
+    uri: https://dev.iopsys.eu/feed/fawe
+    revision: agnau-fawe
