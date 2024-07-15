@@ -93,6 +93,7 @@ packages:
   - curl
   - libcurl
   - ethtool
+  - logmngr
   - ip-bridge
   - ip-full
   - iperf3
@@ -223,6 +224,8 @@ diffconfig: |
   # CONFIG_LUCI_CSSTIDY is not set
   CONFIG_OPENSSL_WITH_COMPRESSION=y
   CONFIG_OPENVPN_openssl_ENABLE_IPROUTE2=y
+  # CONFIG_PACKAGE_dropbear is not set
+  # CONFIG_PACKAGE_logd is not set
 
   # Multi-AP #
   CONFIG_IEEE1905_CMDU_SA_IS_ALMAC=y
@@ -233,6 +236,7 @@ diffconfig: |
   # BusyBox #
   ##########
 
+  CONFIG_BUSYBOX_CONFIG_LOGREAD=y
   CONFIG_BUSYBOX_CUSTOM=y
   CONFIG_BUSYBOX_CONFIG_ADDUSER=y
   CONFIG_BUSYBOX_CONFIG_ASH_IDLE_TIMEOUT=y
@@ -320,4 +324,3 @@ diffconfig: |
   # CONFIG_BUSYBOX_CONFIG_PING is not set
   # CONFIG_BUSYBOX_CONFIG_PING6 is not set
   # CONFIG_BUSYBOX_CONFIG_FEATURE_FANCY_PING is not set
-  # CONFIG_PACKAGE_dropbear is not set
