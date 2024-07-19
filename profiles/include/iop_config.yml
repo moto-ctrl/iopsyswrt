@@ -23,6 +23,7 @@ packages:
   # TR-x69 #
   - libbbfdm
   - bbfdmd
+  - active-port
   - icwmp
   - obuspa
   - obudpst
