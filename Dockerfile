@@ -1,4 +1,8 @@
 FROM ubuntu:20.04
+ENV TZ=UTC
+ENV DEBIAN_FRONTEND=noninteractive
+
+
 
 # Install prerequisites for the "iop" script and iopsys-taas
 RUN dpkg --add-architecture i386 && \
@@ -13,9 +17,12 @@ RUN dpkg --add-architecture i386 && \
         gnupg \
         sshpass \
         trickle \
+        python3-pip \
         python3-mako \
         python3-yaml && \
     rm -rf /var/lib/apt/lists/*
+
+RUN pip install keycloak-client
 
 # Install Node.js
 ARG NODEJS_VERSION_MAJOR=16
