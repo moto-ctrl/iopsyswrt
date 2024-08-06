@@ -107,6 +107,7 @@ packages:
   - ip6tables-zz-legacy
   - iputils-arping
   - iputils-ping
+  - logmngr
   - ndisc6
   - ntp-utils
   - rdisc6
