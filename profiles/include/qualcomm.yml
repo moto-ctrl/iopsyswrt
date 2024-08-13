@@ -3,6 +3,6 @@ description: Qualcomm
 feeds:
   - name: qualcomm
     uri: https://dev.iopsys.eu/feed/qualcomm.git
-    revision: 38db3060fdf61ef28c65c4d3bf89a5f58e5129c3
+    revision: cf02be24ea676d770aff950edc8676b5feff5d6e
 packages:
   - csmngr
