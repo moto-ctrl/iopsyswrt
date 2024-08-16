@@ -93,6 +93,7 @@ packages:
   - curl
   - libcurl
   - ethtool
+  - fail2ban
   - ip-bridge
   - ip-full
   - iperf3
