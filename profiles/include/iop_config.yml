@@ -77,7 +77,6 @@ packages:
   - xl2tpd
   # Services #
   - atftpd
-  - dnsmasq
   - firewall
   - miniupnpd-iptables
   - mosquitto-client-ssl
@@ -325,3 +324,4 @@ diffconfig: |
   # CONFIG_BUSYBOX_CONFIG_PING6 is not set
   # CONFIG_BUSYBOX_CONFIG_FEATURE_FANCY_PING is not set
   # CONFIG_PACKAGE_dropbear is not set
+  # CONFIG_PACKAGE_dnsmasq is not set
