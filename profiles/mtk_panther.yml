@@ -1,0 +1,8 @@
+description: Panther Mediatek
+target: mediatek
+subtarget: mt7986
+devices:
+- mtk_panther
+include:
+- include/iop
+- include/mediatek
