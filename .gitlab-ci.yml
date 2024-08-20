@@ -97,3 +97,11 @@ CW3B_continuous:
     - .variables_eval
   variables:
     BOARD_NAME: "CW3B"
+
+# Airoha
+XGXB_continuous:
+  extends:
+    - .continuous
+    - .variables_eval
+  variables:
+    BOARD_NAME: "XGXB"
