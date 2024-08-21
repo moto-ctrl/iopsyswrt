@@ -48,15 +48,24 @@ function parse_yaml_feed() {
    echo -e "$output"
 }
 
+function has_profiles_feed() {
+    # regex taken from ./scripts/feeds
+    grep -qP '^src-([\w\-]+)((?:\s+--\w+(?:=\S+)?)*)\s+(profiles)' feeds.conf
+}
+
 # Register bootstrap command that installs other commands from feeds
-function bootstrap {
+function bootstrap() {
     cp feeds.conf.io feeds.conf
     parse_yaml_feed "profiles/include/iop_feed.yml" iopsys >> feeds.conf
+    feeds=(iopsys)
+    if has_profiles_feed; then
+      feeds+=(profiles)
+    fi
 
-    if [ $developer == 1 ]; then
-        ./scripts/feeds update -g iopsys profiles || exit 1
+    if [ "$developer" == 1 ]; then
+        ./scripts/feeds update -g "${feeds[@]}" || exit 1
     else
-        ./scripts/feeds update iopsys profiles || exit 1
+        ./scripts/feeds update "${feeds[@]}" || exit 1
     fi
 
     ./scripts/feeds install -p iopsys iop || exit 1
