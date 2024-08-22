@@ -1,0 +1,7 @@
+---
+description: Logan
+external_target: logan
+feeds:
+  - name: logan
+    uri: https://dev.iopsys.eu/logan/feed.git
+    revision: devel
