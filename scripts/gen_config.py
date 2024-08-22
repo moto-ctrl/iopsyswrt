@@ -617,7 +617,8 @@ scripts/gen_config bananapi_bpi-r3
         sys.exit(0)
 
     # update (or not) so that correct revision of feeds/profiles is used
-    update_feeds_profiles(args.keep)
+    if not args.keep:
+        update_feeds_profiles()
 
     if args.list:
         if args.list == [None]:
@@ -635,17 +636,16 @@ scripts/gen_config bananapi_bpi-r3
         return profile, args
     return None, args
 
-def update_feeds_profiles(keep_profiles):
-    if not keep_profiles:
-        print("Updating profiles feed...")
-        copy(FEEDS_CONF_IO, FEEDS_CONF)
-        update_feeds = ["./scripts/feeds", "update", "profiles"]
+def update_feeds_profiles():
+    print("Updating profiles feed...")
+    copy(FEEDS_CONF_IO, FEEDS_CONF)
+    update_feeds = ["./scripts/feeds", "update", "profiles"]
 
-        if is_git_ssh_dir():
-            update_feeds.insert(2, '-g')
+    if is_git_ssh_dir():
+        update_feeds.insert(2, '-g')
 
-        if run_command(update_feeds).returncode != 0:
-            raise RuntimeError("Failed updating feed repo for profiles feed")
+    if run_command(update_feeds).returncode != 0:
+        raise RuntimeError("Failed updating feed repo for profiles feed")
 
 #### main ####
 if __name__ == "__main__":
