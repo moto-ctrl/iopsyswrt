@@ -12,6 +12,7 @@ from pathlib import Path
 from shutil import rmtree, which, copy
 from subprocess import run, check_output, PIPE, CalledProcessError
 from collections import defaultdict
+import re
 import sys
 import textwrap
 import argparse
@@ -636,8 +637,28 @@ scripts/gen_config bananapi_bpi-r3
         return profile, args
     return None, args
 
+
+# regex taken from ./scripts/feeds
+PROFILES_IN_FEEDS_CONF_RE = re.compile(r"""
+                                       ^src-(?P<type>[\w\-]+)
+                                       (?P<flags>(?:\s+--\w+(?:=\S+)?)*)
+                                       \s+
+                                       (?P<name>profiles)
+                                       \s+
+                                       """,
+                                       re.VERBOSE)
+
+
+def has_profiles_feed():
+    with open(FEEDS_CONF_IO) as feeds:
+        return any((PROFILES_IN_FEEDS_CONF_RE.match(feed) for feed in feeds))
+
+
 def update_feeds_profiles():
-    print("Updating profiles feed...")
+    if not has_profiles_feed():
+        print(f"No profiles feed in {FEEDS_CONF_IO}, not updating feed.")
+        return
+    print(f"Found profiles feed in {FEEDS_CONF_IO}, updating profiles feed...")
     copy(FEEDS_CONF_IO, FEEDS_CONF)
     update_feeds = ["./scripts/feeds", "update", "profiles"]
 
