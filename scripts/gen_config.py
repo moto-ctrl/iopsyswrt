@@ -22,6 +22,8 @@ import yaml
 # Get the PROFILES environment variable; if it's None or empty, use a default string
 profile_paths = getenv("PROFILES", "./feeds/profiles,profiles")
 profile_folders = [path.strip() for path in profile_paths.split(',')]
+FEEDS_CONF = Path("feeds.conf")
+FEEDS_CONF_IO = Path("feeds.conf.io")
 
 # Path to feed-devices-list.mk
 feed_devices_list_file = Path(("./target/linux/feed-devices/feed-devices-list.mk")).absolute()
@@ -99,8 +101,8 @@ def clean_tree():
     rmtree("./packages/feeds/", ignore_errors=True)
     rmtree("./tmp/", ignore_errors=True)
     rmtree(".git/rebase-apply/", ignore_errors=True)
-    if Path("./feeds.conf").is_file():
-        Path("./feeds.conf").unlink()
+    if FEEDS_CONF.is_file():
+        FEEDS_CONF.unlink()
     if Path("./.config").is_file():
         Path("./.config").unlink()
 
@@ -146,10 +148,8 @@ def process_host_dependency(dependency: dict, profile: dict):
 
 def setup_feeds(profile):
     """Setup feeds"""
-    feeds_conf = Path("feeds.conf")
-
-    if feeds_conf.is_file():
-        feeds_conf.unlink()
+    if FEEDS_CONF.is_file():
+        FEEDS_CONF.unlink()
 
     feeds = []
     for p in profile.get("feeds", []):
@@ -638,7 +638,7 @@ scripts/gen_config bananapi_bpi-r3
 def update_feeds_profiles(keep_profiles):
     if not keep_profiles:
         print("Updating profiles feed...")
-        copy("feeds.conf.io", "feeds.conf")
+        copy(FEEDS_CONF_IO, FEEDS_CONF)
         update_feeds = ["./scripts/feeds", "update", "profiles"]
 
         if is_git_ssh_dir():
