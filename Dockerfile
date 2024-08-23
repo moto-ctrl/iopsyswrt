@@ -9,8 +9,8 @@ RUN set -x && apt-get -y update && \
     git clone https://repo.or.cz/git/debian.git /git-debian && \
     git -C /git-debian checkout "$GIT_DEB_GIT_COMMIT" && \
     mk-build-deps -i -t 'apt-get -o Debug::pkgProblemResolver=yes -y' /git-debian/debian/control && \
-    (cd /git-debian && debuild -eDEB_BUILD_OPTIONS="parallel=$(nproc)" -us -uc -b)
-RUN ls /git-debian
+    (cd /git-debian && debuild -eDEB_BUILD_OPTIONS="parallel=$(nproc)" -us -uc -b) && \
+    rm -rf /git-debian
 
 FROM ubuntu:20.04
 COPY --from=build-git /git_*_*.deb /git-man_*_*.deb /tmp/
