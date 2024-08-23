@@ -4,4 +4,3 @@ external_target: ipq95xx
 include:
  - qualcomm
 #diffconfig: |
-
