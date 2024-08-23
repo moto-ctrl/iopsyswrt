@@ -1,0 +1,38 @@
+--- a/lib/socket.c
++++ b/lib/socket.c
+@@ -78,6 +78,7 @@
+ 
+ #if defined(__linux__)
+ # include <linux/if_packet.h>
++# include "linux/if_packet_compat.h"
+ 
+ # ifndef SO_TIMESTAMP_OLD
+ #  define SO_TIMESTAMP_OLD SO_TIMESTAMP
+
+--- a/dev/null
++++ b/include/linux/if_packet_compat.h
+@@ -0,0 +1,24 @@
++#ifndef __LINUX_IF_PACKET_COMPAT_H
++#define __LINUX_IF_PACKET_COMPAT_H
++
++#include <linux/version.h>
++
++#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 37)
++
++#include <linux/types.h>
++
++struct fanout_args {
++#if defined(__LITTLE_ENDIAN_BITFIELD)
++       __u16           id;
++       __u16           type_flags;
++#else
++       __u16           type_flags;
++       __u16           id;
++#endif
++       __u32           max_num_members;
++};
++
++#endif
++
++#endif /* __LINUX_IF_PACKET_COMPAT_H */
++
