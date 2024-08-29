@@ -1,5 +1,5 @@
 src-git-full --force openwrt_core https://dev.iopsys.eu/feed/openwrt-core.git^d22187889c08d0f85a716d1d60492fdbaadb929c
-src-git-full openwrt_packages https://dev.iopsys.eu/feed/openwrt-packages.git^e3c4fe05e72889e2725909b444574bc841129c3e
+src-git-full openwrt_packages https://dev.iopsys.eu/feed/openwrt-packages.git^dbed5be4c453c000d3e228173690923264b29860
 src-git-full openwrt_luci https://dev.iopsys.eu/feed/openwrt-luci.git^188f5168ebd733178f0ad839f4b2f7940fd1db09
 src-git-full openwrt_routing https://dev.iopsys.eu/feed/openwrt-routing.git^4849c736e518d2622e5878b710cf38a730ef22bc
 src-git-full openwrt_telephony https://dev.iopsys.eu/feed/openwrt-telephony.git^1b021de6d9cb00df33505a2515937ae74ef4286f
