@@ -21,8 +21,8 @@ packages:
   # System #
   - rulengd
   # TR-x69 #
-  - libbbfdm
   - bbfdmd
+  - dm-service
   - icwmp
   - obuspa
   - obudpst
