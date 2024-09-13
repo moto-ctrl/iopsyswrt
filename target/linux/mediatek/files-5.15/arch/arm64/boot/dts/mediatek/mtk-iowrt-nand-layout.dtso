@@ -8,7 +8,7 @@
 /plugin/;
 
 / {
-	compatible = "bananapi,bpi-r3", "mediatek,mt7986a";
+	compatible = "mediatek,mt7986a", "mediatek,mt7986b";
 
 	fragment@0 {
 		target-path = "/soc/spi@1100a000";
