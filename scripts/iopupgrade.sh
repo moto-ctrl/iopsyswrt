@@ -13,6 +13,7 @@ function upd_usage {
 	echo "	-c	Keep configuration"
 	echo "	-x	Force install even if firmware is not for this board"
 	echo "	-b	Force install of bootloader regardless of version installed"
+	echo "	-p	Force SSH password authentication"
 }
 
 function set_config_string {
@@ -202,8 +203,9 @@ function ssh_upgrade {
 	upd_fw=""
 	upd_host="192.168.1.1"
 	do_dialog=0
+	force_passwd_auth=0
 
-	while getopts "f:hnxt:icb" opt; do
+	while getopts "f:hnxt:icbp" opt; do
 		case $opt in
 		n)
 			upd_noreboot=1
@@ -228,6 +230,9 @@ function ssh_upgrade {
 			;;
 		i)
 			do_dialog=1
+			;;
+		p)
+			force_passwd_auth=1
 			;;
 		h)
 			upd_usage
@@ -265,6 +270,9 @@ function ssh_upgrade {
 		exit 1
 	fi
 
+	ssh_args="-o ConnectTimeout=60 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+	[ $force_passwd_auth -eq 1 ] && ssh_args="$ssh_args -o PreferredAuthentications=password -o PubkeyAuthentication=no"
+
 	extra_args=""
 	[ $upd_noreboot -eq 1 ] && extra_args="$extra_args --no-reboot"
 	[ $upd_forceimage -eq 1 ] && extra_args="$extra_args --force"
@@ -272,9 +280,7 @@ function ssh_upgrade {
 	[ $upd_forceboot -eq 1 ] && extra_args="$extra_args --force-loader-upgrade"
 
 	pv "$upd_fw" |
-		ssh \
-			-o ConnectTimeout=60 \
-			-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		ssh $ssh_args \
 			root@"$upd_host" \
 			sh -c "cat > '/tmp/$upd_fw_base' && (set -x && sysupgrade -v $extra_args /tmp/$upd_fw_base)" ||
 		echo "Sysupgrade failed" >&2 && return 1
