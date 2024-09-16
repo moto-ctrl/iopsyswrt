@@ -1,6 +1,6 @@
 description: Panther Mediatek
 target: mediatek
-subtarget: mt7986
+subtarget: filogic
 devices:
 - mtk_panther
 include:
