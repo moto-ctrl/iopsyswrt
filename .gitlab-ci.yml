@@ -71,6 +71,7 @@ code-analysis:
 .variables_eval:
   variables:
     CUSTOMER_PROFILE: "eval"
+    VERSION_SUFFIX: "eval"
 
 # Continuous Builds:
 # Qualcomm
