@@ -70,7 +70,7 @@ code-analysis:
 # For select devices that support the EVAL profile
 .variables_eval:
   variables:
-    CUSTOMER_PROFILE: "EVAL"
+    CUSTOMER_PROFILE: "eval"
 
 # Continuous Builds:
 # Qualcomm
