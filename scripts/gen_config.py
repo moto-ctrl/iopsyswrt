@@ -321,8 +321,10 @@ def handle_description(new, profile):
 def handle_packages(new, profile):
     profile["packages"].extend(new.get("packages"))
 
-def handle_diffconfig(new, profile):
-    profile["diffconfig"] += new.get("diffconfig")
+def handle_diffconfig(new, profile, yml_file):
+    profile["diffconfig"] += f"\n# BEGIN diffconfig from: {yml_file}\n"
+    profile["diffconfig"] += new.get("diffconfig", "") or ""
+    profile["diffconfig"] += f"\n# END diffconfig from: {yml_file}\n"
 
 def handle_feeds(new, profile):
     for f in new.get("feeds"):
@@ -378,12 +380,14 @@ def load_yaml(yml_file: Path, profile: dict, included_files=None):
     if new is None:
         return profile
 
-    #iterate through the keys in a copy of the created dictionary "new"
+    # iterate through the keys in a copy of the created dictionary "new"
     for key in new.copy():
         handler = yaml_handler_map.get(key)
         if handler:
             if key == "include":
                 handler(new, profile, yml_file, included_files)
+            elif key == "diffconfig":
+                handler(new, profile, yml_file)
             else:
                 handler(new, profile)
         else:
