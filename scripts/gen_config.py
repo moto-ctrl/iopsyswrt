@@ -456,6 +456,15 @@ def update_and_install_packages(profile, keep_feeds):
         if res.returncode:
             die(f"Error installing external target {profile['target']}")
 
+    try:
+        install_feed_hook=["./feeds/targets/" + profile_dict['target'] + "/feeds", ]
+        for device in profile_dict["devices"]:
+            install_feed_hook.append(device)
+        run_command(install_feed_hook)
+    except:
+        pass
+
+
 def create_device_config(profile):
     config_addition = []
     target = profile["target"]
