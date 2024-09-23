@@ -265,7 +265,7 @@ function ssh_upgrade {
 		fi
 	fi
 
-	if [ ! -f $upd_fw ]; then
+	if [ ! -f "$upd_fw" ]; then
 		echo "Firmware file $firmware does not exist."
 		exit 1
 	fi
@@ -282,7 +282,7 @@ function ssh_upgrade {
 	pv "$upd_fw" |
 		ssh $ssh_args \
 			root@"$upd_host" \
-			sh -c "cat > '/tmp/$upd_fw_base' && (set -x && sysupgrade -v $extra_args /tmp/$upd_fw_base)" ||
+			sh -c "cat > '/tmp/$upd_fw_base' && (set -x && sysupgrade -v $extra_args '/tmp/$upd_fw_base')" ||
 		echo "Sysupgrade failed" >&2 && return 1
 }
 
