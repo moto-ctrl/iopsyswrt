@@ -353,7 +353,7 @@ def handle_include(new, profile, yml_file, included_files):
                 # merge included file into profile
                 load_yaml(include_file, profile, included_files)
             else:
-                print(f"Warning, not found:\nInclude file '{include_file}' not found.")
+                die(f"Error: Include file '{include_file}' not found.")
 
 def handle_external_target(new, profile):
     """no functionality yet"""
