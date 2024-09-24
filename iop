@@ -492,6 +492,7 @@ function set-feed-rev() {
 register_command "set-feed-rev" "Update feeds revisions in feeds.conf.io and profiles"
 
 # Register commands from external files
+source ./scripts/genconfig_wrap.sh
 source ./scripts/iopupgrade.sh
 
 if [ -z $arg ] || [ $arg == "--help" ]; then
