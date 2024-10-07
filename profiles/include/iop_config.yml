@@ -325,3 +325,7 @@ diffconfig: |
   # CONFIG_BUSYBOX_CONFIG_FEATURE_FANCY_PING is not set
   # CONFIG_PACKAGE_dropbear is not set
   # CONFIG_PACKAGE_dnsmasq is not set
+
+  # TR-x69 #
+  CONFIG_libstrophe-libxml2=y
+  # CONFIG_libstrophe-expat is not set
