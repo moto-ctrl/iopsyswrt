@@ -413,15 +413,16 @@ def merge_profiles(profiles):
 def update_and_install_packages(profile, keep_feeds):
     # update packages and lists of feeds in feeds.conf
     print("Update and install packages")
-    if not keep_feeds:
-        update_feeds = ["./scripts/feeds", "update"]
+    update_feeds = ["./scripts/feeds", "update"]
 
-        if is_git_ssh_dir():
-            update_feeds.insert(2, '-g')
+    if keep_feeds:
+        update_feeds.insert(2, '-i')
+    elif is_git_ssh_dir():
+        update_feeds.insert(2, '-g')
 
-        res = run_command(update_feeds)
-        if res.returncode:
-            die("Error updating feeds")
+    res = run_command(update_feeds)
+    if res.returncode:
+        die("Error updating feeds")
 
     find_feed_directories(feed_devices_list_file)
 
