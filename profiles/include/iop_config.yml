@@ -111,6 +111,7 @@ packages:
   - logmngr
   - ndisc6
   - ntp-utils
+  - owipcalc
   - rdisc6
   - resolveip
   - socat
