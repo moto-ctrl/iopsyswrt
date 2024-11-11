@@ -4,5 +4,5 @@ external_target: hogu
 feeds:
   - name: hogu
     uri: https://dev.iopsys.eu/feed/hogu.git
-    revision: cfea3bf53f76aa13fddccb7fbd0452fca3fe886b
+    revision: 36e257d21940f59d7b0fe9846f1bf0d3a3ea308d
 #diffconfig: |
