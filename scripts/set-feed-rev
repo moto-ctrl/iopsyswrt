@@ -16,7 +16,7 @@ from typing import List, MutableSequence, Sequence
 
 import yaml
 
-FEEDS_NOT_USING_DEFAULT_BRANCH = ["airoha"]
+FEEDS_NOT_USING_DEFAULT_BRANCH = ["airoha32","airoha64"]
 FEEDS_CONF = Path("feeds.conf.io")
 PROFILE_DIR = Path("profiles")
 FEEDS_DIR = Path("feeds")
@@ -25,7 +25,8 @@ GIT_ABBREV = 12  # Linux kernel recommendation, should be enough for our repo as
 
 # In order to not accidentally leak information from commit message, only allow detailed summaries for certain feeds.
 FEEDS_WITH_DETAILED_COMMIT_MESSAGE_ALLOWED = [
-    "airoha",
+    "airoha32",
+    "airoha64",
     "broadcom",
     "qualcomm",
     "mediatek",

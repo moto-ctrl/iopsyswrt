@@ -1,0 +1,12 @@
+---
+description: Airoha 32-bit
+external_target: airoha
+feeds:
+  - name: airoha32
+    uri: https://dev.iopsys.eu/feed/airoha.git
+    revision: f7625df28ab8493efb2d92f7f4b551e53bb44a1d
+diffconfig: |
+  CONFIG_TARGET_ROOTFS_SQUASHFS=y
+  # CONFIG_TARGET_ROOTFS_JFFS2_NAND is not set
+  # CONFIG_TARGET_ROOTFS_UBIFS is not set
+  CONFIG_TARGET_UPGRADE_BUNDLE=y
