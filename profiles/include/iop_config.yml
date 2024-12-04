@@ -15,7 +15,7 @@ packages:
   # Network #
   - hostmngr
   - netmode
-  - urlfilter
+  - parental-control
   - ssdpd
   - testnet
   # System #
