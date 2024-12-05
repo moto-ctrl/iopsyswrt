@@ -33,6 +33,9 @@ feed_devices_list_file = Path(("./target/linux/feed-devices/feed-devices-list.mk
 warnings = []
 DEBUG = False
 
+# git --dirty usage setting
+DIRTY = True
+
 # Timestamp for log-files
 current_time = datetime.datetime.now()
 # Create a timestamp string in a specific format (e.g., ISO 8601 format)
@@ -490,11 +493,11 @@ def create_package_config(profile, cfg_output, version, version_suffix, version_
         ver = version
     else:
         # git version will be used
-        ver = (
-            check_output("git describe --always --dirty --tags "
-                        "--match '[0-9].*.*' --match '[0-9][0-9].*.*' | tr 'A-Z' 'a-z'",
-                        shell=True, text=True).strip()
-        )
+        gitver_cmd = "git describe --always --tags --match '[0-9].*.*' --match '[0-9][0-9].*.*'"
+        if DIRTY:
+            gitver_cmd += " --dirty"
+        gitver_cmd += " | tr 'A-Z' 'a-z'"
+        ver = check_output(gitver_cmd, shell=True, text=True).strip()
 
     if version_suffix:
         ver = ver + "-" + version_suffix
@@ -562,6 +565,14 @@ scripts/gen_config bananapi_bpi-r3
     )
 
     parser.add_argument(
+        "-D",
+        "--no-dirty",
+        action="store_true",
+        help="ignore dirty tree",
+        dest="no_dirty"
+    )
+
+    parser.add_argument(
         "--version",
         type=str,
         help="version string in image name",
@@ -625,6 +636,11 @@ scripts/gen_config bananapi_bpi-r3
     # update (or not) so that correct revision of feeds/profiles is used
     if not args.keep:
         update_feeds_profiles()
+
+    global DIRTY
+
+    if args.no_dirty:
+        DIRTY = False
 
     if args.list:
         if args.list == [None]:
