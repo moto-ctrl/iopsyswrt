@@ -212,7 +212,8 @@ def find_feed_directories(feeds, feed_list_file):
             print(*[f"FEED_DEVICES_DIRS+=$(TOPDIR)/{d}" for d in devices_dirs], sep="\n", file=dev_list_file)
 
     except Exception as e:
-        print(f"An error occurred when opening {feed_devices_list_file}: {e}")
+        print(f"An error occurred when writing {feed_devices_list_file}: {e}")
+        raise
 
 def handle_list_command(mfr_list):
     """List devices"""
