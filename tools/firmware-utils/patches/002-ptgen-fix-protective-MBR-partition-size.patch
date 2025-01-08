@@ -1,0 +1,51 @@
+From 4aac351e27050d0cd65beb519a75d34e15cc2e2c Mon Sep 17 00:00:00 2001
+From: Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>
+Date: Mon, 30 Dec 2024 04:48:47 +0300
+Subject: [PATCH 2/6] ptgen: fix protective MBR partition size
+
+Creating gpt partition with ptgen results in invalid PMBR.
+
+Steps to reproduce:
+1) compile ptgen with WANT_ALTERNATE_PTABLE
+
+   gcc -Wall -DWANT_ALTERNATE_PTABLE -o ptgen ptgen.c cyg_crc32.c
+
+2) Create an image with ptgen
+
+   ./ptgen -g -o s.img -p 509m
+
+3) Investigate an image with /sbin/fdisk
+
+   /sbin/fdisk s.img
+
+4) fdisk reports GPT PMBR size mismatch
+
+   Welcome to fdisk (util-linux 2.40.2).
+   Changes will remain in memory only, until you decide to write them.
+   Be careful before using the write command.
+
+   GPT PMBR size mismatch (1042497 != 1042498) will be corrected by write.
+
+   Command (m for help):
+
+Signed-off-by: Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>
+---
+ src/ptgen.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/ptgen.c b/src/ptgen.c
+index c7d6bc0..736e32b 100644
+--- a/src/ptgen.c
++++ b/src/ptgen.c
+@@ -492,7 +492,7 @@ static int gen_gptable(uint32_t signature, guid_t guid, unsigned nr)
+ 
+ 	pte[0].type = 0xEE;
+ 	pte[0].start = cpu_to_le32(GPT_HEADER_SECTOR);
+-	pte[0].length = cpu_to_le32(end - GPT_HEADER_SECTOR);
++	pte[0].length = cpu_to_le32(end + 1 - GPT_HEADER_SECTOR);
+ 	to_chs(GPT_HEADER_SECTOR, pte[0].chs_start);
+ 	to_chs(end, pte[0].chs_end);
+ 
+-- 
+2.45.2
+
