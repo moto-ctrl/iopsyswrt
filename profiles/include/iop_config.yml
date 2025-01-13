@@ -13,6 +13,7 @@ packages:
   - map-controller
   - libdpp
   # Network #
+  - ethmngr
   - hostmngr
   - netmode
   - parental-control
