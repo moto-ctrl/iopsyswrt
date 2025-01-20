@@ -4,6 +4,8 @@ packages:
   # EasySoC HAL #
   - libwifi
   - qosmngr
+  - libqos
+  - mcastmngr
   - wifimngr
   # Multi-AP #
   - ieee1905
