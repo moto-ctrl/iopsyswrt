@@ -2,9 +2,8 @@
 description: IOPSYS configuration
 packages:
   # EasySoC HAL #
-  - libwifi
   - qosmngr
-  - libqos
+  - ethmngr
   - mcastmngr
   - wifimngr
   # Multi-AP #
@@ -15,7 +14,6 @@ packages:
   - map-controller
   - libdpp
   # Network #
-  - ethmngr
   - hostmngr
   - netmode
   - parental-control
