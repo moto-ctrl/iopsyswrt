@@ -214,6 +214,7 @@ diffconfig: |
   # CONFIG_PACKAGE_firewall4 is not set
   # CONFIG_PACKAGE_iwatchdog is not set
   # CONFIG_PACKAGE_libustream-wolfssl is not set
+  # CONFIG_PACKAGE_logd is not set
   # CONFIG_PACKAGE_ppp is not set
   CONFIG_PACKAGE_procd-ujail=m
   # CONFIG_PACKAGE_qos-scripts is not set
