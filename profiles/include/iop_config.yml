@@ -141,18 +141,6 @@ packages:
   - uuidgen
   - zoneinfo-core
   - zoneinfo-europe
-  # LuCI WebGUI #
-  # BEGIN: luci-nginx metapackage with some changes
-  # We do not want libiwinfo-lua on non-WiFi targets, but it is already
-  # depended on by other luci-packages, so no need to take it in explicitly
-  - luci-mod-admin-full
-  - luci-app-firewall
-  - luci-app-opkg
-  - luci-proto-ppp
-  - luci-proto-ipv6
-  - luci-mod-dashboard
-  - luci-theme-openwrt-2020
-  - nginx-mod-luci
 diffconfig: |
   CONFIG_BUILD_LOG=y
   CONFIG_CCACHE=y
