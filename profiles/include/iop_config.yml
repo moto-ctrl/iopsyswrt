@@ -211,6 +211,8 @@ diffconfig: |
   CONFIG_LOCALMIRROR="https://download.iopsys.eu/iopsys/mirror/"
 
   # Packages #
+  # CONFIG_PACKAGE_dnsmasq is not set
+  # CONFIG_PACKAGE_dropbear is not set
   # CONFIG_PACKAGE_firewall4 is not set
   # CONFIG_PACKAGE_iwatchdog is not set
   # CONFIG_PACKAGE_libustream-wolfssl is not set
@@ -329,8 +331,6 @@ diffconfig: |
   # CONFIG_BUSYBOX_CONFIG_PING is not set
   # CONFIG_BUSYBOX_CONFIG_PING6 is not set
   # CONFIG_BUSYBOX_CONFIG_FEATURE_FANCY_PING is not set
-  # CONFIG_PACKAGE_dropbear is not set
-  # CONFIG_PACKAGE_dnsmasq is not set
 
   # TR-x69 #
   CONFIG_libstrophe-libxml2=y
