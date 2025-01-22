@@ -234,6 +234,9 @@ diffconfig: |
   CONFIG_AGENT_USE_LIBDPP=y
   CONFIG_CONTROLLER_USE_LIBDPP=y
 
+  #SULU
+  CONFIG_SULU_DEFAULT_UI=y
+
   ############
   # BusyBox #
   ##########
