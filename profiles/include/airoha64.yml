@@ -4,7 +4,7 @@ external_target: airoha
 feeds:
   - name: airoha64
     uri: https://dev.iopsys.eu/feed/airoha.git
-    revision: 4ddeaf11aa81a2bba15eab6cb03cd85b33d0a14c
+    revision: 52e7ded63354a3ae71b5dbd6a13bdf2a8e96970b
 diffconfig: |
   CONFIG_TARGET_ROOTFS_SQUASHFS=y
   # CONFIG_TARGET_ROOTFS_JFFS2_NAND is not set
