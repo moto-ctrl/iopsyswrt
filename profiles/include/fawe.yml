@@ -3,4 +3,4 @@ description: fawe
 feeds:
   - name: fawe
     uri: https://dev.iopsys.eu/feed/fawe
-    revision: 29a8a4a6cbffc5bc33e907aeac9e04c3fe98a242
+    revision: 7993cac65795da209e2b33589d664bf8b984229f
