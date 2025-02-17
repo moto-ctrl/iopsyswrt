@@ -134,6 +134,7 @@ packages:
   - rpcd
   - rpcd-mod-rpcsys
   - rpcd-mod-rrdns
+  - shadow-utils
   - strace
   - terminfo
   - uledd
@@ -319,6 +320,9 @@ diffconfig: |
   # CONFIG_BUSYBOX_CONFIG_PING is not set
   # CONFIG_BUSYBOX_CONFIG_PING6 is not set
   # CONFIG_BUSYBOX_CONFIG_FEATURE_FANCY_PING is not set
+  # CONFIG_BUSYBOX_CONFIG_CHPASSWD is not set
+  # CONFIG_BUSYBOX_CONFIG_PASSWD is not set
+  # CONFIG_BUSYBOX_CONFIG_SU is not set
 
   # TR-x69 #
   CONFIG_libstrophe-libxml2=y
