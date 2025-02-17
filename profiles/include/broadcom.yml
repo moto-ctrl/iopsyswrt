@@ -4,7 +4,7 @@ external_target: brcmbca
 feeds:
   - name: broadcom
     uri: https://dev.iopsys.eu/feed/broadcom.git
-    revision: 3d4915de754490ff77bcf5441fb1423e5ffc5a2b
+    revision: a9620d2fe107bd4cded86c3092e684848456383e
 packages:
   - csmngr
 #diffconfig: |
