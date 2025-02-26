@@ -50,6 +50,7 @@ packages:
   - wifidmd
   - netmngr
   - sysmngr
+  - gateway-info
   # WebGUI #
   - sulu
   # Network #
