@@ -79,7 +79,6 @@ packages:
   - wwan
   - xl2tpd
   # Services #
-  - atftpd
   - firewall
   - miniupnpd-iptables
   - mosquitto-client-ssl
@@ -88,7 +87,6 @@ packages:
   - ntpd
   - openvpn-easy-rsa
   - openvpn-openssl
-  - vsftpd-tls
   - rdnssd
   - firewallmngr
   - sshmngr
