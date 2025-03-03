@@ -36,10 +36,6 @@ endef
 KernelPackage/$(PKG_NAME) += $(newline)  DEPENDS+= +TARGET_brcmbca:bcm963xx-bsp$(newline)
 -include ../../feeds/broadcom/bcmkernel/bcm-kernel-toolchain.mk
 
-MAKE_OPTS:= \
-	$(KERNEL_MAKE_FLAGS) \
-	M="$(PKG_BUILD_DIR)"
-
 define Build/Compile
 	$(KERNEL_MAKE) M="$(PKG_BUILD_DIR)" modules
 endef
