@@ -3,4 +3,4 @@ description: IOPSYS feed
 feeds:
   - name: iopsys
     uri: https://dev.iopsys.eu/feed/iopsys.git
-    revision: ee2165b1849fd933865bf96c1a952da265bd6630
+    revision: aeda3280b36c3b959692a0d65e815cc0f6ad24f4
