@@ -3,4 +3,4 @@ description: Targets feed
 feeds:
   - name: targets
     uri: https://dev.iopsys.eu/feed/targets.git
-    revision: 12852dc4b53b58f9d324971c6434ad767805b2a5
+    revision: cfe9ae0d7f287379b255e243813ac736aa4a2ba5
