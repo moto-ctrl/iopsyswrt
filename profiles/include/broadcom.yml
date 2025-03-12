@@ -5,6 +5,4 @@ feeds:
   - name: broadcom
     uri: https://dev.iopsys.eu/feed/broadcom.git
     revision: 6695551ee6047062c906b07ca32dcdc9ac4d1cb7
-packages:
-  - csmngr
 #diffconfig: |
