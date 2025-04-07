@@ -3,4 +3,4 @@ description: Airoha EN7523 Wi-Fi
 feeds:
   - name: en7523_wifi
     uri: https://dev.iopsys.eu/airoha/en7523-wifi-feed.git
-    revision: c770ac9f3bc8ef448d8e94a72370b773b99e42cc
+    revision: 67f3883eb3d75497f5215717568b6f316b156bd4
