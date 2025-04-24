@@ -4,4 +4,4 @@ external_target: logan
 feeds:
   - name: logan
     uri: https://dev.iopsys.eu/logan/feed.git
-    revision: c13e9734e4d188ba8ed8b3818d52277a25077a2c
+    revision: 129c68209406d5ca01b24189a318b05f96a9aec0
