@@ -101,6 +101,7 @@ class Feed:
             except subprocess.CalledProcessError:
                 raise SetFeedRevError(
                     f"{self.name}: Could not resolve commitref {commitref} in {self.repo_path}.")
+        logging.info(f"{self.name}: Resolved {commitref} to {resolved_commitref}.")
         # but always check whether commit is actually present on the remote
         # use git fetch instead of git branch --contains to account for deletes
         # on the remote not reflected locally
