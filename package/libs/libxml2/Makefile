@@ -11,7 +11,6 @@ PKG_HASH:=c3d8c0c34aa39098f66576fe51969db12a5100b956233dc56506f7a8679be995
 PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=COPYING
 PKG_CPE_ID:=cpe:/a:xmlsoft:libxml2
-HOST_BUILD_DEPENDS := libiconv-full/host
 
 include $(INCLUDE_DIR)/host-build.mk
 include $(INCLUDE_DIR)/package.mk
