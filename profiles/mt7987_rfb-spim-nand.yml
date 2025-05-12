@@ -1,0 +1,8 @@
+description: MT7987 RFB
+target: mediatek
+subtarget: filogic
+devices:
+- mediatek_mt7987a-spim-nand-an8801sb
+include:
+- include/iop
+- include/mediatek
