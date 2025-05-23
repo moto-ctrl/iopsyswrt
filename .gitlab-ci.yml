@@ -12,6 +12,8 @@ stages:
   trigger:
     project: devops/iopsyswrt
     strategy: depend
+  variables:
+    IOWRT_REF: $CI_COMMIT_SHA
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
