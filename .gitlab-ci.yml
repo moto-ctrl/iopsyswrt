@@ -92,14 +92,6 @@ SH31B_continuous:
   variables:
     BOARD_NAME: "SH31B"
 
-# MediaTek
-CW3B_continuous:
-  extends:
-    - .continuous
-    - .variables_eval
-  variables:
-    BOARD_NAME: "CW3B"
-
 # Airoha
 XGXB_continuous:
   extends:
