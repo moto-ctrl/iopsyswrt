@@ -442,12 +442,6 @@ def update_and_install_packages(profile, keep_feeds):
 
         t = profile.get("target")
 
-    # install the specific target feed into ./feeds/targets/*
-    install_feed = ["./scripts/feeds", 'install', '-f', '-p', 'targets', profile["target"]]
-    res = run_command(install_feed)
-    if res.returncode:
-        die(f"Failed to install target {profile['target']}")
-
     packages = ["./scripts/feeds", "install", "-a"]
     # -a = "Install all packages from all feeds"
     # because DEVICE_PACKAGES are not known at this point
@@ -461,7 +455,7 @@ def update_and_install_packages(profile, keep_feeds):
             die("Error installing packages")
 
     if profile.get("external_target", False):
-        install_target = ["./scripts/feeds", "install", profile["target"]]
+        install_target = ["./scripts/feeds", "install", "-f", profile["target"]]
         res = run_command(install_target)
         if res.returncode:
             die(f"Error installing external target {profile['target']}")
