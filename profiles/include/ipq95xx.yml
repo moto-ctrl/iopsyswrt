@@ -1,6 +1,6 @@
 ---
 description: IPQ95XX
-external_target: ipq95xx
+external_target: true
 include:
  - qualcomm
 #diffconfig: |

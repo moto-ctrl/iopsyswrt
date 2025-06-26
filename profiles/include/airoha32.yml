@@ -1,6 +1,6 @@
 ---
 description: Airoha 32-bit
-external_target: airoha
+external_target: true
 feeds:
   - name: airoha32
     uri: https://dev.iopsys.eu/feed/airoha.git

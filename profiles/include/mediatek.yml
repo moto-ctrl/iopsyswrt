@@ -1,6 +1,6 @@
 ---
 description: MediaTek
-external_target: mediatek
+external_target: true
 feeds:
   - name: mediatek
     uri: https://dev.iopsys.eu/feed/mediatek.git

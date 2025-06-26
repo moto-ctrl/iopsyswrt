@@ -1,6 +1,6 @@
 ---
 description: Broadcom
-external_target: brcmbca
+external_target: true
 feeds:
   - name: broadcom
     uri: https://dev.iopsys.eu/feed/broadcom.git
