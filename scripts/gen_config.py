@@ -361,8 +361,7 @@ def handle_include(new, profile, yml_file, included_files):
                 die(f"Error: Include file '{include_file}' not found.")
 
 def handle_external_target(new, profile):
-    """no functionality yet"""
-    pass
+    profile["external_target"] = new["external_target"]
 
 def load_yaml(yml_file: Path, profile: dict, included_files=None):
     """Load a yaml file and merge its contents into the profile dictionary"""
