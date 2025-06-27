@@ -1,6 +1,5 @@
 ---
 description: Logan
-external_target: true
 feeds:
   - name: logan
     uri: https://dev.iopsys.eu/logan/feed.git

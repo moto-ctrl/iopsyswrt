@@ -1,6 +1,5 @@
 ---
 description: hogu
-external_target: true
 feeds:
   - name: hogu
     uri: https://dev.iopsys.eu/feed/hogu.git
