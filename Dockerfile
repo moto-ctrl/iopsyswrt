@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim as build-python2
+FROM debian:trixie-slim as build-python2
 RUN apt-get -y update && \
     apt-get install -y libreadline-dev libbz2-dev libsqlite3-dev libssl-dev build-essential wget && \
     rm -rf /var/lib/apt/lists/* && \
@@ -15,18 +15,19 @@ COPY docker/control-python2.7 /usr/local/python2.7/DEBIAN/control
 RUN dpkg-deb --build /usr/local/python2.7 && \
     rm -rf /Python-2.7.18.tgz Python-2.7.18
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 # Install prerequisites for the "iop" script and iopsys-taas
 RUN dpkg --add-architecture i386 && \
     apt-get -y update && \
-    DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get -y install \
+    DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get -y install --no-install-recommends \
         locales \
         sudo \
         wget \
         expect \
         socat \
         curl \
+        npm \
         gnupg \
         sshpass \
         trickle \
@@ -61,7 +62,7 @@ COPY --chown=dev:dev docker/gitconfig /home/dev/.gitconfig
 
 # Install python2
 COPY --from=build-python2 /usr/local/python2.7.deb /tmp/
-RUN dpkg -i /tmp/python2.7.deb
+RUN dpkg -i /tmp/python2.7.deb && rm /tmp/python2.7.deb
 
 # Run "iop setup_host" inside image to install necessary SDK dependencies
 COPY iop /
