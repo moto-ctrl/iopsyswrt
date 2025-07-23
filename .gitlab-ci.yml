@@ -92,6 +92,14 @@ SH31B_continuous:
   variables:
     BOARD_NAME: "SH31B"
 
+# MediaTek
+cx750_continuous:
+  extends:
+    - .continuous
+    - .variables_eval
+  variables:
+    BOARD_NAME: "cx750"
+
 # Airoha
 XGXB_continuous:
   extends:
