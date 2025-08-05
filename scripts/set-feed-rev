@@ -149,7 +149,7 @@ class Feed:
             log = header + git_log
         else:
             log = ""
-            logging.info(f"{self.name}: Not putting detailed log in commit message")
+            logging.info(f"{self.name}: Feed is not in whitelist, not putting detailed log into the commit message.")
         return log
 
 
