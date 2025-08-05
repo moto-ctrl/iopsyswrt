@@ -31,6 +31,9 @@ FEEDS_WITH_DETAILED_COMMIT_MESSAGE_ALLOWED = [
     "qualcomm",
     "mediatek",
 
+    "en7523_wifi",
+    "logan",
+
     "iopsys",
     "targets",
 
