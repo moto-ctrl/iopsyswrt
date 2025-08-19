@@ -4,7 +4,7 @@ external_target: true
 feeds:
   - name: mediatek
     uri: https://dev.iopsys.eu/feed/mediatek.git
-    revision: 2701117b84bae4e1d595ed0cedf6773f66922024
+    revision: 6199b3ffa3bb53059f3cbaf4d00226d76b210e64
 packages:
   - csmngr
 #diffconfig: |
