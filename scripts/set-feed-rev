@@ -38,10 +38,10 @@ FEEDS_WITH_DETAILED_COMMIT_MESSAGE_ALLOWED = [
     "targets",
 
     "openwrt_core",
-    "openwrt_luci",
-    "openwrt_packages",
-    "openwrt_routing",
-    "openwrt_telephony",
+    "luci",
+    "packages",
+    "routing",
+    "telephony",
 ]
 
 
