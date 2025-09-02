@@ -33,7 +33,7 @@ define KernelPackage/gpio-button-hotplug/description
 endef
 
 # support compilation against BCM SDK kernel
--include ../../feeds/broadcom/bcmkernel/bcm-kernel-toolchain.mk
+-include $(TOPDIR)/feeds/broadcom/bcmkernel/bcm-kernel-toolchain.mk
 
 define Build/Compile
 	$(KERNEL_MAKE) M="$(PKG_BUILD_DIR)" modules
