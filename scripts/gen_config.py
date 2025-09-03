@@ -68,9 +68,9 @@ def run_command(command):
         except OSError:
             print(f"Cannot create {LOG_DIR} directory")
 
-        with open(log_stdout_file, "w", encoding="utf-8") as stdout_arg:
+        with open(log_stdout_file, "a", encoding="utf-8") as stdout_arg:
             stdout_arg.write(res.stdout)
-        with open(log_stderr_file, "w", encoding="utf-8") as stderr_arg:
+        with open(log_stderr_file, "a", encoding="utf-8") as stderr_arg:
             stderr_arg.write(res.stderr)
 
     return res
