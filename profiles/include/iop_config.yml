@@ -52,7 +52,9 @@ packages:
   - sysmngr
   - gateway-info
   # WebGUI #
-  - sulu
+  - sulu-base
+  - sulu-builder
+  - sulu-theme-genexis
   # Network #
   # Protocols #
   - 6in4
@@ -330,3 +332,4 @@ diffconfig: |
   CONFIG_libstrophe-libxml2=y
   # CONFIG_libstrophe-expat is not set
   # CONFIG_MOSQUITTO_BRIDGE_SUPPORT is not set
+  CONFIG_SULU_BUILDER_DEFAULT_UI=y
