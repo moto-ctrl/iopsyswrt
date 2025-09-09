@@ -123,7 +123,6 @@ packages:
   - crun
   - getopt
   - gpiod-tools
-  - jq
   - libcap-bin
   - libustream-openssl
   - lscpu
