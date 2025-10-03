@@ -69,18 +69,11 @@ code-analysis:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
   allow_failure: true
 
-# For select devices that support the EVAL profile
-.variables_eval:
-  variables:
-    CUSTOMER_PROFILE: "eval"
-    VERSION_SUFFIX: "eval"
-
 # Continuous Builds:
 # Qualcomm
 SH40J_continuous:
   extends:
     - .continuous
-    - .variables_eval
   variables:
     BOARD_NAME: "SH40J"
 
@@ -88,7 +81,6 @@ SH40J_continuous:
 SH31B_continuous:
   extends:
     - .continuous
-    - .variables_eval
   variables:
     BOARD_NAME: "SH31B"
 
@@ -96,7 +88,6 @@ SH31B_continuous:
 cx750_continuous:
   extends:
     - .continuous
-    - .variables_eval
   variables:
     BOARD_NAME: "cx750"
 
@@ -104,6 +95,5 @@ cx750_continuous:
 XGXB_continuous:
   extends:
     - .continuous
-    - .variables_eval
   variables:
     BOARD_NAME: "XGXB"
