@@ -508,10 +508,8 @@ for i in $(seq 0 $arr_index); do
     if [ $arg == "${command_array[$i]}" ]; then
         # Run the command and pass all args 
         # except for the first to it
-        $arg "${@:2}"
-        exit 0
+        $arg "${@:2}"; exit
     fi
-
 done
 
 
