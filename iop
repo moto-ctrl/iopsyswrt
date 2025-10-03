@@ -499,7 +499,7 @@ source ./scripts/iopupgrade.sh
 if [ -z $arg ] || [ $arg == "--help" ]; then
     printf "Usage: iop <command> [<args>]\n\n"
     dump_commands
-    exit -1
+    exit 0
 fi
 
 # Check all registered commands for a match
