@@ -516,4 +516,4 @@ done
 # No registered command for the passed input arg
 printf "Error: no such command $arg\n\n"
 dump_commands
-exit -1
+exit 1
