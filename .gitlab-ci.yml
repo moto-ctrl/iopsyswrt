@@ -78,11 +78,11 @@ SH40J_continuous:
     BOARD_NAME: "SH40J"
 
 # Broadcom
-SH31B_continuous:
+eagle_continuous:
   extends:
     - .continuous
   variables:
-    BOARD_NAME: "SH31B"
+    BOARD_NAME: "eagle"
 
 # MediaTek
 cx750_continuous:
