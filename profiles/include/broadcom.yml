@@ -4,5 +4,5 @@ external_target: true
 feeds:
   - name: broadcom
     uri: https://dev.iopsys.eu/feed/broadcom.git
-    revision: e4ddcc83250b8188b670b807ab9fd93c165e0521
+    revision: b9ab10be496fcc0d644197adf97dc221c77695cd
 #diffconfig: |
