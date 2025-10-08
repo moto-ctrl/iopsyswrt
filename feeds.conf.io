@@ -1,4 +1,4 @@
-src-git-full --force openwrt_core https://dev.iopsys.eu/feed/openwrt-core.git^dd7bc5bd76af0c76b466120e1753874b5bfd687e
+src-git-full --force openwrt_core https://dev.iopsys.eu/feed/openwrt-core.git^68937796d2016471d0cafd1fd25382da7d4b7566
 src-git-full packages https://dev.iopsys.eu/feed/packages.git^d25e436525066d4806938ec37b10f6ba5a702a21
 src-git-full luci https://dev.iopsys.eu/feed/luci.git^f24581e5ea045840eae350909ec2ebac2876f4a1
 src-git-full routing https://dev.iopsys.eu/feed/routing.git^bd437d3bf57f0a6b568815cd357eca0b4fcc523f
