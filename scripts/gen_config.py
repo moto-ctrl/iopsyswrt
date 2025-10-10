@@ -401,18 +401,23 @@ def load_yaml(yml_file: Path, profile: dict, included_files=None):
     return profile
 
 def merge_profiles(profiles):
-    profile_loaded = False
     profile = {"devices": [], "packages": [], "description": [], "diffconfig": "", "feeds": {}}
     for profile_name in profiles:
+        profile_loaded = False
+
         for folder in profile_folders:
             profile_folder = Path(folder)
             profile_filename = (profile_folder / profile_name).with_suffix(".yml")
+
             if profile_filename.exists():
                 profile = load_yaml(profile_filename, profile)
                 profile_loaded = True
                 break
-    if not profile_loaded:
-        return None
+
+        # If profile wasn't loaded, fail immediately
+        if not profile_loaded:
+            die(f"Error: Profile '{profile_name}' not found in any of the profile directories: {', '.join(profile_folders)}")
+
     return profile
 
 def update_and_install_packages(profile, keep_feeds):
