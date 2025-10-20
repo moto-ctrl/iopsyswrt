@@ -17,20 +17,16 @@ RUN dpkg-deb --build /usr/local/python2.7 && \
 
 FROM debian:trixie-slim
 
-# Install prerequisites for the "iop" script and iopsys-taas
+# Install prerequisites for the "iop" script and some CI pipeline scripts
 RUN dpkg --add-architecture i386 && \
     apt-get -y update && \
     DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get -y install --no-install-recommends \
         locales \
         sudo \
         wget \
-        expect \
-        socat \
         curl \
         ca-certificates \
         gnupg \
-        sshpass \
-        trickle \
         python3-mako \
         python3-yaml && \
     rm -rf /var/lib/apt/lists/*
