@@ -27,7 +27,7 @@ RUN dpkg --add-architecture i386 && \
         expect \
         socat \
         curl \
-        npm \
+        ca-certificates \
         gnupg \
         sshpass \
         trickle \
