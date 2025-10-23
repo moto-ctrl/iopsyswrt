@@ -414,6 +414,12 @@ function set-feed-rev() {
 
 register_command "set-feed-rev" "Update feeds revisions in feeds.conf.io and profiles"
 
+function openwrt() {
+    ./scripts/openwrt.py "$@"
+}
+
+register_command "openwrt" "OpenWRT upstream-related feed manipulation"
+
 # Register commands from external files
 source ./scripts/genconfig_wrap.sh
 source ./scripts/iopupgrade.sh
