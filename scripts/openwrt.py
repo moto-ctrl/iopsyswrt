@@ -79,17 +79,13 @@ def add_feed_remote(feed_name, feed_dir, feed_openwrt_url, fetch):
         logging.warning(f"Feed directory {feed_dir} doesn't exist, skipping")
         return
     remotes = git_cmd_wrapper(["git", "-C", feed_dir, "remote"])
-    remote_exists = False
     for remote_name in remotes.strip().split("\n"):
         url = git_cmd_wrapper(["git", "-C", feed_dir, "config", "get", f"remote.{remote_name}.url"])
         if "://git.openwrt.org/" in url:
-            found_name = remote_name
-            remote_exists = True
-    if remote_exists:
-        logging.info(
-            f"Nothing to do for feed {feed_name}, {found_name} already exists"
-        )
-        return
+            logging.info(
+                f"Nothing to do for feed {feed_name}, {remote_name} already exists"
+            )
+            return
 
     logging.info(f"Adding openwrt remote for feed {feed_name}")
     add_cmd = ["git", "-C", feed_dir, "remote", "add"]
