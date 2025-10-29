@@ -95,7 +95,6 @@ packages:
   - ethtool
   - ip-bridge
   - ip-full
-  - iperf3
   - ipset
   - iptables-zz-legacy
   - iptables-mod-conntrack-extra
