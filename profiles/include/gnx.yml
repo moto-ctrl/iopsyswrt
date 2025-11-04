@@ -3,4 +3,4 @@ description: gnx
 feeds:
   - name: gnx
     uri: https://dev.iopsys.eu/feed/gnx
-    revision:  761fa3d2f6086613e7fa57c18205c5eb463033bf
+    revision:  baba47ad8ae71ea5d5c7614c15c4236d0b4f53e1
