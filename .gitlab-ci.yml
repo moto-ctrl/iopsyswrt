@@ -70,12 +70,12 @@ code-analysis:
   allow_failure: true
 
 # Continuous Builds:
-# Qualcomm
-SH40J_continuous:
+# Airoha
+TAPIR_continuous:
   extends:
     - .continuous
   variables:
-    BOARD_NAME: "SH40J"
+    BOARD_NAME: "TAPIR"
 
 # Broadcom
 eagle_continuous:
@@ -92,8 +92,8 @@ cx750_continuous:
     BOARD_NAME: "cx750"
 
 # Airoha
-XGXB_continuous:
+XGS78X_continuous:
   extends:
     - .continuous
   variables:
-    BOARD_NAME: "XGXB"
+    BOARD_NAME: "XGS78X"
