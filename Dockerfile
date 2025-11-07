@@ -6,7 +6,7 @@ RUN set -x && apt-get -y update && \
         git \
         equivs \
     && \
-    git clone https://repo.or.cz/git/debian.git /git-debian && \
+    git clone https://salsa.debian.org/debian/git.git /git-debian && \
     git -C /git-debian checkout "$GIT_DEB_GIT_COMMIT" && \
     mk-build-deps -i -t 'apt-get -o Debug::pkgProblemResolver=yes -y' /git-debian/debian/control && \
     (cd /git-debian && debuild -eDEB_BUILD_OPTIONS="parallel=$(nproc)" -us -uc -b) && \
