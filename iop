@@ -108,6 +108,7 @@ liblzo2-dev
 libncurses6
 libncurses-dev
 libssl-dev
+libtool
 ncurses-term
 pv
 python3
