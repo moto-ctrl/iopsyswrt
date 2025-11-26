@@ -3,5 +3,5 @@ description: gxg
 feeds:
   - name: gxg
     uri: https://dev.iopsys.eu/feed/gxg.git
-    revision: a80d07b8b8aaf94713004c827939464d78e07ccf
+    revision: 5e363f91be206017d838a7f987a1f577cb938960
 #diffconfig: |

@@ -3,5 +3,5 @@ description: hova
 feeds:
   - name: hova
     uri: https://dev.iopsys.eu/feed/hova.git
-    revision: 6e77a1a3d12c0e63510dbcce89568f992e343113
+    revision: bf0ea4433509287c8fbddfce90a9968225d5924d
 #diffconfig: |
