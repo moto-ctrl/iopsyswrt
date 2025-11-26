@@ -28,6 +28,7 @@ RUN dpkg --add-architecture i386 && \
         ca-certificates \
         gnupg \
         python3-mako \
+        python3-requests \
         python3-yaml && \
     rm -rf /var/lib/apt/lists/*
 
