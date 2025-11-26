@@ -3,4 +3,4 @@ description: Logan
 feeds:
   - name: logan
     uri: https://dev.iopsys.eu/logan/feed.git
-    revision: 9041184c8ee8e3b791447a6bb70e9578f07528e6
+    revision: 4ca836f8a6bca48344e66295f9dc47e18a892522
