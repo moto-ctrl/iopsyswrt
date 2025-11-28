@@ -1,0 +1,6 @@
+---
+# Manifest for IOPSYS configuration and feeds
+include:
+ - iop_config_min
+ - iop_feed
+ - targets_feed
