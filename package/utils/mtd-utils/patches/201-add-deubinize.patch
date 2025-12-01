@@ -9,32 +9,29 @@ Subject: [PATCH] mtd-utils: add deubinize
  2 files changed, 476 insertions(+), 1 deletion(-)
  create mode 100644 ubi-utils/deubinize.c
 
-Index: mtd-utils-2.1.4/ubi-utils/Makemodule.am
-===================================================================
---- mtd-utils-2.1.4.orig/ubi-utils/Makemodule.am
-+++ mtd-utils-2.1.4/ubi-utils/Makemodule.am
-@@ -40,13 +40,16 @@ ubirsvol_LDADD = libmtd.a libubi.a
- ubiblock_SOURCES = ubi-utils/ubiblock.c
- ubiblock_LDADD = libmtd.a libubi.a
+--- a/ubi-utils/Makemodule.am
++++ b/ubi-utils/Makemodule.am
+@@ -22,6 +22,9 @@ ubidetach_LDADD = libmtd.a libubi.a
+ ubinize_SOURCES = ubi-utils/ubinize.c
+ ubinize_LDADD = libubi.a libubigen.a libmtd.a libiniparser.a
  
 +deubinize_SOURCES = ubi-utils/deubinize.c
 +deubinize_LDADD = libmtd.a libubi.a
 +
- if WITH_GETRANDOM
- ubihealthd_SOURCES = ubi-utils/ubihealthd.c
+ ubiformat_SOURCES = ubi-utils/ubiformat.c include/mtd_swab.h
+ ubiformat_LDADD = libubi.a libubigen.a libmtd.a libscan.a
+ 
+@@ -44,7 +47,7 @@ ubihealthd_SOURCES = ubi-utils/ubihealth
  ubihealthd_LDADD = libmtd.a libubi.a
- endif
  
  sbin_PROGRAMS += \
 -	ubiupdatevol ubimkvol ubirmvol ubicrc32 ubinfo ubiattach \
 +	ubiupdatevol ubimkvol ubirmvol ubicrc32 ubinfo ubiattach deubinize \
  	ubidetach ubinize ubiformat ubirename mtdinfo ubirsvol ubiblock ubiscan
  
- if WITH_GETRANDOM
-Index: mtd-utils-2.1.4/ubi-utils/deubinize.c
-===================================================================
+ if WITH_UBIHEALTHD
 --- /dev/null
-+++ mtd-utils-2.1.4/ubi-utils/deubinize.c
++++ b/ubi-utils/deubinize.c
 @@ -0,0 +1,472 @@
 +/*
 + * Copyright (C) 2015 Inteno Broadband Technology AB
