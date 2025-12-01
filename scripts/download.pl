@@ -240,6 +240,11 @@ sub cleanup
 
 @mirrors = localmirrors();
 
+# skip download from mirrors when MIRROR=0
+if (defined $ENV{MIRROR} && $ENV{MIRROR} eq '0') {
+       @mirrors = ();
+}
+
 foreach my $mirror (@ARGV) {
 	if ($mirror =~ /^\@SF\/(.+)$/) {
 		# give sourceforge a few more tries, because it redirects to different mirrors
