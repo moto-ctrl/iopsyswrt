@@ -224,7 +224,7 @@ define DownloadMethod/rawgit
 	(cd $(SUBDIR) && git checkout $(VERSION) && git submodule update --init --recursive) && \
 	echo "Packing checkout..." && \
 	export TAR_TIMESTAMP=`cd $(SUBDIR) && git log -1 --format='@%ct'` && \
-	rm -rf $(SUBDIR)/.git && \
+	$(if $(filter 0,$(MIRROR)),,rm -rf $(SUBDIR)/.git &&) \
 	$(call dl_tar_pack,$(TMP_DIR)/dl/$(FILE),$(SUBDIR)) && \
 	mv $(TMP_DIR)/dl/$(FILE) $(DL_DIR)/ && \
 	rm -rf $(SUBDIR);
