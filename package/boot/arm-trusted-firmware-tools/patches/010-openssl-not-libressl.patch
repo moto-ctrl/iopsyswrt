@@ -1,0 +1,15 @@
+--- a/make_helpers/build_macros.mk
++++ b/make_helpers/build_macros.mk
+@@ -259,10 +259,11 @@ define SELECT_OPENSSL_API_VERSION
+     $(eval USING_OPENSSL3 = 0)
+     # Obtain the OpenSSL version for the build located under OPENSSL_DIR
+     $(eval OPENSSL_INFO := $(shell LD_LIBRARY_PATH=${OPENSSL_DIR}:${OPENSSL_DIR}/lib ${OPENSSL_BIN_PATH}/openssl version))
++    $(eval OPENSSL_OR_LIBRESSL = $(word 1, ${OPENSSL_INFO}))
+     $(eval OPENSSL_CURRENT_VER = $(word 2, ${OPENSSL_INFO}))
+     $(eval OPENSSL_CURRENT_VER_MAJOR = $(firstword $(subst ., ,$(OPENSSL_CURRENT_VER))))
+     # If OpenSSL version is 3.x, then set USING_OPENSSL3 flag to 1
+-    $(if $(filter 3,$(OPENSSL_CURRENT_VER_MAJOR)), $(eval USING_OPENSSL3 = 1))
++    $(if $(and $(filter 3,$(OPENSSL_CURRENT_VER_MAJOR)),$(filter OpenSSL,$(OPENSSL_OR_LIBRESSL))), $(eval USING_OPENSSL3 = 1))
+ endef
+ 
+ ################################################################################
