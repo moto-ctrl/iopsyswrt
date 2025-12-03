@@ -237,7 +237,6 @@ define DownloadMethod/rawgit
 	rm -rf $(SUBDIR) && \
 	[ \! -d $(SUBDIR) ] && \
 	$(SCRIPT_DIR)/git_clone.sh $(URL) $(SUBDIR)  $(CONFIG_GITMIRROR) $(SOURCE_VERSION) $(CONFIG_GITMIRROR_REWRITE) && \
-	git clone $(OPTS) $(URL) $(SUBDIR) && \
 	(cd $(SUBDIR) && git checkout $(SOURCE_VERSION)) && \
 	export TAR_TIMESTAMP=`cd $(SUBDIR) && git log -1 --no-show-signature --format='@%ct'` && \
 	echo "Generating formal git archive (apply .gitattributes rules)" && \
