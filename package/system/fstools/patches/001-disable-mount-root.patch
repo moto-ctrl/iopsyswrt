@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -69,7 +69,7 @@ ENDIF(DEFINED CMAKE_OVL_MOUNT_FULL_ACCES
+ 
+ ADD_EXECUTABLE(mount_root mount_root.c)
+ TARGET_LINK_LIBRARIES(mount_root fstools)
+-INSTALL(TARGETS mount_root RUNTIME DESTINATION sbin)
++# INSTALL(TARGETS mount_root RUNTIME DESTINATION sbin)
+ 
+ find_library(json NAMES json-c json)
+ 
