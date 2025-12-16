@@ -191,6 +191,10 @@ diffconfig: |
   CONFIG_TARGET_PREINIT_NETMASK=""
   CONFIG_TARGET_PREINIT_BROADCAST=""
 
+  # Add IOWRT dual bank versions of mount_root and jffs2reset to PATH
+  CONFIG_INITOPT=y
+  CONFIG_TARGET_INIT_PATH="/opt/iowrt-dual-bank/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
   # Mirror #
   CONFIG_LOCALMIRROR="https://download.iopsys.eu/iopsys/mirror/"
 
