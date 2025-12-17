@@ -3,4 +3,4 @@ src-git-full packages https://dev.iopsys.eu/feed/packages.git^1b7af690ec80b96a08
 src-git-full luci https://dev.iopsys.eu/feed/luci.git^5ffbbdf183633e08c198636fb3ccdd9d318ef628
 src-git-full routing https://dev.iopsys.eu/feed/routing.git^3ba5e05a2b504e0ddf7efca43c540d4e5bfd97eb
 src-git-full telephony https://dev.iopsys.eu/feed/telephony.git^3df64daf97a15eb452a2c824a6d543a764c50377
-src-git-full profiles https://dev.iopsys.eu/feed/profiles.git^dd821bf3e87ef7e6839b066172f19121c78d9f97
+src-git-full profiles https://dev.iopsys.eu/feed/profiles.git^9b2ca8f1d472c49b8d350101727320f88baf615c
