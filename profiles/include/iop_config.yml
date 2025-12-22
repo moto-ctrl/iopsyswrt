@@ -79,7 +79,6 @@ packages:
   - wwan
   - xl2tpd
   # Services #
-  - firewall
   - miniupnpd-iptables
   - mosquitto-ssl
   - nginx
@@ -198,7 +197,6 @@ diffconfig: |
   # Packages #
   # CONFIG_PACKAGE_dnsmasq is not set
   # CONFIG_PACKAGE_dropbear is not set
-  # CONFIG_PACKAGE_firewall4 is not set
   # CONFIG_PACKAGE_iwatchdog is not set
   # CONFIG_PACKAGE_libustream-wolfssl is not set
   # CONFIG_PACKAGE_logd is not set
