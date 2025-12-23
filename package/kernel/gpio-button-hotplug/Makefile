@@ -32,9 +32,6 @@ define KernelPackage/gpio-button-hotplug/description
  an overkill for OpenWrt simple needs.
 endef
 
-# support compilation against BCM SDK kernel
--include $(TOPDIR)/feeds/broadcom/bcmkernel/bcm-kernel-toolchain.mk
-
 define Build/Compile
 	$(KERNEL_MAKE) M="$(PKG_BUILD_DIR)" modules
 endef
