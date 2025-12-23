@@ -1,0 +1,6 @@
+description: Developer
+packages:
+  - gdbserver
+  - trace-cmd
+diffconfig: |
+  CONFIG_SRC_TREE_OVERRIDE=y
