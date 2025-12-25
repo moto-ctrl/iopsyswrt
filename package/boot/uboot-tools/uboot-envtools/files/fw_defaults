@@ -7,10 +7,13 @@ board_config_update
 [ -f /var/run/uboot-env/owrt_ssid -a -f /var/run/uboot-env/owrt_wifi_key ] &&
 	ucidef_set_wireless all "$(cat /var/run/uboot-env/owrt_ssid)" sae-mixed "$(cat /var/run/uboot-env/owrt_wifi_key)"
 [ -f /var/run/uboot-env/owrt_country ] && ucidef_set_country "$(cat /var/run/uboot-env/owrt_country)"
+[ -f /var/run/uboot-env/country_code ] && ucidef_set_country "$(cat /var/run/uboot-env/country_code)"
 [ -f /var/run/uboot-env/owrt_ssh_auth_key ] && ucidef_set_ssh_authorized_key "$(cat /var/run/uboot-env/owrt_ssh_auth_key)"
 [ -f /var/run/uboot-env/owrt_root_password_plain ] && ucidef_set_root_password_plain "$(cat /var/run/uboot-env/owrt_root_password_plain)"
 [ -f /var/run/uboot-env/owrt_root_password_hash ] && ucidef_set_root_password_hash "$(cat /var/run/uboot-env/owrt_root_password_hash)"
 [ -f /var/run/uboot-env/owrt_timezone ] && ucidef_set_timezone "$(cat /var/run/uboot-env/owrt_timezone)"
+[ -f /var/run/uboot-env/netmode ] && ucidef_set_gnx_netmode "$(cat /var/run/uboot-env/netmode)"
+[ -f /var/run/uboot-env/multiap_mode ] && ucidef_set_gnx_multiap_mode "$(cat /var/run/uboot-env/multiap_mode)"
 
 board_config_flush
 
