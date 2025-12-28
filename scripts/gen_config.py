@@ -103,8 +103,11 @@ def delete_log():
 def clean_tree():
     """Clean the tree"""
     rmtree("./packages/feeds/", ignore_errors=True)
+    rmtree("./targets/linux/feeds/", ignore_errors=True)
     rmtree("./tmp/", ignore_errors=True)
     rmtree(".git/rebase-apply/", ignore_errors=True)
+    if feed_devices_list_file.is_file():
+        feed_devices_list_file.unlink();
     if FEEDS_CONF.is_file():
         FEEDS_CONF.unlink()
     if Path("./.config").is_file():
