@@ -1,0 +1,8 @@
+description: BananaPi R3
+target: mediatek
+subtarget: filogic
+external_target: false
+devices:
+- bananapi_bpi-r3
+include:
+- include/iop

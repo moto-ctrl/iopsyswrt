@@ -1,0 +1,8 @@
+description: Genexis Pulse EX400
+target: ramips
+subtarget: mt7621
+external_target: false
+devices:
+- genexis_pulse-ex400
+include:
+- include/iop

@@ -1,0 +1,10 @@
+description: BananaPi BPI R3, R4, R4 Lite
+target: mediatek
+subtarget: filogic
+external_target: false
+devices:
+- bananapi_bpi-r3
+- bananapi_bpi-r4
+- bananapi_bpi-r4-lite
+include:
+- include/iop
