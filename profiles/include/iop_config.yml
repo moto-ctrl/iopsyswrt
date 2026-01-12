@@ -47,7 +47,6 @@ packages:
   - bridgemngr
   - tr143
   - tr471
-  - wifidmd
   - netmngr
   - sysmngr
   - gateway-info
