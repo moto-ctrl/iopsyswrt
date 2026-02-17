@@ -13,9 +13,10 @@ stages:
     project: devops/iopsyswrt
     strategy: depend
   variables:
+    BUILD_TYPE: LAUNDRY
     IOWRT_REF: $CI_COMMIT_SHA
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_PROTECTED == "true"'
 
 Update Docker Image:
   stage: Update docker image
@@ -69,31 +70,15 @@ code-analysis:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
   allow_failure: true
 
-# Continuous Builds:
-# Airoha
-TAPIR_continuous:
+E75X:
   extends:
     - .continuous
   variables:
-    BOARD_NAME: "TAPIR"
+    BOARD_NAME: "E75X"
 
-# Broadcom
-eagle_continuous:
+CX750:
   extends:
     - .continuous
   variables:
-    BOARD_NAME: "eagle"
+    BOARD_NAME: "CX750"
 
-# MediaTek
-cx750_continuous:
-  extends:
-    - .continuous
-  variables:
-    BOARD_NAME: "cx750"
-
-# Airoha
-XGS78X_continuous:
-  extends:
-    - .continuous
-  variables:
-    BOARD_NAME: "XGS78X"
