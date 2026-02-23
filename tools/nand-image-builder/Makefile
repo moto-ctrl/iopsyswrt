@@ -8,18 +8,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=nand-image-builder
-PKG_VERSION:=1.0
+PKG_VERSION:=1.1
 
 PKG_SOURCE_URL:=https://dev.iopsys.eu/broadcom/nand-image-builder.git
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_SUBDIR:=$(PKG_NAME)
-PKG_SOURCE_VERSION:=f21177edf84ac46dc6f409d0015de8da6aa25ba6
+PKG_SOURCE_VERSION:=06a23b1cda6cebcaa75aedf46d0151f0522cbccf
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(PKG_SOURCE_VERSION).tar.gz
 PKG_SOURCE_SUBDIR:=$(PKG_NAME)-$(PKG_VERSION)
-
-# Source settings (i.e. where to find the source codes)
-# This is a custom variable, used below
-#SOURCE_DIR:=/home/se-pc-prakash/nand-image-builder/brcm-nand-bch-master
 
 HOST_BUILD_DIR=$(BUILD_DIR_HOST)/$(PKG_SOURCE_SUBDIR)
 
