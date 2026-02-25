@@ -50,6 +50,7 @@ packages:
   - netmngr
   - sysmngr
   - gateway-info
+  - diskmngr
   # WebGUI #
   - sulu
   # Network #
