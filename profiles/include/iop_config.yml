@@ -329,5 +329,7 @@ diffconfig: |
   CONFIG_BUSYBOX_CONFIG_TS=y
 
   # TR-x69 #
+  CONFIG_libstrophe-libxml2=y
+  # CONFIG_libstrophe-expat is not set
   # CONFIG_MOSQUITTO_BRIDGE_SUPPORT is not set
   # CONFIG_MOSQUITTO_DYNAMIC_SECURITY is not set
