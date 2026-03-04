@@ -115,6 +115,7 @@ class Feed:
                                    "--quiet",
                                    "--refetch",  # even if we have locally, check that server has it
                                    "--dry-run",  # we already got it, no need to fetch again
+                                   "--depth=1",  # save time by doing shallow-fetch (does not matter due to dry-run)
                                    "origin",
                                    resolved_commitref])
         except subprocess.CalledProcessError as e:
